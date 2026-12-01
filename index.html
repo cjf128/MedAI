@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="医学人工智能论文研究与科研实践提示简报">
-<title>MedAI Brief · 2026年11月30日</title>
+<title>MedAI Brief · 2026年12月1日</title>
 <style>
   :root {
     color-scheme: dark;
@@ -182,13 +182,13 @@
   <div class="shell">
     <div class="masthead"><span class="masthead-brand">MedAI Evidence Brief</span><span class="masthead-rule" aria-hidden="true"></span><span>Clinical intelligence / Beijing</span><span class="masthead-status"><span>Evidence-aware edition</span></span></div>
     <div class="hero-grid">
-      <div><p class="eyebrow">Medical AI Daily · 2026年11月30日</p><h1 class="hero-title">医学 AI<br><em>研究证据简报</em></h1><p class="hero-deck">围绕项目研究画像追踪可核验的论文与数据集；每篇先给中文摘要，分隔线后附一段独立评价，作者单位列于卡片末端，每期另加一条有来源的科研实践提示。</p></div>
-      <aside class="issue-panel" aria-label="本期统计"><p class="issue-label">Latest issue</p><p class="issue-date">2026年11月30日<br>星期一 · 北京时间</p><div class="issue-total"><strong>10</strong><span>条精选内容<br>9 篇研究 · 1 条 Tips</span></div></aside>
+      <div><p class="eyebrow">Medical AI Daily · 2026年12月1日</p><h1 class="hero-title">医学 AI<br><em>研究证据简报</em></h1><p class="hero-deck">本期关注 PET/CT 分割里三个不能互相替代的结果：少报假阳性、少漏小病灶、估准患者肿瘤负荷。另看 PET/CT 自监督预训练怎样迁移到独立队列，以及纵向疗效世界模型怎样做跨队列对照。</p></div>
+      <aside class="issue-panel" aria-label="本期统计"><p class="issue-label">Latest issue</p><p class="issue-date">2026年12月1日<br>星期二 · 北京时间</p><div class="issue-total"><strong>8</strong><span>条精选内容<br>7 篇研究 · 1 条 Tips</span></div></aside>
     </div>
     <div class="source-strip" aria-label="来源与质量标准">
       <div class="source-cell"><small>Research discovery</small><strong>PubMed · 重点期刊 · 会议 · ArXiv</strong></div>
-      <div class="source-cell"><small>Reproducibility</small><strong>数据量 · 任务定义 · 可核验结果</strong></div>
-      <div class="source-cell"><small>Editorial rule</small><strong>方向匹配优先 · 证据分层 · 宁缺毋滥</strong></div>
+      <div class="source-cell"><small>Reproducibility</small><strong>数据集 · 基线 · 作者官方代码</strong></div>
+      <div class="source-cell"><small>Editorial rule</small><strong>90 天窗口 · 权威 Tips · 宁缺毋滥</strong></div>
     </div>
   </div>
 </header>
@@ -196,57 +196,141 @@
 <nav class="nav" aria-label="医学 AI 日报导航">
   <div class="shell nav-inner">
     <span class="nav-brand">Contents / Evidence map</span>
-    <a class="nav-link active" href="#research">论文研究 <span class="nav-count">9</span></a>
-    <a class="nav-link" href="#direction-deep-learning-research">深度学习研究 <span class="nav-count">4</span></a>
-    <a class="nav-link" href="#direction-medical-imaging-foundation-model">医学影像基础模型 <span class="nav-count">3</span></a>
-    <a class="nav-link" href="#direction-medical-imaging-agent">医学影像 Agent <span class="nav-count">2</span></a>
+    <a class="nav-link active" href="#research">论文研究 <span class="nav-count">7</span></a>
+    <a class="nav-link" href="#direction-nuclear-medicine-segmentation">核医学深度学习分割 <span class="nav-count">3</span></a>
+    <a class="nav-link" href="#direction-nuclear-medicine-classification">核医学深度学习分类 <span class="nav-count">1</span></a>
+    <a class="nav-link" href="#direction-medical-imaging-foundation-model">医学影像基础模型 <span class="nav-count">1</span></a>
+    <a class="nav-link" href="#direction-medical-imaging-agent">医学影像 Agent <span class="nav-count">1</span></a>
+    <a class="nav-link" href="#direction-medical-world-model">医学世界模型 <span class="nav-count">1</span></a>
     <a class="nav-link nav-link--tips" href="#tips">今日 Tips <span class="nav-count">1</span></a>
   </div>
 </nav>
 
 <main id="main-content" class="shell">
   <section id="research" class="section">
-    <header class="section-heading"><span class="section-index">01 / RESEARCH</span><h2 class="section-title">论文研究</h2><p class="section-note">摘要忠实转写，分隔线后为独立评价；作者单位列于卡片末端，不截断。</p></header>
+    <header class="section-heading"><span class="section-index">01 / RESEARCH</span><h2 class="section-title">论文研究</h2><p class="section-note">仅展示本期有合格论文的分段；卡片完整展示中文研究解读，不截断。</p></header>
+    <div class="evidence-note"><strong>Evidence note</strong><span>以下为研究信息摘要，不代表方法已经完成临床验证。预印本、会议研究、回顾性研究和前瞻性试验的证据不能互换；重复使用训练队列的基准结果不算外部验证。</span></div>
     <div class="research-groups">
-      <section id="direction-deep-learning-research" class="research-group" aria-labelledby="direction-deep-learning-research-title">
-        <header class="group-heading"><span class="group-index">R.01 / RESEARCH PROFILE</span><h3 id="direction-deep-learning-research-title" class="group-title">深度学习研究</h3><span class="group-count">4 papers</span></header>
+      <section id="direction-nuclear-medicine-segmentation" class="research-group" aria-labelledby="direction-nuclear-medicine-segmentation-title">
+        <header class="group-heading"><span class="group-index">R.01 / RESEARCH PROFILE</span><h3 id="direction-nuclear-medicine-segmentation-title" class="group-title">核医学深度学习分割</h3><span class="group-count">3 papers</span></header>
         <div class="card-grid">
-          <a class="card" href="https://doi.org/10.1186/s40658-026-00934-9" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">01</span><div class="card-body"><h4 class="card-title">全身 PET/CT 147 个结构分割：弱监督把标注压到 100 例</h4><p class="card-summary"><span class="card-label">摘要</span>全身器官分割是放疗计划与系统性疾病负荷评估的基础，但 PET/CT 专用方法长期受三个问题限制：解剖覆盖不足、标注成本高、精度与速度难以兼顾。作者提出一个弱监督框架，把有标注与无标注数据分开使用：先用 1746 例公开 CT 加 100 例 PET/CT 做不确定度引导的伪标签训练，再用 2000 例无标注 PET/CT 做弱监督学习，最终覆盖 147 个解剖结构；独立测试集为 110 例 PET/CT，另纳入 98 名健康受试者建立 147 个结构的正常 SUV 参考范围。测试集上 147 个结构的平均 Dice 为 0.874，单例分割在 120 秒内完成；在与 TotalSegmentator 可匹配的 113 个结构上，Dice 为 0.895 对 0.884，摘要报告的 PET 定量误差也更低。作者用配对检验或 Wilcoxon 检验（Bonferroni 校正）做统计比较，结论是该框架可在 PET/CT 上实现精确且高效的全身分割，并提供可标准化的定量参考。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>把“标注瓶颈”当成工程问题正面处理，而不是再刷一个 Dice：100 例有标注 PET/CT 加 2000 例无标注数据，是多数单中心课题组能拿到的量级，可操作性比“两万例全标注”更强。真正稀缺的是第二部分——147 个结构的正常 SUV 参考区间，它把分割输出直接接成定量解读的基准，跨中心比较时比 Dice 有用得多。需要打问号的地方：测试集只有 110 例、来自两家医院，147 个结构里包含肾上腺、腮腺、小血管等小目标，均值 0.874 会掩盖这些结构上的失败；与 TotalSegmentator 的 0.895 对 0.884 只差 0.011，配对检验可以显著，但临床意义上的差别要看具体结构而非宏平均；120 秒未说明硬件与是否含 I/O。迁移到课题时要注意边界：这是解剖结构分割，标签空间里没有肿瘤与转移灶，不能直接当病灶基线使用，只能作为器官先验与 SUV 参考区。</p><div class="card-meta"><span class="topic-chip">核医学分割 · 全身 147 结构弱监督</span><span class="source-chip">EJNMMI Physics</span><span class="evidence">期刊（在线发表）· 双中心回顾性 + 公共数据</span><time class="time">9月2日</time></div><p class="affil-note">南京鼓楼医院 / 江苏省人民医院 / 南京理工大学 / 东南大学</p></div>
+          <a class="card" href="https://jnm.snmjournals.org/content/early/2026/11/12/jnumed.126.272702" target="_blank" rel="noopener noreferrer">
+            <span class="card-num">01</span>
+            <div class="card-body">
+              <h4 class="card-title">报告引导的 PSMA 分割：少报假阳性，未证实轮廓改善</h4>
+              <p class="card-summary">纯图像模型容易把 PSMA 生理摄取误报为前列腺癌病灶。作者把常规报告的语义加入 3D SegResNet；BiomedVLP 编码平均每患者少报近 4 个假阳性病灶，整体掩膜的 5 mm 表面 Dice 从 0.638 升到 0.705。但按三种规则只对匹配的真阳性病灶评估时，未发现显著轮廓改善。压低误报与画准已检出的病灶，是两个不同的实验目标。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>区分生理和病理摄取很耗人工；仅看整体表面指标，容易把删除孤立假阳性理解成勾画更准。</li>
+                <li><strong>方法与数据</strong>284 例 ⁶⁸Ga-PSMA-11 PET/CT 按患者分为 243 例开发、41 例留出测试。对比纯图像与四种报告编码（BiomedVLP、RadGraph、两种含商业 GPT 模型的方案）。BiomedVLP 的体素精确率提高 0.099、召回下降 0.051；各模型的病灶级敏感度变化均未达统计显著。</li>
+                <li><strong>局限与迁移</strong>没有独立外部验证，推理依赖报告。用于鼻咽癌 FDG-PET/CT 时，先锁定推理阶段实际可获得的文本，设纯图像对照，分别评价每例假阳性数和真阳性病灶轮廓，避免参考勾画信息泄漏到文本输入。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">JNM · BC 癌症研究所 / 不列颠哥伦比亚大学</span><span class="evidence">同行评审 · Online First · 回顾性留出测试</span><time class="time" datetime="2026-11-12" title="2026年11月12日">19 天前</time></div>
+            </div>
           </a>
-          <a class="card" href="https://doi.org/10.1109/tbme.2026.3744482" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">02</span><div class="card-body"><h4 class="card-title">头颈肿瘤 PET/CT 分割：潜空间扩散 Transformer 与精确率-召回平衡</h4><p class="card-summary"><span class="card-label">摘要</span>头颈肿瘤逐例手工勾画负担沉重，自动分割有明确临床需求。作者提出 LDiT3D：以堆叠的 3D 视觉 Transformer 捕捉体数据的空间上下文，同时用一个预训练自编码器把输入压到低维潜空间，在潜空间完成扩散过程以规避 3D Transformer 的计算开销；除潜空间扩散损失外，还在像素空间加入任务相关的分割损失以提升边界精度。研究以口咽部肿瘤为主，输入为 3D FDG-PET 与 CT，对比方法为 U-Net 与 Transformer 两类代表性架构，在公开数据集与本地队列上评测。结果显示 LDiT3D 在两组数据上均取得最高 Dice 与最低 Hausdorff 距离，并取得最高的 Fowlkes-Mallows 分数，即精确率与召回更平衡；消融实验支持各关键组件的贡献。摘要在数据集名称、样本量、划分方式和具体指标数值上未作披露。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>把扩散过程放进潜空间做 3D 分割是绕开 Transformer 计算量的常见做法，但多数工作只报 Dice；这篇额外报 FMS，相当于同时对精确率与召回施加约束，为“肿瘤勾画宁多还是宁少”这个临床偏好问题提供了更中性的评价视角，这一点比 Dice 的提升更值得借鉴。问题在可核验性：摘要只写“公开数据集与本地队列”，没有数据集名称、病例数、划分方式和绝对指标，无法判断增益来自数据、训练策略还是结构本身；PET 与 CT 的融合方式（早期通道拼接还是双分支）也未说明；Early Access 阶段未见公开代码。迁移到鼻咽癌 GTV 前必须验证两点：口咽与鼻咽的解剖边界和颅底侵犯模式不同；PET 代谢边界与 GTV 解剖边界本就不一致，换数据集后收益不确定。</p><div class="card-meta"><span class="topic-chip">核医学分割 · 头颈肿瘤（FDG-PET/CT）</span><span class="source-chip">IEEE TBME</span><span class="evidence">期刊（Early Access）· 方法学研究 + 消融</span><time class="time">10月19日</time></div><p class="affil-note">耶鲁大学医学院 / 麻省总医院</p></div>
+          <a class="card" href="https://papers.miccai.org/miccai-2026-sat/CaPTion_039.html" target="_blank" rel="noopener noreferrer">
+            <span class="card-num">02</span>
+            <div class="card-body">
+              <h4 class="card-title">按漏检和误报连通域训练 PET/CT 分割</h4>
+              <p class="card-summary">全身 Dice 看起来不错，单个小病灶仍可能完全漏掉。PWEG-FNFP 在交叉熵与 Dice 损失之外，按预测概率分别纠正漏检和误报连通域。加入病灶中心监督后，内部测试的小病灶检出改善最明显；外部 AutoPET 上极小病灶仍难检出，体素重叠和病灶级 F1 的最佳配置也不相同。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>大病灶在体素损失中影响更大；只改整体重叠，不一定能减少漏掉的病灶个数。</li>
+                <li><strong>方法与数据</strong>双通道 3D nnU-Net；单中心纵向肺癌 FDG-PET/CT 共 927 次扫描，835 次开发、92 次内部测试，同一患者不跨集合。对比 CE+Dice、BlobLoss、ICI 等：外部 AutoPET（原文未列扫描数）上，不加中心项的 PWEG-FNFP 平均 Dice 为 0.4664，CE+Dice 为 0.3642；带中心项的配置取得最高汇总病灶 F1（0.407）。</li>
+                <li><strong>局限与迁移</strong>错误连通域仍靠硬阈值筛选；外部域偏移和极小目标误报未解决。用于鼻咽癌时，应分别按原发灶、转移淋巴结及病灶体积分层，并同时报告病灶召回和每例假阳性数。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码；论文列出了损失设置和复现对照。</p>
+              <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">MICCAI · 蔚蓝海岸大学 / Centre Antoine Lacassagne</span><span class="evidence">MICCAI CaPTion 研讨会开放论文 · 回顾性基准</span><time class="time" datetime="2026-09-21" title="会议官方开放页发布日期">2026年9月21日</time></div>
+            </div>
           </a>
-          <a class="card" href="https://doi.org/10.1088/1361-6560/aeb798" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">03</span><div class="card-body"><h4 class="card-title">颈动脉斑块 PET 炎症分数：用蒙卡真值拆开部分容积效应</h4><p class="card-summary"><span class="card-label">摘要</span>颈动脉粥样硬化炎症在 PET 上属于小结构、低对比目标，部分容积与组织分数效应会让体素摄取系统性偏离真实值，而临床真正关心的是体素级炎症分数，不是整段血管的平均 SUV。作者的做法是先解决真值问题：用 MR 导出的高分辨活度图结合 GATE 蒙特卡洛模拟生成合成 PET，包含主要物理过程并匹配 Biograph mMR 的采集与重建参数，从而得到已知分数真值的图像。模型为两阶段网络，均使用多尺度残差骨干：先从 T1 加权 MR 定位颈动脉壁，再在被掩膜的 PET 内估计体素级炎症分数。对照方法包括 U-Net、Transformer U-Net、DUCK-Net 与迭代 Yang 部分容积校正。在 5 例留出患者的 184 张模拟切片上，加权 DSC 为 0.79（对照 0.73 / 0.69 / 0.75），HD 1.85 体素；ENRMSE 0.24（对照 0.59 / 0.68 / 0.59，迭代 Yang 0.57），患者聚类 bootstrap 加 Holm 校正后优于三个深度学习基线。另做二选一强制选择实验，5 名核医学医师辨别真实图像的准确率为 54%（54/100，95% CI 0.44–0.63）；7 例患者中校正后 SUV 与 MR 脂质坏死核心/出血呈正相关。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>这篇最扎实的是评价链条：PET 无法获得体素级真值，就用蒙特卡洛造出“有答案”的数据；再用医师二选一实验证明合成图像不至于假到一眼看穿——54% 接近随机，恰好是合成数据没有明显破绽的证据；最后才谈 DSC。把部分容积校正从一个后处理公式换成可学习的体素分数估计，也让下游 SUV 不再依赖单一恢复系数。局限必须看清：全部性能数字来自模拟数据，真实患者只有 7 例相关性分析，属于可行性验证而非临床验证；加权 DSC 0.79 对这样的小结构并不算高；示踪剂是 ⁶⁴Cu-CANF-comb 而非 FDG，靶本比与动力学差异很大。迁移到 PET/CT 病灶分割时，“MR 先定位解剖、PET 内估分数”的两阶段思路可以直接借用（用 CT 替代 MR），但恢复系数必须按本机构的重建与 PSF 重新标定。</p><div class="card-meta"><span class="topic-chip">核医学分割 · 部分容积与体素级摄取</span><span class="source-chip">Physics in Medicine &amp; Biology</span><span class="evidence">期刊（在线发表）· 模拟真值 + 小样本可行性</span><time class="time">11月16日</time></div><p class="affil-note">华盛顿大学（圣路易斯）</p></div>
+          <a class="card" href="https://arxiv.org/abs/2611.05564v1" target="_blank" rel="noopener noreferrer">
+            <span class="card-num">03</span>
+            <div class="card-body">
+              <h4 class="card-title">Dice 排名不能替患者级肿瘤负荷把关</h4>
+              <p class="card-summary">这项研究复评已有深度分割模型。对五个 FDG 模型，按平均 Dice 从高到低与按平均相对代谢肿瘤体积（MTV）误差从低到高排序，名次一致。但在 LesionTracer 的微调折外预测中，FDG 队列的 489 名肿瘤阳性患者里有 82 名（16.8%）按 Dice 0.80 和相对 MTV 误差 25% 两个研究阈值得到不同判定。假阳性与假阴性体积还可能彼此抵消，使净体积误差看似很小。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>勾画重叠、患者总负荷和漏掉的病灶数衡量不同目标，只报均值难以发现个体失败。</li>
+                <li><strong>方法与数据</strong>使用 autoPET 的 1,014 次 FDG 扫描（900 人）和 597 次 PSMA 扫描；评估 LesionTracer 的微调折外预测，另比较包括它及 IKIM、BAMF 在内的五个已发布模型。FDG 肿瘤阳性患者里有 236 人在每个模型的结果中都至少被漏掉一处病灶，但各模型所漏不一定相同；PSMA 队列也可见患者级指标不一致。</li>
+                <li><strong>局限与迁移</strong>FDG 折外只隔离微调，监督预训练已见同一 FDG 队列；五模型比较也有训练暴露。作者含 RNET Technologies 公司成员。建议用完全未暴露的 PET/CT 病例，分别报告患者负荷误差、漏灶数和空间重叠；不要把文中阈值当成临床标准。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码；原文列明了参评模型和折重建方法。</p>
+              <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">ArXiv · 犹他大学</span><span class="evidence">预印本 v1（未经同行评审）· 公开基准再分析</span><time class="time" datetime="2026-11-03" title="2026年11月3日">28 天前</time></div>
+            </div>
           </a>
-          <a class="card" href="https://doi.org/10.1186/s40658-026-00962-5" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">04</span><div class="card-body"><h4 class="card-title">SPECT 心肌灌注定量：用 PET 生成标签、用 CT 做输入</h4><p class="card-summary"><span class="card-label">摘要</span>SPECT 心肌灌注显像的极坐标图定量依赖准确的心肌分割，而商用软件在严重心肌缺损或心外高摄取的病例上需要大量手工调整。作者绕开 SPECT 掩膜难标注的问题：在 125 例心肌摄取均匀的 ¹⁸F-FDG PET/CT 上，直接对 PET 阈值化生成心肌掩膜作为标签；用 nnU-Net 以非增强 CT 为唯一输入训练分割网络。评价分三层：在 50 例摄取均匀的 ⁹⁹ᵐTc-sestamibi SPECT/CT 上测几何精度，在另 50 例严重缺损或高心外摄取的病例上看极坐标图定量的变化，再由 3 名核心脏病学医师在商用软件中视觉比较有无深度学习掩膜的轮廓。结果为 DSC 0.866±0.035（PET/CT 验证集）与 0.846±0.026（SPECT/CT 测试集）；加入深度学习掩膜后，基底部近室间隔节段的极坐标图分段差异约为 10%，大于中腔与心尖节段；Likert 评分显示室间隔与瓣膜平面定位改善，可在不做手工调整的情况下完成分割。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>用 PET 当标签生成器、用 CT 当输入模态，是跨模态迁移标注的干净用法：同一患者 PET 心肌摄取均匀、边界清楚，阈值化即可得到接近几何真值的标签，而 CT 提供稳定的解剖输入。它解决的是工程痛点（商用软件的手工调整），不是新的网络结构，所以价值在可替换性而非 SOTA。三点需要谨慎：测试集 50 例来自单中心，DSC 0.846 在基底部与瓣膜平面这类最易出错区域是否稳定，未给分区域指标；“约 10% 的分段差异”只说明有差异，没有说明哪一个更接近真值，因为缺少独立金标准；医师评价是 Likert 主观评分，未做盲法与阅片者间一致性分析。迁移到 PET/CT 的用法很直接：这套“源模态造标签—目标模态训练—跨模态测试”的流水线可用于心、肝、肾等器官轮廓，但前提是源与目标模态的配准误差可忽略。</p><div class="card-meta"><span class="topic-chip">核医学分割 · SPECT 心肌（跨模态标注）</span><span class="source-chip">EJNMMI Physics</span><span class="evidence">期刊（在线发表）· 单中心回顾性 + 读者评分</span><time class="time">11月3日</time></div><p class="affil-note">加州大学旧金山分校 / 德州大学西南医学中心 / MD 安德森癌症中心 / 大邱天主教大学</p></div>
+        </div>
+      </section>
+      <section id="direction-nuclear-medicine-classification" class="research-group" aria-labelledby="direction-nuclear-medicine-classification-title">
+        <header class="group-heading"><span class="group-index">R.02 / RESEARCH PROFILE</span><h3 id="direction-nuclear-medicine-classification-title" class="group-title">核医学深度学习分类</h3><span class="group-count">1 paper</span></header>
+        <div class="card-grid">
+          <a class="card" href="https://doi.org/10.1097/MNM.0000000000002236" target="_blank" rel="noopener noreferrer">
+            <span class="card-num">04</span>
+            <div class="card-body">
+              <h4 class="card-title">FDG PET/CT 区分肺鳞癌与腺癌：早融合对照</h4>
+              <p class="card-summary">作者在治疗前 FDG PET/CT 上比较四种深度分类策略。把 PET 和 CT 各三张相邻轴位切片直接堆成六个输入通道，比单模态和双分支方案取得更高的平均 AUC；双分支则有更高的平均敏感度。研究提供了同一任务下的融合对照，不能证明影像可以替代病理分型。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>代谢与解剖信号可能互补，但复杂的双分支不一定比输入拼接更有效。</li>
+                <li><strong>方法与数据</strong>220 名有病理结果的患者（86 名鳞癌、134 名腺癌）；以病灶掩膜面积最大层和相邻两层为 2.5D 输入。五折分层交叉验证中，六通道早融合平均 AUC 为 0.766 ± 0.082，平衡准确率为 0.765 ± 0.071；双分支平均敏感度为 0.755 ± 0.144。</li>
+                <li><strong>局限与迁移</strong>依赖已有病灶掩膜选层，尚需独立队列验证。若迁移到头颈部分类，应检查两模态的切片是否位于同一物理位置，预先固定 ROI 来源和分类标签定义，再在相同划分上比较融合策略。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学深度学习分类</span><span class="source-chip">Nucl Med Commun · 贵州医科大学附属医院</span><span class="evidence">同行评审 · 在线发表 · 回顾性内部验证</span><time class="time" datetime="2026-09-24">2026年9月24日</time></div>
+            </div>
           </a>
         </div>
       </section>
       <section id="direction-medical-imaging-foundation-model" class="research-group" aria-labelledby="direction-medical-imaging-foundation-model-title">
-        <header class="group-heading"><span class="group-index">R.02 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-foundation-model-title" class="group-title">医学影像基础模型</h3><span class="group-count">3 papers</span></header>
+        <header class="group-heading"><span class="group-index">R.03 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-foundation-model-title" class="group-title">医学影像基础模型</h3><span class="group-count">1 paper</span></header>
         <div class="card-grid">
-          <a class="card" href="https://doi.org/10.1088/1361-6560/aebf1c" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">05</span><div class="card-body"><h4 class="card-title">PET/CT 基础模型初始化让多病灶检出提升，收益集中在小病灶</h4><p class="card-summary"><span class="card-label">摘要</span>研究要回答的问题很具体：PET/CT 多模态基础模型的表征，能否让下游病灶检出优于从头训练。方法上把病灶掩膜转成三维边界框，用 PlainConvUNet 作单阶段检测器同时做病灶分类与框回归，比较四种配置：PET+CT 从头训练、仅 PET、仅 CT、以及 PET+CT 使用作者自研的多中心 PET/CT 多模态基础模型（掩码自编码预训练）初始化后微调。数据为 AutoPET 队列 1014 例，划分为 700 例训练、114 例验证、200 例受试者独立测试。评价采用 FROC 与 AFROC、固定假阳率下的敏感度、按病灶大小分层的操作曲线。结果：PET+CT 在任务指标上稳定优于任一单模态，说明代谢与解剖信息互补；基础模型初始化在每扫描 1–4 个假阳的区间内把绝对 FROC 敏感度提高 0.034–0.041，AFROC AUC 提高 0.028；检出率随病灶增大而上升，小病灶最为困难，且预训练与随机初始化之间的分离主要出现在小病灶层，大病灶的曲线逐渐重合。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>把“基础模型到底有没有用”落成可量化问题，是这篇的主要贡献：不改下游检测器结构、只更换初始化，在同一测试集上按假阳率扫描比较，增益 0.03–0.04 的绝对敏感度不算惊人，但方向干净、归因清楚。更值得记住的是分层结果——预训练收益集中在中、小病灶，大病灶两条曲线几乎重合，这说明“基础模型提升检出”的实质是“提升小目标信噪比”，也直接决定它对临床（小淋巴结、小转移灶）的意义。局限同样清楚：单一公开队列、单一骨干、单一示踪剂族，200 例独立测试不足以支撑亚组结论；框级检测不能替代体素分割，TMTV 类体积终点仍需另做验证；预训练权重是否公开，摘要未说明。迁移到鼻咽癌时，咽后淋巴结正是最难的一层，值得优先复现这个分层实验，而不是只看总体 FROC。</p><div class="card-meta"><span class="topic-chip">医学影像基础模型 · 多模态预训练迁移检测</span><span class="source-chip">Physics in Medicine &amp; Biology</span><span class="evidence">期刊（在线发表）· 公开队列回顾性基准</span><time class="time">11月16日</time></div><p class="affil-note">耶鲁大学</p></div>
-          </a>
-          <a class="card" href="https://arxiv.org/abs/2610.40018" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">06</span><div class="card-body"><h4 class="card-title">首个 PET 专用 DINOv2：域对齐比预训练规模更重要</h4><p class="card-summary"><span class="card-label">摘要</span>自监督 DINOv2 在 X 线、CT、MRI 上迁移良好，但已有文献报告其在 PET 这类功能影像上明显掉点；PET 专用的 DINO 模型极少，且多数只在单一任务上验证。作者用公开 PET 数据预训练了首个 2D PET DINOv2（PET-DINOv2-2D），并与两个开放编码器对照：原始 DINOv2（LVD-142M 自然图像预训练）与 OmniRad（CT、MRI、超声预训练）。三个骨干使用完全相同的轻量下游头，评测三项肿瘤学任务：正常/异常分类（病灶分诊）、病灶分割（负荷勾画）、无复发生存预测。结果：在预训练数据量远小于两个对比编码器的情况下，PET-DINOv2-2D 在三项任务上持平或更优，且在标签量少的条件下优势最大，作者据此认为 PET 域内预训练提供了更可迁移、更省标注的特征。代码已在 GitHub 公开（nuclivision/pet-dinov2-2d）。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>11 月 23 日那期用 CT 特化 DINOv3 证明过“域接近比规模更重要”，这篇把同一逻辑推到 PET 自身，并给出一个更精确的解释：自然图像特征在 PET 上失效，不是“自然 vs 医学”的差距，而是“结构 vs 功能”的差距。用统一轻量头做三任务对比是干净的实验设计，差异被限制在编码器上，而不是让每个任务各调一套解码器。需要保留的判断：三项任务只报“持平或更优”，未给逐任务数值与置信区间，标签效率优势也缺少数值曲线；预训练数据的具体构成与规模在摘要中未列；作者团队含公司成员（Nuclivision），商业化 PET 软件的预训练偏好需在方法细节中核对。对课题的实际启示：初始化优先选 PET 或 PET/CT 域内权重，并在自有数据上做一次同规模对照，而不是直接换更大的自然图像模型。</p><div class="card-meta"><span class="topic-chip">医学影像基础模型 · PET 自监督预训练</span><span class="source-chip">arXiv</span><span class="evidence">预印本（2610.40018）· 多任务基准</span><time class="time">10月29日</time></div><p class="affil-note">布鲁塞尔自由大学 / imec / Nuclivision</p></div>
-          </a>
-          <a class="card" href="https://doi.org/10.1038/s41467-026-78732-1" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">07</span><div class="card-body"><h4 class="card-title">CADS：22,022 例 CT、167 个结构的统一解剖分割基线</h4><p class="card-summary"><span class="card-label">摘要</span>体 CT 分割支撑定量影像分析，但现有方法多为器官专用，模型碎片化、标签定义不一致、训练与评价协议各异。作者提出统一的数据-模型框架 CADS：建立参照 SNOMED-CT 的解剖标签空间，整合 100 多个影像中心、16 个国家、2007–2024 年的异质队列，在 22,022 例 CT 上完成 167 个结构的标注（约 21% 的扫描带部分标注）；为补全稀疏标注，结合自训练与基于神经隐式函数的形状感知质控，筛出高质量伪标签。模型以 nnU-Net v2.5.1 的 ResEnc-L 配置为基础，按解剖区组分模块训练。评价覆盖 18 个公开数据集与一个 2864 例、经专家复核的真实肿瘤队列：117 个重叠目标的宏平均 Dice 为 90.52%（TotalSegmentator 88.12%），HD95 平均降低 3.96 mm，15/18 数据集 Dice 更高、16/18 HD95 更低；在真实肿瘤队列上脑干、双侧腮腺等头颈结构提升最明显。数据集、预训练模型与 3D Slicer 插件均已公开。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>“数据 + 标签空间 + 模型 + 软件”四件套的价值不在某个 Dice 数字，而在把标签定义标准化——PET/CT 研究的器官分割长期卡在“你用 104 类、我用 117 类、他自定义 30 类”的不可比状态。SNOMED-CT 参照、22,022 例规模、18 个外部数据集，是目前最接近“器官分割公共基线”的资源。要注意的是：+2.40 pp 的宏平均提升高度集中在头颈小结构（腮腺、脑干），腹部大器官可能已接近饱和，引用时应按结构报告而不是引用平均值；真实世界队列仅由 1 名非盲法专家定性复核，不能当作临床效用证据；标签空间只覆盖头到膝，PET/CT 常用的全身骨、四肢与部分血管不在其中。迁移建议：把 CADS 掩膜当器官先验（SUV 参考区、背景校正、器官级组学）比自训器官分割省成本，但要先验证其 CT 掩膜迁移到 PET 衰减校正 CT 上的配准一致性。</p><div class="card-meta"><span class="topic-chip">医学影像基础模型 · 全身 CT 解剖分割资源</span><span class="source-chip">Nature Communications</span><span class="evidence">期刊（在线发表）· 数据集 + 基准研究</span><time class="time">10月28日</time></div><p class="affil-note">慕尼黑工业大学 / 赫尔穆特·慕尼黑 / 苏黎世大学医院 / 布莱根妇女医院 等</p></div>
+          <a class="card" href="https://arxiv.org/abs/2610.40284v1" target="_blank" rel="noopener noreferrer">
+            <span class="card-num">05</span>
+            <div class="card-body">
+              <h4 class="card-title">LoRe-MIM：用跨模态遮蔽预训练全身 PET/CT</h4>
+              <p class="card-summary">LoRe-MIM 把 PET、CT 的局部块随机置零或换成另一模态的对应块，再重建原图，让网络学习各自的结构及两者的对应关系。作者评估了重建、图块分类、全身病灶分割、标注效率和受扰动时的稳健性。少标注时预训练的收益更明显；独立 Deep-PSMA 外测的 Dice 也提升，但最高 Dice 的配置并非所有病灶级指标都占优。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>大规模配对标注稀缺；单模态式遮蔽没有直接学习代谢与解剖信号之间的对应关系。</li>
+                <li><strong>方法与数据</strong>汇集 6,531 次扫描，取 AutoPET-III、SPADE、VI-MED 和 Dartmouth Hitchcock 医疗中心的 5,910 次无标注扫描预训练。分割只在 AutoPET-III 开发集微调；留出集 Dice 为 0.581，从头训练的 nnU-Net 为 0.566；独立 Deep-PSMA（100 人、双示踪剂共 200 次扫描）为 0.613 对 0.561。</li>
+                <li><strong>局限与迁移</strong>图块癌/非癌分类不能替代患者级诊断，模拟错位也不等于实际呼吸或体位错位。复现时优先比较同一 SwinUNETR 从头训练与预训练，固定标注比例，并验证鼻咽区域、不同示踪剂及配准误差下的病灶级结果。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">医学影像基础模型</span><span class="source-chip">ArXiv · 达特茅斯学院盖泽尔医学院 / 耶鲁大学</span><span class="evidence">预印本 v1（未经同行评审）· 多任务基准与独立队列测试</span><time class="time" datetime="2026-10-29">2026年10月29日</time></div>
+            </div>
           </a>
         </div>
       </section>
       <section id="direction-medical-imaging-agent" class="research-group" aria-labelledby="direction-medical-imaging-agent-title">
-        <header class="group-heading"><span class="group-index">R.03 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-agent-title" class="group-title">医学影像 Agent</h3><span class="group-count">2 papers</span></header>
+        <header class="group-heading"><span class="group-index">R.04 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-agent-title" class="group-title">医学影像 Agent</h3><span class="group-count">1 paper</span></header>
         <div class="card-grid">
-          <a class="card" href="https://arxiv.org/abs/2611.29741" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">08</span><div class="card-body"><h4 class="card-title">分割误差诊断智能体：告诉人该点哪里，并复核修正是否有效</h4><p class="card-summary"><span class="card-label">摘要</span>分割模型即使平均 Dice 很高，也会留下局部错误（漏分、过分割）；交互式模型解决了“能不能改”，但没有解决“该改哪里、改完对不对”。MISeg-Agent 是人在回路的智能体框架：先按基准性能与算力需求路由一个合适的预训练分割模型；再在预测掩膜上定位可疑的缺失前景与多余前景，推荐可疑切片与修正点；随后用交互式分割模型评估候选点提示，给出修正结果供人工确认后才应用；每次修正都会改变掩膜，框架随之重新诊断，形成闭环。误差诊断直接在图像与掩膜上完成，与底层分割模型结构无关。评测使用 7 个公开 CT 数据集（AortaSeg24、KiTS19、MSD 肝/胰/脾、Pancreas-CT、SLIVER07）共 1194 例，测试 120 例、3 名参与者共 360 次会话：完整流程平均 Dice 0.943±0.144；在相同初始掩膜与相同点预算下为 0.938±0.146，高于人工加 nnInteractive 的 0.898±0.163。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>这篇抓的是一个被平均指标掩盖的问题：均值 0.93 的分割结果，错误集中在少数切片，而交互式模型要求人先知道点哪里。把误差诊断独立成与骨干无关的模块，并强制“提议—可执行复核—人工确认”的顺序，本质是给自动标注流水线加了一道可审计的闸门。绝对值意义有限（不同数据集初始掩膜差异极大），真正有意义的是匹配点预算下的对照：0.938 对 0.898，说明同样几次点击，智能体选的点更有效。局限：全部是 CT 腹部与血管类器官，没有病灶类任务，而边界模糊、目标小的肿瘤恰恰是 PET/CT 最需要辅助的地方；参与者 3 人且多为作者团队成员，用户研究规模偏小；可执行复核依赖一个预训练的误差诊断模型，其跨数据集泛化只在三种粗糙掩膜来源上检验。迁移时把输入从 CT 换成 PET+CT 双通道即可复用框架，但“缺失前景”的判定阈值需按病灶大小重标定。</p><div class="card-meta"><span class="topic-chip">医学影像 Agent · 交互式分割纠错</span><span class="source-chip">arXiv</span><span class="evidence">预印本（2611.29741）· 多数据集 + 用户研究</span><time class="time">11月22日</time></div><p class="affil-note">康奈尔大学 / 德州大学里奥格兰德河谷分校</p></div>
+          <a class="card" href="https://arxiv.org/abs/2610.28410v1" target="_blank" rel="noopener noreferrer">
+            <span class="card-num">06</span>
+            <div class="card-body">
+              <h4 class="card-title">影像 AutoML 智能体：先查证据，再并行调参</h4>
+              <p class="card-summary">MedicalMLOmni 先检索公开研究，用检索证据选择训练架构和配置，再由多个智能体并行提出超参数调整并执行训练。作者报告在 20 个公开基准中的 19 个取得所比方法的最高分；PMC-VQA 上更广泛预训练的视觉语言模型领先。同骨干与人工配置对照比单看排行榜更有助于判断工作流的贡献。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>通用 AutoML 不一定能选对医学影像的预处理和损失；不同论文的调参经验也难以追溯。</li>
+                <li><strong>方法与数据</strong>在 AMOS、KiTS23 等八个分割基准上平均 Dice 为 0.910，论文中的 nnU-Net 对照为 0.891；还评估了分类和视觉问答，设同骨干及人工配置对照，并在规划器敏感性分析中纳入商业 GPT-4o。</li>
+                <li><strong>局限与迁移</strong>检索语料会变动，公开基准结果不代表罕见扫描协议。若迁移到 PET/CT，先冻结语料、病例划分和 GPU 时限，屏蔽目标测试集资料，再与同骨干人工配置比较。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Agent · 可迁移基线/方法</span><span class="source-chip">ArXiv · 约翰斯·霍普金斯大学</span><span class="evidence">预印本 v1（未经同行评审）· 多基准工作流评估</span><time class="time" datetime="2026-10-20">2026年10月20日</time></div>
+            </div>
           </a>
-          <a class="card" href="https://arxiv.org/abs/2611.29305" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">09</span><div class="card-body"><h4 class="card-title">CT-Navigator：像放射科医师那样翻层、调窗、调工具</h4><p class="card-summary"><span class="card-label">摘要</span>临床 CT 判读是渐进式的：从全序列到单层、到感兴趣区，必要时调用外部工具。现有 3D 医学多模态大模型多把专用 3D 编码器接到语言模型上，未充分利用通用模型原生的 2D 视觉与智能体能力；且在一次性指令数据上训练，缺少迭代推理与视觉证据定位。作者提出“智能体式感知”（agentic perception）：让通用多模态大模型像放射科医师一样分层浏览 CT（选序列、翻层、放大、调窗），并调用放射学工具，把结论逐步锚定在可追溯的视觉证据上。为建立该能力，构建 8904 条视觉思维链轨迹做冷启动监督微调，再在 33219 个问题上做强化学习，用数据选择与动态采样优先保留有信息量的信号；同时发布 CTNavi-Bench（7000 题，覆盖全身解剖区）。结果：CTNavi-Bench 准确率 79.50%，比最强基线高 17.59%，并在 Merlin、CT-RATE、DeepTumorVQA 三个外部基准的零样本评测中表现稳定（每个基准取 4000 题的均衡子集）。</p><hr class="card-divider"><p class="review-note"><span class="card-label card-label--review">评价</span>思路是对的：不是再训一个更强的 3D 编码器，而是把“看图的方式”变成可学习的策略——分层浏览加工具调用会自然产生可审计的中间证据，这比一次性输出结论的模型更适合需要复核的场景。17.59% 的幅度要注意基线设置：同规模通用多模态模型若未经视觉思维链与强化学习，本来就弱于专用 3D 模型，因此这个数字衡量的是训练范式，而不是架构优劣。需要保留的点：CTNavi-Bench 由作者自建，题目分布与真实报告需求的匹配度未知；外部基准只做零样本，未报微调后的上限；训练数据中的 Merlin、CT-RATE 问答由大模型生成，存在教师模型偏差；作者多人署名京东健康，工具调用模块与商业产品的关系需在方法细节中核对。对 PET/CT 的启示：这套策略与模态无关，可直接迁移，但 PET 的窗宽窗位对应的是 SUV 标尺，智能体必须能读定量值而不只是调窗。</p><div class="card-meta"><span class="topic-chip">医学影像 Agent · 可追溯 CT 判读</span><span class="source-chip">arXiv</span><span class="evidence">预印本（2611.29305）· 基准 + 强化学习</span><time class="time">11月22日</time></div><p class="affil-note">新加坡国立大学 / 复旦大学 / 北京航空航天大学 / 耶鲁大学 / 京东健康</p></div>
+        </div>
+      </section>
+      <section id="direction-medical-world-model" class="research-group" aria-labelledby="direction-medical-world-model-title">
+        <header class="group-heading"><span class="group-index">R.05 / RESEARCH PROFILE</span><h3 id="direction-medical-world-model-title" class="group-title">医学世界模型</h3><span class="group-count">1 paper</span></header>
+        <div class="card-grid">
+          <a class="card" href="https://arxiv.org/abs/2610.25333v1" target="_blank" rel="noopener noreferrer">
+            <span class="card-num">07</span>
+            <div class="card-body">
+              <h4 class="card-title">乳腺癌纵向 MRI：先学应答状态，再预测病理结局</h4>
+              <p class="card-summary">CoRe-WM 不直接把多次影像拼起来预测病理完全缓解（pCR）。它以既往 DCE-MRI 表征、患者临床特征和已分配治疗为条件，先预测下一次影像的潜在状态，再冻结模型，用线性分类头从各时点状态读出 pCR。源队列上加入随访提高了 AUROC，但独立试验队列未复制这种随时间提升的走势。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>只用治疗前影像看不到随访变化；直接监督终点也难以判断模型是否学到了状态演变。</li>
+                <li><strong>方法与数据</strong>使用 I-SPY2 的 808 人做五折患者级验证，并在 I-SPY1 的 156 人上不重新拟合地测试。I-SPY2 从仅用基线到加入两次随访，AUROC 从 0.734 升至 0.762；I-SPY1 的早期两时点 AUROC 为 0.732，同时间点的两阶段双任务基线为 0.764。</li>
+                <li><strong>局限与迁移</strong>表现明显依赖受体等临床变量，且几何特征部分为手工定义；治疗条件与亚型相关，不能据此做因果或反事实推断。若迁移到纵向 PET/CT，先与只用临床资料及只用 SUV/体积变化的基线比较，再按中心、随访时点和示踪剂验证。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码；作者表示计划随正式发表开放。</p>
+              <div class="card-meta"><span class="topic-chip">医学世界模型 · 可迁移基线/方法</span><span class="source-chip">ArXiv · 新泽西理工学院 / 佐治亚大学</span><span class="evidence">预印本 v1（未经同行评审）· 既有试验数据二次分析</span><time class="time" datetime="2026-10-18">2026年10月18日</time></div>
+            </div>
           </a>
         </div>
       </section>
@@ -255,10 +339,21 @@
 
   <section id="tips" class="section section--tips">
     <header class="section-heading"><span class="section-index">02 / PRACTICE</span><h2 class="section-title">今日 Tips</h2><p class="section-note">面向硕博科研入门；每条都给出来源、适用条件和常见误区。</p></header>
+    <div class="evidence-note"><strong>Learning note</strong><span>Tips 用于科研学习与实验设计。来自单篇论文的启发必须标明研究边界，不写成已经形成共识的指南。</span></div>
     <div class="card-grid tips-grid">
-          <a class="card" href="https://doi.org/10.1088/1361-6560/aeb798" target="_blank" rel="noopener noreferrer">
-            <span class="card-num">10</span><div class="card-body"><h3 class="card-title">小病灶 SUV 为何系统性偏低：部分容积与恢复系数</h3><p class="card-summary">PET 的有效空间分辨率通常在 4–6 mm 量级，大于小病灶、薄壁结构与淋巴结，病灶信号会与背景相互渗入：峰值被稀释、边缘被抹平，这就是部分容积效应（PVE）。本期颈动脉炎症分割研究给出一个可对照的数量级——在带体素级真值的蒙特卡洛模拟数据上，未做校正的摄取估计误差（ENRMSE）在 0.57–0.68，而把部分容积与组织分数一起建模后可降到 0.24。为什么重要：当研究终点是 SUVmax、MTV 或按阈值定义的代谢反应时，PVE 会让小病灶 SUV 被低估、体积随阈值与背景漂移，而且这种偏差与病灶大小相关，恰好与“负荷越大预后越差”的临床假设同向，容易被误读成生物学信号。</p><ul class="card-points"><li><strong>操作要点</strong>① 方法学中明确报告重建参数（PSF、迭代次数、后滤波）与体素大小，它们直接决定 PVE 幅度；② 对直径小于约 2–3 倍 FWHM 的目标，同时报告未校正与校正后的 SUV，并说明恢复系数的来源与标定方式；③ 按病灶大小分层做敏感性分析，检查结论是否只在某一层成立；④ 若用固定阈值（如 SUV≥2.5 或 41% SUVmax）勾画，报告阈值扰动下体积的稳定性。</li><li><strong>适用条件</strong>适用于以定量摄取或体积为终点的小目标研究（淋巴结、斑块、心肌壁、小结节）；不适用于仅做定性判读、或以大于 3 cm 肿块为主的数据集；也不适用于缺少重建参数记录的历史数据，因为无法回溯 PVE 幅度。</li><li><strong>常见误区</strong>① 把不同中心、不同重建的 SUV 直接合并比较，忽略 PVE 与 PSF 差异；② 认为做了部分容积校正就一定更准——校正会放大噪声，小目标上恢复系数本身不确定，可能引入更大方差；③ 用 Dice 或视觉相似度代替定量误差来评价校正效果。</li></ul><div class="card-meta"><span class="topic-chip">Tips · PET 定量与部分容积</span><span class="source-chip">Physics in Medicine &amp; Biology（本期研究）</span><span class="evidence official">单篇研究的实践启发 · 非共识指南</span><time class="time">11月16日</time></div></div>
-          </a>
+      <a class="card" href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html" target="_blank" rel="noopener noreferrer">
+        <span class="card-num">08</span>
+        <div class="card-body">
+          <h3 class="card-title">PET/CT 堆叠切片，按物理坐标而不是文件顺序</h3>
+          <p class="card-summary">DICOM 的 Image Position (Patient) 标记每层首个体素中心的位置，Image Orientation (Patient) 给出行、列方向；结合 Pixel Spacing 才能把像素映射到患者坐标。PET、CT 与掩膜即使数组形状一样，也可能方向相反或相互偏移。直接按数组索引拼接，可能把病灶配到错误的 CT 解剖位置。</p>
+          <ul class="card-points">
+            <li><strong>操作要点</strong>在同一序列内读取方向 (0020,0037) 和位置 (0020,0032)。对平行切片，用行、列方向的叉积作法向量，按位置在法向上的投影排序；检查相邻投影差是否有重复或异常间隔。再把 PET、CT 和掩膜放到可比较的物理空间，在三个正交平面叠加质控。</li>
+            <li><strong>适用条件</strong>适用于几何字段齐全、方向一致的常规单帧平行切片。增强多帧、方向混杂或层间距不规则时，需单独解析帧几何，不能直接套用均匀体数据的假设。</li>
+            <li><strong>常见误区</strong>不要用文件名或 Instance Number 替代患者坐标，也不要把名义层厚 Slice Thickness 当成切片中心间距。坐标和方向检查是配准质控的一部分，不会自动消除患者运动。</li>
+          </ul>
+          <div class="card-meta"><span class="topic-chip">Tips · DICOM 几何与配准质控</span><span class="source-chip">DICOM / NEMA · PS3.3 C.7.6.2</span><span class="evidence official">技术标准 · 2026e 版</span><time class="time" datetime="2026-11">2026年11月（版本）</time></div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -266,7 +361,7 @@
 </main>
 
 <footer>
-  <div class="shell footer-inner"><span>共 <strong>10</strong> 条 · 实际数据源：<span class="research-sources">EJNMMI Physics（2 篇）· IEEE TBME（1 篇）· Physics in Medicine &amp; Biology（2 篇）· Nature Communications（1 篇）· arXiv（3 篇）· PubMed / OpenAlex / Crossref / GitHub（发现与核验）</span></span><span>最后更新：2026年11月30日 15:35 · 北京时间</span></div>
+  <div class="shell footer-inner"><span>共 <strong>8</strong> 条 · 实际数据源：<span class="research-sources"><a href="https://jnm.snmjournals.org/content/early/2026/11/12/jnumed.126.272702" target="_blank" rel="noopener noreferrer">JNM（1 篇）</a> · <a href="https://papers.miccai.org/miccai-2026-sat/CaPTion_039.html" target="_blank" rel="noopener noreferrer">MICCAI CaPTion（1 篇）</a> · <a href="https://doi.org/10.1097/MNM.0000000000002236" target="_blank" rel="noopener noreferrer">Nucl Med Commun（1 篇）</a> · <a href="https://arxiv.org/abs/2610.40284v1" target="_blank" rel="noopener noreferrer">ArXiv（4 篇）</a> · <a href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html" target="_blank" rel="noopener noreferrer">DICOM / NEMA（Tips）</a></span></span><span>最后更新：2026年12月1日 20:17 · 北京时间</span></div>
 </footer>
 
 <script>
