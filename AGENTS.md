@@ -231,10 +231,10 @@ DATETIME: YYYY-MM-DD
 
 ## 4. HTML 视觉与 DOM 契约
 
-- `template.html` 使用 `data-template="clinical-dossier-v3"`；日常自动化不得修改模板。
-- 一级固定锚点为 `#research` 与 `#tips`；严格沿用模板中的单一内联 `<style>`、单一内联 `<script>`、响应式网格、无障碍跳转链接、焦点样式与 `prefers-reduced-motion`，零 CDN、零外部字体、零外部图片。
-- **顶栏「做同款」按钮**：内联 GitHub SVG 图标 + 文字「做同款」，链接到 `1.1` 配置的 GitHub 仓库主页（`target="_blank" rel="noopener noreferrer"`）。
-- **日期切换 Combobox（`#issue-select`）**：默认选中当前最新一期；`<select>` 预填最新一期与 `daily/index.txt` 中的往期日期选项，同时在前端动态拉取 `daily/index.txt` 与对应 `daily/<date>.txt` 实时渲染历史期内容、统计与导航，切回最新一期即秒级恢复内嵌首页，支持 `?date=YYYY-MM-DD` 网址直达。
+- `template.html` 使用 `data-template="clinical-dossier-v4"`（象牙纸期刊浅色默认主题 + 暗黑模式一键切换）；日常自动化不得修改模板。
+- 一级固定锚点为 `#research` 与 `#tips`；严格沿用模板中的单一内联 `<style>`、单一内联 `<script>`、响应式自适应网格、无障碍跳转链接、焦点样式与 `prefers-reduced-motion`，零 CDN、零外部字体、零外部图片。
+- **顶栏控件**：右侧包含**浅色/暗黑主题切换按钮（`#theme-toggle`）**与**「做同款」按钮**（内联 GitHub SVG 图标 + 文字「做同款」，链接到 `1.1` 配置的 GitHub 仓库主页，`target="_blank" rel="noopener noreferrer"`）。
+- **日期切换 Combobox（`#issue-select`）**：位于右侧本期统计卡，默认选中当前最新一期；`<select>` 预填最新一期与 `daily/index.txt` 中的往期日期选项，同时在前端动态拉取 `daily/index.txt` 与对应 `daily/<date>.txt` 实时渲染历史期内容、统计与导航，切回最新一期即秒级恢复内嵌首页，支持 `?date=YYYY-MM-DD` 网址直达。
 - 页脚只列出本期**实际收录**的数据源；`index.html` 不得残留 `{{...}}` 占位符；所有外链均带 `target="_blank" rel="noopener noreferrer"`。
 
 ---
