@@ -1,0 +1,154 @@
+DATE: 2026-12-01
+DATE_CN: 2026年12月1日
+WEEKDAY: 星期二
+UPDATED: 2026年12月1日 20:17
+RESEARCH_COUNT: 7
+TIPS_COUNT: 1
+TOTAL_COUNT: 8
+DECK: 本期关注 PET/CT 分割里三个不能互相替代的结果：少报假阳性、少漏小病灶、估准患者肿瘤负荷。另看 PET/CT 自监督预训练怎样迁移到独立队列，以及纵向疗效世界模型怎样做跨队列对照。
+EVIDENCE_NOTE: 以下为研究信息摘要，不代表方法已经完成临床验证。预印本、会议研究、回顾性研究和前瞻性试验的证据不能互换；重复使用训练队列的基准结果不算外部验证。
+SOURCES: JNM（1 篇）|https://jnm.snmjournals.org/content/early/2026/11/12/jnumed.126.272702 ; MICCAI CaPTion（1 篇）|https://papers.miccai.org/miccai-2026-sat/CaPTion_039.html ; Nucl Med Commun（1 篇）|https://doi.org/10.1097/MNM.0000000000002236 ; ArXiv（4 篇）|https://arxiv.org/abs/2610.40284v1 ; DICOM / NEMA（Tips）|https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html
+
+=== GROUP ===
+ID: direction-nuclear-medicine-segmentation
+INDEX: R.01 / RESEARCH PROFILE
+TITLE: 核医学深度学习分割
+
+--- PAPER ---
+NUM: 01
+TITLE: 报告引导的 PSMA 分割：少报假阳性，未证实轮廓改善
+URL: https://jnm.snmjournals.org/content/early/2026/11/12/jnumed.126.272702
+SUMMARY: 纯图像模型容易把 PSMA 生理摄取误报为前列腺癌病灶。作者把常规报告的语义加入 3D SegResNet；BiomedVLP 编码平均每患者少报近 4 个假阳性病灶，整体掩膜的 5 mm 表面 Dice 从 0.638 升到 0.705。但按三种规则只对匹配的真阳性病灶评估时，未发现显著轮廓改善。压低误报与画准已检出的病灶，是两个不同的实验目标。
+POINT: 研究痛点 | 区分生理和病理摄取很耗人工；仅看整体表面指标，容易把删除孤立假阳性理解成勾画更准。
+POINT: 方法与数据 | 284 例 ⁶⁸Ga-PSMA-11 PET/CT 按患者分为 243 例开发、41 例留出测试。对比纯图像与四种报告编码（BiomedVLP、RadGraph、两种含商业 GPT 模型的方案）。BiomedVLP 的体素精确率提高 0.099、召回下降 0.051；各模型的病灶级敏感度变化均未达统计显著。
+POINT: 局限与迁移 | 没有独立外部验证，推理依赖报告。用于鼻咽癌 FDG-PET/CT 时，先锁定推理阶段实际可获得的文本，设纯图像对照，分别评价每例假阳性数和真阳性病灶轮廓，避免参考勾画信息泄漏到文本输入。
+RESOURCE: 未核验到官方代码。
+TOPIC: 核医学深度学习分割
+SOURCE: JNM · BC 癌症研究所 / 不列颠哥伦比亚大学
+EVIDENCE: 同行评审 · Online First · 回顾性留出测试
+TIME: 19 天前
+DATETIME: 2026-11-12
+
+--- PAPER ---
+NUM: 02
+TITLE: 按漏检和误报连通域训练 PET/CT 分割
+URL: https://papers.miccai.org/miccai-2026-sat/CaPTion_039.html
+SUMMARY: 全身 Dice 看起来不错，单个小病灶仍可能完全漏掉。PWEG-FNFP 在交叉熵与 Dice 损失之外，按预测概率分别纠正漏检和误报连通域。加入病灶中心监督后，内部测试的小病灶检出改善最明显；外部 AutoPET 上极小病灶仍难检出，体素重叠和病灶级 F1 的最佳配置也不相同。
+POINT: 研究痛点 | 大病灶在体素损失中影响更大；只改整体重叠，不一定能减少漏掉的病灶个数。
+POINT: 方法与数据 | 双通道 3D nnU-Net；单中心纵向肺癌 FDG-PET/CT 共 927 次扫描，835 次开发、92 次内部测试，同一患者不跨集合。对比 CE+Dice、BlobLoss、ICI 等：外部 AutoPET（原文未列扫描数）上，不加中心项的 PWEG-FNFP 平均 Dice 为 0.4664，CE+Dice 为 0.3642；带中心项的配置取得最高汇总病灶 F1（0.407）。
+POINT: 局限与迁移 | 错误连通域仍靠硬阈值筛选；外部域偏移和极小目标误报未解决。用于鼻咽癌时，应分别按原发灶、转移淋巴结及病灶体积分层，并同时报告病灶召回和每例假阳性数。
+RESOURCE: 未核验到官方代码；论文列出了损失设置和复现对照。
+TOPIC: 核医学深度学习分割
+SOURCE: MICCAI · 蔚蓝海岸大学 / Centre Antoine Lacassagne
+EVIDENCE: MICCAI CaPTion 研讨会开放论文 · 回顾性基准
+TIME: 2026年9月21日
+DATETIME: 2026-09-21
+
+--- PAPER ---
+NUM: 03
+TITLE: Dice 排名不能替患者级肿瘤负荷把关
+URL: https://arxiv.org/abs/2611.05564v1
+SUMMARY: 这项研究复评已有深度分割模型。对五个 FDG 模型，按平均 Dice 从高到低与按平均相对代谢肿瘤体积（MTV）误差从低到高排序，名次一致。但在 LesionTracer 的微调折外预测中，FDG 队列的 489 名肿瘤阳性患者里有 82 名（16.8%）按 Dice 0.80 和相对 MTV 误差 25% 两个研究阈值得到不同判定。假阳性与假阴性体积还可能彼此抵消，使净体积误差看似很小。
+POINT: 研究痛点 | 勾画重叠、患者总负荷和漏掉的病灶数衡量不同目标，只报均值难以发现个体失败。
+POINT: 方法与数据 | 使用 autoPET 的 1,014 次 FDG 扫描（900 人）和 597 次 PSMA 扫描；评估 LesionTracer 的微调折外预测，另比较包括它及 IKIM、BAMF 在内的五个已发布模型。FDG 肿瘤阳性患者里有 236 人在每个模型的结果中都至少被漏掉一处病灶，但各模型所漏不一定相同；PSMA 队列也可见患者级指标不一致。
+POINT: 局限与迁移 | FDG 折外只隔离微调，监督预训练已见同一 FDG 队列；五模型比较也有训练暴露。作者含 RNET Technologies 公司成员。建议用完全未暴露的 PET/CT 病例，分别报告患者负荷误差、漏灶数和空间重叠；不要把文中阈值当成临床标准。
+RESOURCE: 未核验到官方代码；原文列明了参评模型和折重建方法。
+TOPIC: 核医学深度学习分割
+SOURCE: ArXiv · 犹他大学
+EVIDENCE: 预印本 v1（未经同行评审）· 公开基准再分析
+TIME: 28 天前
+DATETIME: 2026-11-03
+
+=== GROUP ===
+ID: direction-nuclear-medicine-classification
+INDEX: R.02 / RESEARCH PROFILE
+TITLE: 核医学深度学习分类
+
+--- PAPER ---
+NUM: 04
+TITLE: FDG PET/CT 区分肺鳞癌与腺癌：早融合对照
+URL: https://doi.org/10.1097/MNM.0000000000002236
+SUMMARY: 作者在治疗前 FDG PET/CT 上比较四种深度分类策略。把 PET 和 CT 各三张相邻轴位切片直接堆成六个输入通道，比单模态和双分支方案取得更高的平均 AUC；双分支则有更高的平均敏感度。研究提供了同一任务下的融合对照，不能证明影像可以替代病理分型。
+POINT: 研究痛点 | 代谢与解剖信号可能互补，但复杂的双分支不一定比输入拼接更有效。
+POINT: 方法与数据 | 220 名有病理结果的患者（86 名鳞癌、134 名腺癌）；以病灶掩膜面积最大层和相邻两层为 2.5D 输入。五折分层交叉验证中，六通道早融合平均 AUC 为 0.766 ± 0.082，平衡准确率为 0.765 ± 0.071；双分支平均敏感度为 0.755 ± 0.144。
+POINT: 局限与迁移 | 依赖已有病灶掩膜选层，尚需独立队列验证。若迁移到头颈部分类，应检查两模态的切片是否位于同一物理位置，预先固定 ROI 来源和分类标签定义，再在相同划分上比较融合策略。
+RESOURCE: 未核验到官方代码。
+TOPIC: 核医学深度学习分类
+SOURCE: Nucl Med Commun · 贵州医科大学附属医院
+EVIDENCE: 同行评审 · 在线发表 · 回顾性内部验证
+TIME: 2026年9月24日
+DATETIME: 2026-09-24
+
+=== GROUP ===
+ID: direction-medical-imaging-foundation-model
+INDEX: R.03 / RESEARCH PROFILE
+TITLE: 医学影像基础模型
+
+--- PAPER ---
+NUM: 05
+TITLE: LoRe-MIM：用跨模态遮蔽预训练全身 PET/CT
+URL: https://arxiv.org/abs/2610.40284v1
+SUMMARY: LoRe-MIM 把 PET、CT 的局部块随机置零或换成另一模态的对应块，再重建原图，让网络学习各自的结构及两者的对应关系。作者评估了重建、图块分类、全身病灶分割、标注效率和受扰动时的稳健性。少标注时预训练的收益更明显；独立 Deep-PSMA 外测的 Dice 也提升，但最高 Dice 的配置并非所有病灶级指标都占优。
+POINT: 研究痛点 | 大规模配对标注稀缺；单模态式遮蔽没有直接学习代谢与解剖信号之间的对应关系。
+POINT: 方法与数据 | 汇集 6,531 次扫描，取 AutoPET-III、SPADE、VI-MED 和 Dartmouth Hitchcock 医疗中心的 5,910 次无标注扫描预训练。分割只在 AutoPET-III 开发集微调；留出集 Dice 为 0.581，从头训练的 nnU-Net 为 0.566；独立 Deep-PSMA（100 人、双示踪剂共 200 次扫描）为 0.613 对 0.561。
+POINT: 局限与迁移 | 图块癌/非癌分类不能替代患者级诊断，模拟错位也不等于实际呼吸或体位错位。复现时优先比较同一 SwinUNETR 从头训练与预训练，固定标注比例，并验证鼻咽区域、不同示踪剂及配准误差下的病灶级结果。
+RESOURCE: 未核验到官方代码。
+TOPIC: 医学影像基础模型
+SOURCE: ArXiv · 达特茅斯学院盖泽尔医学院 / 耶鲁大学
+EVIDENCE: 预印本 v1（未经同行评审）· 多任务基准与独立队列测试
+TIME: 2026年10月29日
+DATETIME: 2026-10-29
+
+=== GROUP ===
+ID: direction-medical-imaging-agent
+INDEX: R.04 / RESEARCH PROFILE
+TITLE: 医学影像 Agent
+
+--- PAPER ---
+NUM: 06
+TITLE: 影像 AutoML 智能体：先查证据，再并行调参
+URL: https://arxiv.org/abs/2610.28410v1
+SUMMARY: MedicalMLOmni 先检索公开研究，用检索证据选择训练架构和配置，再由多个智能体并行提出超参数调整并执行训练。作者报告在 20 个公开基准中的 19 个取得所比方法的最高分；PMC-VQA 上更广泛预训练的视觉语言模型领先。同骨干与人工配置对照比单看排行榜更有助于判断工作流的贡献。
+POINT: 研究痛点 | 通用 AutoML 不一定能选对医学影像的预处理和损失；不同论文的调参经验也难以追溯。
+POINT: 方法与数据 | 在 AMOS、KiTS23 等八个分割基准上平均 Dice 为 0.910，论文中的 nnU-Net 对照为 0.891；还评估了分类和视觉问答，设同骨干及人工配置对照，并在规划器敏感性分析中纳入商业 GPT-4o。
+POINT: 局限与迁移 | 检索语料会变动，公开基准结果不代表罕见扫描协议。若迁移到 PET/CT，先冻结语料、病例划分和 GPU 时限，屏蔽目标测试集资料，再与同骨干人工配置比较。
+RESOURCE: 未核验到官方代码。
+TOPIC: 医学影像 Agent · 可迁移基线/方法
+SOURCE: ArXiv · 约翰斯·霍普金斯大学
+EVIDENCE: 预印本 v1（未经同行评审）· 多基准工作流评估
+TIME: 2026年10月20日
+DATETIME: 2026-10-20
+
+=== GROUP ===
+ID: direction-medical-world-model
+INDEX: R.05 / RESEARCH PROFILE
+TITLE: 医学世界模型
+
+--- PAPER ---
+NUM: 07
+TITLE: 乳腺癌纵向 MRI：先学应答状态，再预测病理结局
+URL: https://arxiv.org/abs/2610.25333v1
+SUMMARY: CoRe-WM 不直接把多次影像拼起来预测病理完全缓解（pCR）。它以既往 DCE-MRI 表征、患者临床特征和已分配治疗为条件，先预测下一次影像的潜在状态，再冻结模型，用线性分类头从各时点状态读出 pCR。源队列上加入随访提高了 AUROC，但独立试验队列未复制这种随时间提升的走势。
+POINT: 研究痛点 | 只用治疗前影像看不到随访变化；直接监督终点也难以判断模型是否学到了状态演变。
+POINT: 方法与数据 | 使用 I-SPY2 的 808 人做五折患者级验证，并在 I-SPY1 的 156 人上不重新拟合地测试。I-SPY2 从仅用基线到加入两次随访，AUROC 从 0.734 升至 0.762；I-SPY1 的早期两时点 AUROC 为 0.732，同时间点的两阶段双任务基线为 0.764。
+POINT: 局限与迁移 | 表现明显依赖受体等临床变量，且几何特征部分为手工定义；治疗条件与亚型相关，不能据此做因果或反事实推断。若迁移到纵向 PET/CT，先与只用临床资料及只用 SUV/体积变化的基线比较，再按中心、随访时点和示踪剂验证。
+RESOURCE: 未核验到官方代码；作者表示计划随正式发表开放。
+TOPIC: 医学世界模型 · 可迁移基线/方法
+SOURCE: ArXiv · 新泽西理工学院 / 佐治亚大学
+EVIDENCE: 预印本 v1（未经同行评审）· 既有试验数据二次分析
+TIME: 2026年10月18日
+DATETIME: 2026-10-18
+
+=== TIPS ===
+NUM: 08
+TITLE: PET/CT 堆叠切片，按物理坐标而不是文件顺序
+URL: https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html
+SUMMARY: DICOM 的 Image Position (Patient) 标记每层首个体素中心的位置，Image Orientation (Patient) 给出行、列方向；结合 Pixel Spacing 才能把像素映射到患者坐标。PET、CT 与掩膜即使数组形状一样，也可能方向相反或相互偏移。直接按数组索引拼接，可能把病灶配到错误的 CT 解剖位置。
+POINT: 操作要点 | 在同一序列内读取方向 (0020,0037) 和位置 (0020,0032)。对平行切片，用行、列方向的叉积作法向量，按位置在法向上的投影排序；检查相邻投影差是否有重复或异常间隔。再把 PET、CT 和掩膜放到可比较的物理空间，在三个正交平面叠加质控。
+POINT: 适用条件 | 适用于几何字段齐全、方向一致的常规单帧平行切片。增强多帧、方向混杂或层间距不规则时，需单独解析帧几何，不能直接套用均匀体数据的假设。
+POINT: 常见误区 | 不要用文件名或 Instance Number 替代患者坐标，也不要把名义层厚 Slice Thickness 当成切片中心间距。坐标和方向检查是配准质控的一部分，不会自动消除患者运动。
+TOPIC: Tips · DICOM 几何与配准质控
+SOURCE: DICOM / NEMA · PS3.3 C.7.6.2
+EVIDENCE: 技术标准 · 2026e 版
+TIME: 2026年11月（版本）
+DATETIME: 2026-11

@@ -1,0 +1,187 @@
+DATE: 2026-08-28
+DATE_CN: 2026年8月28日
+WEEKDAY: 星期五
+UPDATED: 
+RESEARCH_COUNT: 10
+TIPS_COUNT: 1
+TOTAL_COUNT: 11
+DECK: 围绕 PET/CT 肿瘤分割、基础模型与医学影像 Agent 研究画像，收录经一手页面核验的论文、基线与官方代码；本期覆盖头颈 PET/CT 分割、LLM 病灶判定、医学影像基础模型评估与诊断 Agent，并补充一条关于病灶分割评估的研究型 Tip。
+EVIDENCE_NOTE: 以下为研究信息摘要，不代表方法已经完成临床验证。预印本、会议论文、回顾性研究、基准研究和同行评审 Online 版应分别理解。
+
+=== GROUP ===
+ID: direction-npc-lesion-segmentation
+INDEX: R.01 / PRIORITY
+TITLE: 鼻咽癌原发灶与淋巴结分割
+
+--- PAPER ---
+NUM: 01
+TITLE: 区分性特征提取的 PET/CT 头颈肿瘤分割扩散模型
+URL: https://doi.org/10.1088/1361-6560/ae8e2a
+SUMMARY: 面向放疗规划的头颈肿瘤 PET/CT 自动分割，提出 CED-Diff：区分性特征提取（DFE）显式建模 PET 代谢热点与 CT 解剖边界，任务导向辅助监督（TAS）约束特征学习。在 HeadNeck 数据集上取得评估方法中最高 Dice（66.28%），敏感性 78.70%、精确率 69.08%。
+POINT: 研究痛点 | PET 与 CT 互补但异构，现有融合未显式建模代谢热点与解剖边界，小病灶和边界模糊病灶难以勾画。
+POINT: 方法与数据 | 扩散分割框架 CED-Diff + DFE/TAS；在 HeadNeck 数据集验证，Dice 66.28%、敏感性 78.70%、精确率 69.08%。
+POINT: 局限与迁移 | Dice 约 66% 说明头颈小病灶分割仍困难；数据集非鼻咽癌特异，迁移到 NPC 的 GTVp/GTVn 需在鼻咽癌数据上验证示踪剂、分期与靶区定义差异。
+RESOURCE: 未核验到作者官方代码。
+TOPIC: 头颈 PET/CT 分割
+SOURCE: Phys Med Biol · 沈阳工业大学
+EVIDENCE: 同行评审期刊 · 方法研究
+TIME: 2026年7月21日
+
+=== GROUP ===
+ID: direction-whole-body-lesion-segmentation
+INDEX: R.02 / PRIORITY
+TITLE: 全身 PET/CT 病灶与转移灶分割
+
+--- PAPER ---
+NUM: 02
+TITLE: LLM 推理判定减少 PET 病灶分割假阳性
+URL: https://arxiv.org/abs/2606.28392
+SUMMARY: RADIANT-PET 把病灶分割拆成两段：高灵敏度分割器（SUV 阈值或改进 nnUNet）生成宽松候选，再将候选转为结构化文本描述（摄取强度、形态、解剖上下文），由 LLM 判定真病灶与假阳性，可用 GRPO 强化学习优化病灶级分类并可选结合放射报告。在 AutoPET 与 OSU 测试队列上持续优于强图像基线，加入放射报告时提升最大。
+POINT: 研究痛点 | 生理性摄取与伪影可模仿恶性信号，纯图像分割模型难以区分，限制肿瘤负荷量化可靠性。
+POINT: 方法与数据 | 高灵敏度候选生成 + LLM 逐区域判定（GRPO 优化）；在 AutoPET 与 OSU 队列评估，优于图像单模态基线。
+POINT: 局限与迁移 | 作者承认文本化可能丢失精细视觉线索，需消融验证；迁移到鼻咽癌需重新验证候选生成阈值与 LLM 判定依据。
+RESOURCE: 官方仓库 github.com/jwang-580/RADIANT-PET（含权重与复现说明）。
+TOPIC: 病灶分割与判定
+SOURCE: ArXiv · 俄亥俄州立大学
+EVIDENCE: 预印本 · 方法研究
+TIME: 2026年6月23日
+
+--- PAPER ---
+NUM: 03
+TITLE: 双基础模型互蒸馏：5 例标注达 PET/CT 分割 SOTA
+URL: https://arxiv.org/abs/2606.15611
+SUMMARY: MuDuo 将结构域基础模型 SAM-Med3D（CT）与功能域基础模型 SegAnyPET（PET）作为双教师，向轻量学生网络互蒸馏，无需人工提示即可利用未标注数据做半监督 PET/CT 分割。在 AutoPET 数据集上仅用 5 例标注即取得当时最优结果。
+POINT: 研究痛点 | PET/CT 分割标注成本高；SAM-Med3D 与 SegAnyPET 等基础模型模态特异且需人工提示。
+POINT: 方法与数据 | 双教师互蒸馏框架 MuDuo；AutoPET 数据集，5 例标注达 SOTA。
+POINT: 局限与迁移 | AutoPET 为 FDG 全身病灶场景；迁移到鼻咽癌或其他示踪剂需验证教师模型覆盖度与伪标签质量。
+RESOURCE: 官方仓库 github.com/Wu-beining/MuDuo；基线可复现 AutoPET 设置。
+TOPIC: 基础模型蒸馏
+SOURCE: MICCAI 2026 · 中南大学
+EVIDENCE: 会议论文 · 方法研究
+TIME: 2026年6月14日
+
+--- PAPER ---
+NUM: 04
+TITLE: AutoPET 权重迁移的 NSCLC PET/CT 分割基准
+URL: https://doi.org/10.3390/jimaging12080364
+SUMMARY: 在组织学确认的越南 NSCLC PET/CT 数据集上系统比较 ResNet-3D U-Net、nnU-Net v2 与 Swin UNETR，并用 AutoPET II 权重初始化微调 nnU-Net 检验跨域迁移。微调版达到 DSC 83.4%、HD95 5.1mm，比 nnU-Net v2 提升 6.8% DSC 且训练时间减少 37.5%；MTV 与金标准强相关（Pearson r=0.96）。
+POINT: 研究痛点 | 深度学习模型跨临床域泛化受扫描协议与人群差异限制，新中心缺少基准验证。
+POINT: 方法与数据 | 三种架构从零训练对比 + AutoPET II 权重迁移微调；内部越南数据集，DSC 83.4±6.5%、precision 89.6±8.2%。
+POINT: 局限与迁移 | 单中心内部数据且样本量有限（原文未披露具体数量）；第一作者受雇 Viettel（商业参与）；其“预训练权重迁移 + 统一评估协议”可迁移到 PET/CT 病灶分割复现。
+RESOURCE: 未核验到作者官方代码；AutoPET II 公开权重可作为迁移基线。
+TOPIC: 迁移学习基准
+SOURCE: J Imaging · 河内科技大学
+EVIDENCE: 同行评审期刊 · 回顾性基准研究
+TIME: 2026年8月8日
+
+=== GROUP ===
+ID: direction-petct-foundation-model
+INDEX: R.03 / METHOD TRANSFER
+TITLE: PET/CT 基础模型
+
+--- PAPER ---
+NUM: 05
+TITLE: 统一病理与放射的多维医学视觉基础模型
+URL: https://arxiv.org/abs/2608.16268
+SUMMARY: CoM3eT 用注意力建模多维上下文，统一病理与放射、稀疏与密集预测、二维与三维输入，一个模型同时覆盖分割、分类与报告生成。在 UNICORN 开放竞赛（5 个断层 + 4 个全切片 + 3 个二维数据集）中总体、放射学与病理学均获第一；少于 2.5% 参数微调即可媲美全量微调，联邦学习性能接近集中训练。
+POINT: 研究痛点 | 医学基础模型通常局限于单一专科、单一输出类型或单一输入维度，跨任务复用困难。
+POINT: 方法与数据 | 多维上下文注意力建模；UNICORN 竞赛 12 个数据集，双领域第一；联邦学习与参数高效微调验证。
+POINT: 局限与迁移 | 竞赛基准不等于临床验证；研究含西门子医疗商业参与；迁移到 PET/CT 病灶分割需验证断层任务覆盖与 PET 模态表征。
+RESOURCE: 未核验到作者官方代码；UNICORN 竞赛基线与数据公开可用。
+TOPIC: 医学影像基础模型
+SOURCE: ArXiv · Fraunhofer MEVIS
+EVIDENCE: 预印本 · 竞赛基准研究
+TIME: 2026年8月17日
+
+--- PAPER ---
+NUM: 06
+TITLE: 自监督功能引导解耦的免微调脑表征
+URL: https://doi.org/10.1109/TMI.2026.3727625
+SUMMARY: SF-DisenNet 以个体静息态功能连接（FC）为神经生物学监督信号，学习与功能组织对齐的结构 MRI 表征，无需疾病标签：图谱引导解剖映射单元把局部 patch 聚合为区域嵌入，配对关系与 FC 对齐，独立性正则促进区域解耦。UK Biobank 单阶段预训练后免微调迁移到 AD/MCI、ASD、PD 等任务。
+POINT: 研究痛点 | 神经影像“一病一模型”限制知识迁移；结构像表征常依赖预定义特征或疾病标签。
+POINT: 方法与数据 | 自监督功能对齐 + 区域解耦；UK Biobank 预训练、ADNI 纵向验证，SC-FC 指纹匹配 95.1%。
+POINT: 局限与迁移 | 模态为脑 MRI/fMRI，非 PET/CT；其“自监督解耦 + 免微调迁移”范式可迁移，但需在 PET/CT 上构建功能-结构对齐的监督信号并验证。
+RESOURCE: 官方仓库 github.com/k-Jayus/BRAIN（论文接收后开源，当前为 README 预告）。
+TOPIC: 自监督表征
+SOURCE: IEEE TMI · 深圳大学
+EVIDENCE: 同行评审 Online · 方法研究
+TIME: 2天前
+
+--- PAPER ---
+NUM: 07
+TITLE: CT 基础模型系统评估：聚合策略不是性能关键
+URL: https://doi.org/10.1007/s11548-026-03786-x
+SUMMARY: 在 200 张腹部 CT 的器官级异常二分类上系统评估 5 个医学影像基础模型与 6 种特征聚合策略（含 attention 多实例学习）。结果显示 3D CT-native 模型整体优于 2D 多模态模型，而任何聚合策略都未显著超过 mean pooling（attention MIL 与 mean 的 ΔAUC=0.008）；所有表现较好模型对局灶异常均低于弥漫异常（最大 ΔAUC=0.108）。
+POINT: 研究痛点 | 基础模型作冻结特征提取器时，模型选择、聚合策略与异常类型对下游性能的影响不明。
+POINT: 方法与数据 | SPECTRE、TAP-CT、CT-FM 等 5 模型 × 6 聚合策略；200 张 CT 注释测试集。
+POINT: 局限与迁移 | 任务为 CT 分类而非 PET/CT 分割；局灶异常编码不足提示小病灶需定位感知预训练，对 PET/CT 小病灶检测有迁移启发，需体素级验证。
+RESOURCE: 未核验到作者官方代码；所列基础模型权重为公开基线。
+TOPIC: 基础模型评估
+SOURCE: IJCARS · Radboudumc
+EVIDENCE: 同行评审 Online · 基准评估研究
+TIME: 昨天
+
+=== GROUP ===
+ID: direction-medical-imaging-agent
+INDEX: R.04 / PRIORITY
+TITLE: 医学影像 Agent
+
+--- PAPER ---
+NUM: 08
+TITLE: 反射式证据验证的医学影像诊断 Agent
+URL: https://arxiv.org/abs/2608.10827
+SUMMARY: MIRA 让医学视觉 Agent 在调用 zooming、grounding、pointing、旋转、测量与网络搜索等工具时同步评估证据的相关性与一致性，验证工具动作是否必要、证据是否支持当前诊断假设。两阶段训练：工具增强蒙特卡洛树搜索数据引擎构造监督轨迹，再用强化学习做在线反射原则演化。九个医学视觉推理基准平均 64.73 分，较 Qwen3-VL-8B 提升 7.44 分，有用工具判定从 56.2% 升至 73.8%。
+POINT: 研究痛点 | 无差别工具调用会引入噪声或误导性证据，诊断 Agent 需要反射式验证而非一味调用工具。
+POINT: 方法与数据 | MCTS 数据引擎 + RL 原则演化；9 个医学视觉推理基准，含工具使用判定消融。
+POINT: 局限与迁移 | 评估基于医学视觉推理基准而非 PET/CT 分割工作流；迁移到影像科研 Agent（预处理/分割/质控/报告）需扩展影像工具链并保留证据追踪。
+RESOURCE: 官方项目页 MIRA-VL.github.io（作者关联）。
+TOPIC: 诊断 Agent
+SOURCE: ArXiv · 同济大学
+EVIDENCE: 预印本 · 方法研究
+TIME: 2026年8月11日
+
+=== GROUP ===
+ID: direction-transferable-baseline
+INDEX: R.05 / SUPPORTING
+TITLE: 可迁移基线与研究方法
+
+--- PAPER ---
+NUM: 09
+TITLE: 准确率不等于视觉理解：13 个 VLM 胸片评估
+URL: https://doi.org/10.1007/s10278-026-02217-2
+SUMMARY: 回顾性评估 13 个视觉语言模型（GPT、Gemini、Claude、Grok、Mistral 及开源模型）在 100 例胸片/CT/MR/PET 单选改卷上的表现，对照 10 名读者（含 3 名胸部放射科医生）。Gemini 3.0 Pro 的 Top-1 准确率 57.0% 接近放射科均值 57.3%，但其正确回答中仅 80.7% 推理健全，约五分之一的正确诊断建立在幻觉或遗漏发现之上；全部模型校准误差达 18.2 点（过自信）。
+POINT: 研究痛点 | 多选题准确率上升是否反映真实视觉理解存疑，模型推理与图像证据是否一致缺乏评估。
+POINT: 方法与数据 | 图像输入与描述输入双条件；100 例胸部影像 + 放射科医生对推理错误分级。
+POINT: 局限与迁移 | 样本量有限；其“准确率 + 推理忠实性 + 校准”评估框架可迁移到 PET/CT 报告与诊断 Agent 的可靠性审计。
+RESOURCE: 未核验到作者官方代码；评估协议可作为 VLM 可靠性基准设计参考。
+TOPIC: VLM 可靠性评估
+SOURCE: J Imaging Inform Med · 首尔国立大学医院
+EVIDENCE: 同行评审 Online · 评估研究
+TIME: 2天前
+
+--- PAPER ---
+NUM: 10
+TITLE: 对比学习多模态预测乳腺癌 pCR：4 队列 1491 例
+URL: https://doi.org/10.1007/s10278-026-02188-4
+SUMMARY: 在 4 个临床试验队列共 1491 例（含专家肿瘤分割）上构建多模态对比学习模型，对齐影像与临床表征预测新辅助化疗后的病理完全缓解（pCR）。留出集 AUC 0.83（95% CI 0.78–0.89），优于无对比对齐的晚期融合与单模态基线；是目前规模较大的多队列乳腺癌 MRI 多模态研究之一。
+POINT: 研究痛点 | 新辅助化疗前预测 pCR 的多模态融合缺少大规模多队列验证，特征对齐方式影响跨模态收益。
+POINT: 方法与数据 | 多模态对比学习对齐影像-临床表征；4 队列 1491 例，留出集 AUC 0.83。
+POINT: 局限与迁移 | 场景为乳腺癌 MRI；其对比对齐与多队列评估设计可迁移到 PET/CT 多模态预后建模，需验证示踪剂与分割输入。
+RESOURCE: 未核验到作者官方代码。
+TOPIC: 多模态对比学习
+SOURCE: J Imaging Inform Med · 达特茅斯学院
+EVIDENCE: 同行评审 Online · 回顾性多队列研究
+TIME: 2天前
+
+=== TIPS ===
+NUM: 11
+TITLE: PET/CT 病灶分割：Dice 高不等于 MTV 准
+URL: https://doi.org/10.3390/jimaging12080364
+SUMMARY: Dice 衡量体素重叠，而 MTV/TLG 等肿瘤负荷指标是患者级临床相关量。小病灶或边界误差对体素级指标影响有限，却可能显著改变 MTV；生理性摄取产生的假阳性几乎不降低整体 Dice，但会直接污染肿瘤负荷估计。本期越南 NSCLC 基准与 RADIANT-PET 都提示：自动分割若要支持量化，必须同时验证患者级一致性并抑制假阳性。
+POINT: 操作要点 | 除整体 Dice 外报告患者级指标：MTV 与金标准的 Pearson/Spearman 相关、Bland-Altman 一致性区间、患者级 Dice 分布；对假阳性病灶计数并分层报告小病灶（如 <5 mL）表现；比较模型前固定数据划分、重采样、SUV 定义与评估协议。
+POINT: 适用条件 | 适用于 PET/CT 病灶分割与肿瘤负荷量化任务，尤其是以 MTV/TLG 为下游临床变量的场景。
+POINT: 常见误区 | “DSC≥0.8 即可用于临床量化”。高 Dice 可能掩盖 MTV 偏差与生理性摄取假阳性；只报体素级指标无法证明患者级量化可靠性。
+TOPIC: 评估方法
+SOURCE: J Imaging 2026 越南 NSCLC 基准 / RADIANT-PET
+EVIDENCE: 研究型 Tip · 非共识指南
+TIME: 2026年8月8日
