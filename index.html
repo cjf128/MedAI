@@ -204,6 +204,8 @@
   .card-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 26px; margin-bottom: 12px; border: 1px solid var(--vermilion-border); background: var(--vermilion-bg); color: var(--vermilion); font: 800 .72rem/1 var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
   .card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
   .card-title { padding-right: 38px; color: var(--paper); font: 700 1.1rem/1.5 var(--font-serif); letter-spacing: -.01em; transition: color .18s ease; }
+  .card-link { color: inherit; }
+  .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
   .card:hover .card-title { color: var(--accent); }
   .card-summary { margin-top: 13px; color: var(--ink); font-size: .85rem; line-height: 1.84; }
 
@@ -219,6 +221,10 @@
 
   .resource-note { margin-bottom: 18px; padding: 10px 13px; background: var(--accent-bg); border-left: 2px solid var(--accent); color: var(--muted); font-size: .73rem; line-height: 1.72; overflow-wrap: anywhere; }
   .resource-note strong { color: var(--accent-soft); margin-right: 6px; }
+  .resource-link { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border: 1px solid var(--accent-border); border-radius: 4px; background: var(--surface); color: var(--accent); font: 600 .88em/1.45 Consolas, "Cascadia Mono", monospace; text-decoration: none; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+  .resource-link::after { content: "↗"; font: 700 .85em/1 var(--font-ui); opacity: .85; }
+  .resource-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-theme="dark"] .resource-link:hover { color: #071311; }
 
   .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
   .topic-chip, .source-chip, .evidence, .time { font-size: .69rem; line-height: 1.5; }
@@ -407,10 +413,10 @@
       <section id="direction-npc-petct-research" class="research-group" aria-labelledby="direction-npc-petct-research-title">
         <header class="group-heading"><span class="group-index">R.01 / RESEARCH PROFILE</span><h3 id="direction-npc-petct-research-title" class="group-title">鼻咽癌 PET/CT 研究</h3><span class="group-count">1 paper</span></header>
         <div class="card-grid">
-          <a class="card" href="https://doi.org/10.1002/lary.70940" target="_blank" rel="noopener noreferrer">
+          <article class="card">
             <span class="card-num">01</span>
             <div class="card-body">
-              <h4 class="card-title">术前 FDG PET/CT 影像组学鉴别鼻咽癌与鼻咽淋巴瘤</h4>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1002/lary.70940" target="_blank" rel="noopener noreferrer">术前 FDG PET/CT 影像组学鉴别鼻咽癌与鼻咽淋巴瘤</a></h4>
               <p class="card-summary">鼻咽癌（NPC）与鼻咽淋巴瘤（NPL）在常规影像上表现高度相似，但临床治疗路径截然不同，术前无创鉴别有助于辅助活检决策。作者回顾性纳入 103 例接受治疗前 18F-FDG PET/CT 的患者，经观察者间一致性筛选与 LASSO 降维后对比 6 种机器学习分类器，其中 KNN 模型表现最佳且校准良好，为鼻咽部恶性肿瘤术前代谢-形态联合鉴别提供初步依据。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>NPC 与 NPL 治疗方案迥异，常规视觉阅片易混淆，亟需术前无创定量鉴别信息以辅助临床活检决策。</li>
@@ -420,30 +426,30 @@
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
               <div class="card-meta"><span class="topic-chip">鼻咽癌 PET/CT 研究</span><span class="source-chip">The Laryngoscope · 解放军总医院第六医学中心 / 北京航空航天大学</span><span class="evidence">同行评审 · 在线发表 · 单中心回顾性诊断研究</span><time class="time" datetime="2026-12-02" title="2026年12月2日">5 天前</time></div>
             </div>
-          </a>
+          </article>
         </div>
       </section>
       <section id="direction-nuclear-medicine-segmentation" class="research-group" aria-labelledby="direction-nuclear-medicine-segmentation-title">
         <header class="group-heading"><span class="group-index">R.02 / RESEARCH PROFILE</span><h3 id="direction-nuclear-medicine-segmentation-title" class="group-title">核医学深度学习分割</h3><span class="group-count">2 papers</span></header>
         <div class="card-grid">
-          <a class="card" href="https://doi.org/10.1016/j.media.2026.104400" target="_blank" rel="noopener noreferrer">
+          <article class="card">
             <span class="card-num">02</span>
             <div class="card-body">
-              <h4 class="card-title">autoPET III 挑战赛：多示踪剂多中心 PET/CT 病灶分割基准</h4>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.media.2026.104400" target="_blank" rel="noopener noreferrer">autoPET III 挑战赛：多示踪剂多中心 PET/CT 病灶分割基准</a></h4>
               <p class="card-summary">全身 PET/CT 病灶自动分割在跨中心与跨示踪剂组合下常发生性能滑坡。Medical Image Analysis 正式刊出 autoPET III 挑战赛系统总结：汇集图宾根 FDG 与慕尼黑 PSMA 共 1,611 例训练数据及 200 例含未见组合的留出测试集，对 17 支团队的 27 个算法进行患者级与病灶级剖析，指出域内分割已逼近阅片一致性，但未见示踪剂-中心组合上的系统性体积高估仍是关键未解难题。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>缺乏严格检验“未见示踪剂 × 中心”组合泛化能力的公开全身 PET/CT 基准，且难以剥离数据策略与网络架构的独立贡献。</li>
                 <li><strong>方法与数据</strong>训练集含图宾根大学医院 1,014 例 [18F]-FDG 与慕尼黑大学医院 597 例 [18F]/[68Ga]-PSMA PET/CT（迄今最大公开标注 PSMA 数据集）；200 例留出测试集覆盖 4 种示踪剂-中心组合（含 2 种未见组合），另设固定基线模型的“数据中心赛道”。17 队共提交 27 个算法（多为 PET/CT 双通道拼接的 3D nnU-Net 架构），冠军算法四条件平均 DSC 达 0.66、假阴性体积 3.18 mL、假阳性体积 2.78 mL（较官方基线 DSC 提升 8%、FNV 降 5 mL），顶部排名经自助法重采样保持稳健。</li>
                 <li><strong>局限与迁移</strong>分析表明，未见示踪剂-中心组合的性能退化主要由系统性体积高估驱动，且病例异质性与任务难度对结果的影响远大于头部算法间的架构差异；原文披露作者 Rudolf A. Werner 与 Novartis 存在演讲及授课费用关系（COI）。直接为鼻咽癌及多示踪剂 PET/CT 分割提供公开数据与评测标准，提示课题应优先强化数据归一化、跨中心增强与假阳性体积控制而非盲目堆叠模型。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方挑战赛主页 <code>https://autopet-iii.grand-challenge.org/</code>（提供公开数据、基线与评测规则入口；未核验到独立于历史 autoPET 仓库的本届评估分析脚本仓库）。</p>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方挑战赛主页 <a class="resource-link" href="https://autopet-iii.grand-challenge.org/" target="_blank" rel="noopener noreferrer">https://autopet-iii.grand-challenge.org/</a>（提供公开数据、基线与评测规则入口；未核验到独立于历史 autoPET 仓库的本届评估分析脚本仓库）。</p>
               <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">MIA · 慕尼黑大学医院（LMU）/ 图宾根大学医院 / DKFZ 等</span><span class="evidence">同行评审 · 开放获取 · 多中心多示踪剂基准研究</span><time class="time" datetime="2026-11-19" title="2026年11月19日">18 天前</time></div>
             </div>
-          </a>
-          <a class="card" href="https://arxiv.org/abs/2610.40834v1" target="_blank" rel="noopener noreferrer">
+          </article>
+          <article class="card">
             <span class="card-num">03</span>
             <div class="card-body">
-              <h4 class="card-title">SAILS：人群转移灶图谱加权损失集成的 PSMA PET/CT 分割</h4>
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2610.40834v1" target="_blank" rel="noopener noreferrer">SAILS：人群转移灶图谱加权损失集成的 PSMA PET/CT 分割</a></h4>
               <p class="card-summary">现有全身 PSMA PET/CT 转移灶分割多仅依赖单次影像强度，未显式编码肿瘤在解剖空间上的好发分布。作者用 375 例训练集构建人群转移灶均值与标准差空间图谱，仅在训练期通过图谱统计量动态加权 nnU-Net 的交叉熵损失，并集成 3 组配置（SAILS），实现推理期零配准、零图谱开销，在内部与外部队列均显著提升高危骨转移灶检出率。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>全身转移灶呈高度非均匀解剖分布，传统推理期图谱融合需对每位新患者做耗时形变配准，且难以平衡漏检与误报。</li>
@@ -453,16 +459,16 @@
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
               <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">ArXiv · 达特茅斯学院 / 达特茅斯-希区柯克医学中心 / 耶鲁大学医学院</span><span class="evidence">预印本 v1（未经同行评审）· 双队列回顾性分割验证</span><time class="time" datetime="2026-10-29" title="2026年10月29日">2026年10月29日</time></div>
             </div>
-          </a>
+          </article>
         </div>
       </section>
       <section id="direction-nuclear-medicine-classification" class="research-group" aria-labelledby="direction-nuclear-medicine-classification-title">
         <header class="group-heading"><span class="group-index">R.03 / RESEARCH PROFILE</span><h3 id="direction-nuclear-medicine-classification-title" class="group-title">核医学深度学习分类</h3><span class="group-count">2 papers</span></header>
         <div class="card-grid">
-          <a class="card" href="https://doi.org/10.1007/s00330-026-12870-4" target="_blank" rel="noopener noreferrer">
+          <article class="card">
             <span class="card-num">04</span>
             <div class="card-body">
-              <h4 class="card-title">DSDFF-YOLO：碘-131 治疗后全身核医学显像四类病灶辅助诊断</h4>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/s00330-026-12870-4" target="_blank" rel="noopener noreferrer">DSDFF-YOLO：碘-131 治疗后全身核医学显像四类病灶辅助诊断</a></h4>
               <p class="card-summary">分化型甲状腺癌碘-131 治疗后全身核医学平面显像（RxWBS）空间分辨率低且生理摄取干扰强，准确区分残留甲状腺与局部/远处转移依赖医师经验。作者设计结合深度可分离多尺度融合与频域自注意力/动态卷积的 DSDFF-YOLO 模型，对全身四类摄取病灶实现自动检出与分类，在独立测试集上对残留甲状腺与淋巴结转移的敏感度和特异度均超过参与对比的核医学医师。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>RxWBS 平面核医学显像噪声大、解剖定位弱，既往模型多局限于颈部区域，缺乏覆盖全身四类转移灶的自动化辅助诊断方案。</li>
@@ -472,11 +478,11 @@
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
               <div class="card-meta"><span class="topic-chip">核医学深度学习分类</span><span class="source-chip">European Radiology · 上海大学 / 上海六院核医学科</span><span class="evidence">同行评审 · 在线发表 · 单中心回顾性与人机对比研究</span><time class="time" datetime="2026-09-30" title="2026年9月30日">2026年9月30日</time></div>
             </div>
-          </a>
-          <a class="card" href="https://doi.org/10.1007/s10278-026-02442-9" target="_blank" rel="noopener noreferrer">
+          </article>
+          <article class="card">
             <span class="card-num">05</span>
             <div class="card-body">
-              <h4 class="card-title">UNICAL：合成淀粉样蛋白 PET 不确定性门控的阿尔茨海默病分类</h4>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/s10278-026-02442-9" target="_blank" rel="noopener noreferrer">UNICAL：合成淀粉样蛋白 PET 不确定性门控的阿尔茨海默病分类</a></h4>
               <p class="card-summary">淀粉样蛋白 PET 成本高、可及性有限，许多患者仅具备常规结构 MRI，但直接用单一合成 PET 推理易把生成伪影带入下游分类。UNICAL 通过随机生成 4 次合成 18F-AV45 PET 并提取体素级均值与方差进行不确定性门控，再与 3D 自监督 MRI 及小波放射组学特征做概率锚定 Transformer 融合，在无重训、无重校准下实现跨队列稳健迁移。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>分子影像 PET 缺失导致多模态分类难以落地，而跨模态合成图像存在局部幻觉，缺乏显式体素不确定性约束。</li>
@@ -486,16 +492,16 @@
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
               <div class="card-meta"><span class="topic-chip">核医学深度学习分类</span><span class="source-chip">JIIM · 得克萨斯大学阿灵顿分校</span><span class="evidence">同行评审 · 开放获取 · 双公开队列跨中心零重训验证</span><time class="time" datetime="2026-10-27" title="2026年10月27日">2026年10月27日</time></div>
             </div>
-          </a>
+          </article>
         </div>
       </section>
       <section id="direction-medical-imaging-foundation-model" class="research-group" aria-labelledby="direction-medical-imaging-foundation-model-title">
         <header class="group-heading"><span class="group-index">R.04 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-foundation-model-title" class="group-title">医学影像基础模型</h3><span class="group-count">3 papers</span></header>
         <div class="card-grid">
-          <a class="card" href="https://arxiv.org/abs/2611.25309v1" target="_blank" rel="noopener noreferrer">
+          <article class="card">
             <span class="card-num">06</span>
             <div class="card-body">
-              <h4 class="card-title">VoxForge：面向 MRI、CT 与未见 PET 的统一冻结三维基础模型</h4>
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2611.25309v1" target="_blank" rel="noopener noreferrer">VoxForge：面向 MRI、CT 与未见 PET 的统一冻结三维基础模型</a></h4>
               <p class="card-summary">现有 3D 医学基础模型往往需按局部/全局任务拆分骨干，或必须端到端微调才具竞争力。VoxForge 基于改进 Primus-L 3D ViT 架构，结合自蒸馏与跨模态课程学习，在 23.5 万例开放商用许可的 MRI 与 CT 体数据上训练单一编码器；在完全冻结编码器的严苛评测下，不仅跨 MRI/CT 匹配各模态专有模型，更在预训练从未见过的 autoPET FDG-PET 病灶分割上拔得头筹。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>通用 3D 基础模型难以用同一冻结编码器兼顾精细病灶分割与全局分类，且跨未见核医学模态的零微调迁移能力缺乏严格实证。</li>
@@ -505,58 +511,58 @@
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码（原文说明语料库遵循商用许可规范以支持随模型发布，目前尚未公开代码与权重仓库）。</p>
               <div class="card-meta"><span class="topic-chip">医学影像基础模型</span><span class="source-chip">ArXiv · Amazon AGI</span><span class="evidence">预印本 v1（未经同行评审）· 多模态冻结表征大规模基准评测</span><time class="time" datetime="2026-11-19" title="2026年11月19日">18 天前</time></div>
             </div>
-          </a>
-          <a class="card" href="https://doi.org/10.1016/j.media.2026.104410" target="_blank" rel="noopener noreferrer">
+          </article>
+          <article class="card">
             <span class="card-num">07</span>
             <div class="card-body">
-              <h4 class="card-title">uniGradICON：跨解剖与跨模态可迁移医学影像配准基础模型</h4>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.media.2026.104410" target="_blank" rel="noopener noreferrer">uniGradICON：跨解剖与跨模态可迁移医学影像配准基础模型</a></h4>
               <p class="card-summary">深度学习配准虽比传统迭代优化快数个量级，但大多绑定单一部位或模态，换域即失效。北卡罗来纳大学教堂山分校与麻省总医院团队在 Medical Image Analysis 正式发表配准基础模型 uniGradICON，通过多解剖、多模态复合数据集预训练与系统域外（采集/解剖/模态 OOD）评测，证实训练数据多样性与规模共同驱动零样本配准泛化，且支持实例优化与小样本微调。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>专有深度学习配准网络跨设备、跨器官、跨模态泛化差，缺乏可开箱即用且支持下游快速微调的通用 3D 配准底座。</li>
                 <li><strong>方法与数据</strong>构建涵盖多解剖部位与多成像模态的复合训练集，采用四级联 U-Net 梯度逆一致性架构（GradICON 家族）训练通用配准基础模型，并在结构化 OOD 分类体系（Acquisition OOD、Anatomy OOD、Modality OOD）上系统量化数据多样性、数据规模、实例优化（IO）与下游微调样本量的影响。结果显示 uniGradICON 在采集与解剖 OOD 上具备强劲零样本性能，在模态 OOD 上表现具竞争力，且经少量目标数据微调即可进一步收敛。</li>
                 <li><strong>局限与迁移</strong>摘要未在正文中直接给出跨模态 PET/CT 专项定量指标，零样本模态 OOD 相比同模态仍有提升空间，且无内置病灶保体积约束（参见本节第 08 篇 AdaptReg 的专项改进）；原文披露部分作者与 Hyperfine, Inc. 等企业存在利益关系（COI）。该模型已开放完整权重、2026年10月新增微调脚本与 3D Slicer 插件，可作为 PET/CT 跨期随访与呼吸运动校正的标准化基础底座。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方仓库 <code>https://github.com/uncbiag/uniGradICON</code>（Apache-2.0，2026年10月15日更新；含预训练权重、2026年10月发布的微调代码与 3D Slicer 扩展）。</p>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方仓库 <a class="resource-link" href="https://github.com/uncbiag/uniGradICON" target="_blank" rel="noopener noreferrer">https://github.com/uncbiag/uniGradICON</a>（Apache-2.0，2026年10月15日更新；含预训练权重、2026年10月发布的微调代码与 3D Slicer 扩展）。</p>
               <div class="card-meta"><span class="topic-chip">医学影像基础模型 · 可迁移基线/方法</span><span class="source-chip">MIA · 北卡罗来纳大学教堂山分校 / 麻省总医院与哈佛医学院等</span><span class="evidence">同行评审 · 在线发表 · 多解剖多模态域外泛化研究</span><time class="time" datetime="2026-11-26" title="2026年11月26日">11 天前</time></div>
             </div>
-          </a>
-          <a class="card" href="https://arxiv.org/abs/2611.25761v1" target="_blank" rel="noopener noreferrer">
+          </article>
+          <article class="card">
             <span class="card-num">08</span>
             <div class="card-body">
-              <h4 class="card-title">AdaptReg：纵向 PSMA-PET/CT 保体积配准基础模型适配</h4>
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2611.25761v1" target="_blank" rel="noopener noreferrer">AdaptReg：纵向 PSMA-PET/CT 保体积配准基础模型适配</a></h4>
               <p class="card-summary">前列腺癌纵向 PSMA-PET/CT 疗效评估要求配准不仅对齐解剖，还必须严格保持病灶体积不变，以免形变伪影扭曲 MTV 与 TLG 变化量。AdaptReg 保持 uniGradICON 完全冻结，利用冻结 TotalSegmentator 编码器的浅层解剖特征通过 FiLM 仿射调制注入解码器跳跃连接，并加入病灶保体积雅可比约束，在 Learn2Reg 2026 PSMAReg 隐藏测试集位列第 4/16 名。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>通用配准基础模型仅优化图像相似性与平滑度，应用于纵向 PET/CT 随访时易压缩或拉伸肿瘤掩膜，直接污染 MTV 与 TLG 定量指标。</li>
                 <li><strong>方法与数据</strong>以完全冻结的 uniGradICON 为骨干，提取冻结 TotalSegmentator 第一阶段 32 通道 CT 语义特征，经可训练 1×1 卷积与恒等初始化 FiLM 模块调制四级联解码器跳跃连接，并联合病灶区域 det J → 1 保体积损失训练（原生 288×192×192 尺寸；PSMA-PET-CT-Lesions 146 例患者 299 组纵向对按人划分）。在官方 20 对验证集上达 DSC 0.7585、HD95 6.33 mm、MTV/TLG 误差 1.68%/2.11%，较 uniGradICON+IO 基线提升 +0.05 DSC 并将 MTV/TLG 误差骤降 70.9%/67.7%；160 对官方隐藏测试集 CT DSC 0.816、PET DSC 0.598、MTV/TLG 误差 4.02%/3.46%。</li>
                 <li><strong>局限与迁移</strong>作者明确指出，目前适配器条件分支仅输入 CT 而未融合 PET 信号，对 CT 上无明显形态变化但 PET 高代谢的小病灶定位仍受限；且含商业公司（上海医影洞察智能科技）作者（COI），属于挑战赛预印本。该“冻结配准底座 + 轻量保体积 FiLM 适配器”范式可直接复用于鼻咽癌放化疗前后纵向 FDG-PET/CT 配准与疗效代谢体积追踪。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方仓库 <code>https://github.com/shishuyue/AdaptReg</code>（未标注标准 SPDX 许可，2026年9月16日更新；含 PSMAReg 推理代码与 Docker 提交脚本）。</p>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方仓库 <a class="resource-link" href="https://github.com/shishuyue/AdaptReg" target="_blank" rel="noopener noreferrer">https://github.com/shishuyue/AdaptReg</a>（未标注标准 SPDX 许可，2026年9月16日更新；含 PSMAReg 推理代码与 Docker 提交脚本）。</p>
               <div class="card-meta"><span class="topic-chip">医学影像基础模型</span><span class="source-chip">ArXiv · 香港浸会大学 / 上海医影洞察智能科技</span><span class="evidence">预印本 v1（未经同行评审）· Learn2Reg 2026 挑战赛隐藏测试验证</span><time class="time" datetime="2026-11-19" title="2026年11月19日">18 天前</time></div>
             </div>
-          </a>
+          </article>
         </div>
       </section>
       <section id="direction-medical-imaging-agent" class="research-group" aria-labelledby="direction-medical-imaging-agent-title">
         <header class="group-heading"><span class="group-index">R.05 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-agent-title" class="group-title">医学影像 Agent</h3><span class="group-count">2 papers</span></header>
         <div class="card-grid">
-          <a class="card" href="https://arxiv.org/abs/2611.27876v1" target="_blank" rel="noopener noreferrer">
+          <article class="card">
             <span class="card-num">09</span>
             <div class="card-body">
-              <h4 class="card-title">LesionAgent：免训练纵向 CT 肿瘤追踪与 RECIST 评估智能体</h4>
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2611.27876v1" target="_blank" rel="noopener noreferrer">LesionAgent：免训练纵向 CT 肿瘤追踪与 RECIST 评估智能体</a></h4>
               <p class="card-summary">3D 医学基础模型已能分割与配准病灶，但仍无法像放射科医师那样跨多次随访管理靶病灶、识别新发灶并严格按 RECIST 规则判读疗效。DKFZ 团队推出免训练智能体 LesionAgent，通过编排 18 项冻结 3D 工具、坐标标注多视图交互、跨访视病灶注册表、工具输出自验证与确定性指南引擎，将固定脚本流 33/56 的假进展误判压降至仅 2 次，并在医院内可本地部署的开源大模型上同样实现跨越式提效。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>将 3D 检测、分割与追踪模型硬编码串联时误差级联严重，缺乏跨随访身份维护、结果核验与确定性临床指南计算能力。</li>
                 <li><strong>方法与数据</strong>在单张 24 GB GPU 上调度冻结 3D 工具（如 VoxTell、nnInteractive、LongiTrack），维护跨访视病灶注册表，经 2D 坐标视图自验证并由确定性 RECIST 1.1 引擎计算最终径线与疗效。在 HCUCH、TumorMap、PanTrack、NCI-MATCH 四个纵向 CT 公开集上端到端追踪与测量全面领先自动基线；临床随访 23 例中与放射科医师一致率达 20/23（无漏判缓解或进展）；未在 DeepLesion 训练却召回 89.0% 病灶（优于专训追踪器 87.4%）。核心增益来自 Harness 架构而非单一模型：相同底层下将通用工具流检出 F1 从 41% 提至 78%，并将开源权重 Qwen3.8-27B 从 6% 提至 73%。</li>
                 <li><strong>局限与迁移</strong>作者坦承智能体上限仍受底层检测器制约（微小病灶漏检仍是与医师的主要差距），开源 LLM 在疗效判读上仍弱于闭源模型，且临床验证随访队列规模偏小（23 例）且未完整覆盖非靶病灶与新发病灶记录；含微软研究院合作作者（COI）。该架构及开源 napari 交互框架极适合迁移至 PET/CT 纵向疗效评估：只需替换 PET/CT 分割/配准工具并将确定性引擎由 RECIST 1.1 扩展至 PERCIST / Lugano 标准即可验证。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方仓库 <code>https://github.com/MIC-DKFZ/LesionAgent</code>（Apache-2.0，2026年11月30日更新；含 18 项工具封装、RECIST 指南引擎与 2026年12月发布的 napari 协同阅片应用）。</p>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方仓库 <a class="resource-link" href="https://github.com/MIC-DKFZ/LesionAgent" target="_blank" rel="noopener noreferrer">https://github.com/MIC-DKFZ/LesionAgent</a>（Apache-2.0，2026年11月30日更新；含 18 项工具封装、RECIST 指南引擎与 2026年12月发布的 napari 协同阅片应用）。</p>
               <div class="card-meta"><span class="topic-chip">医学影像 Agent · 可迁移基线/方法</span><span class="source-chip">ArXiv · 德国癌症研究中心（DKFZ）/ 海德堡大学 / 微软研究院</span><span class="evidence">预印本 v1（未经同行评审）· 多队列纵向 CT 与临床随访验证</span><time class="time" datetime="2026-11-20" title="2026年11月20日">17 天前</time></div>
             </div>
-          </a>
-          <a class="card" href="https://doi.org/10.1109/TMI.2026.3744091" target="_blank" rel="noopener noreferrer">
+          </article>
+          <article class="card">
             <span class="card-num">10</span>
             <div class="card-body">
-              <h4 class="card-title">PARDA：面向无源无监督医学分割域自适应的闭环反思智能体</h4>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/TMI.2026.3744091" target="_blank" rel="noopener noreferrer">PARDA：面向无源无监督医学分割域自适应的闭环反思智能体</a></h4>
               <p class="card-summary">跨院部署医学分割模型受隐私限制常无法访问源域数据（无源域自适应 SFUDA），而传统开环自训练易累积伪标签误差，直接上临床部署大型视觉/语言基础模型又受边缘算力掣肘。发表于 IEEE TMI 的 PARDA 将 SFUDA 重构为“感知-行动-反思-蒸馏”闭环智能体决策流，协同语义与几何基础模型反复校验伪标签并蒸馏至轻量学生网络，兼顾域泛化与边缘推理效率。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>隐私约束下无源域自适应依赖静态开环伪标签更新易发生误差雪崩，而直接临床部署重型 VFM/VLM 存在显存与时延瓶颈。</li>
@@ -566,26 +572,26 @@
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
               <div class="card-meta"><span class="topic-chip">医学影像 Agent · 可迁移基线/方法</span><span class="source-chip">IEEE TMI · 东北大学 / 中国医科大学附属第一医院</span><span class="evidence">同行评审 · 在线发表 · 跨模态无源域自适应评测</span><time class="time" datetime="2026-10-19" title="2026年10月19日">2026年10月19日</time></div>
             </div>
-          </a>
+          </article>
         </div>
       </section>
       <section id="direction-medical-world-model" class="research-group" aria-labelledby="direction-medical-world-model-title">
         <header class="group-heading"><span class="group-index">R.06 / RESEARCH PROFILE</span><h3 id="direction-medical-world-model-title" class="group-title">医学世界模型</h3><span class="group-count">1 paper</span></header>
         <div class="card-grid">
-          <a class="card" href="https://arxiv.org/abs/2612.04833v1" target="_blank" rel="noopener noreferrer">
+          <article class="card">
             <span class="card-num">11</span>
             <div class="card-body">
-              <h4 class="card-title">VESALIUS：基于稀疏医学观测的通用人体解剖世界模型</h4>
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2612.04833v1" target="_blank" rel="noopener noreferrer">VESALIUS：基于稀疏医学观测的通用人体解剖世界模型</a></h4>
               <p class="card-summary">临床影像本质上是对人体三维解剖的局部稀疏采样，而现有模型多局限于解读已有图像，缺乏对未观测解剖状态的统一世界建模。新加坡国立大学 PAI Lab 联合 38 家机构推出 14 亿参数通用人体解剖世界模型 VESALIUS，从稀疏切片推断空间锚定的个体解剖潜在状态，统一支撑跨平面、跨对比度、跨时相预测、定量测量、可靠性评估与主动下一切片采集引导。</p>
               <ul class="card-points">
                 <li><strong>研究痛点</strong>医学影像任务碎片化为“一图一模型”，且稀疏扫描（厚层、正交堆叠、电影序列）下难以同时完成未见视图推演与“下一步该扫哪里”的主动决策。</li>
                 <li><strong>方法与数据</strong>基于 547 个数据集的 918,998 条单次采集记录与 60,302 组多检查集合预训练 14 亿参数解剖世界模型，覆盖 18 个解剖区域、全身及 7 类成像模态（含 MRI、CT、超声、OCT、眼底、DBT 与 PET）。在稀疏输入条件下，全部 118 项头对头对比均优于 45 种已发表方法：仅用 6 张间距 30 mm 脑 MRI 切片重建未见层 PSNR 较三项基线高 4.77–6.35 dB；仅用 3 个心脏电影 MRI 视图估计左室射血分数 MAE 为 2.47 个百分点；检查级可靠性评分与实测 PSNR 强相关（16 场景 Spearman ρ=0.86–0.95）；按模型不确定性主动补采 2 层使体积测量误差较最大间隙采样降低最高 56%。</li>
                 <li><strong>局限与迁移</strong>原文摘要与项目页尚未详述 PET 模态的专项稀疏重建与病灶保真量化结果，其主动采层实验目前基于回顾性完整扫描抽样模拟而非真实前瞻性扫描仪闭环控制，且暂未开放完整模型权重与训练代码。对 PET/CT 研究的启示在于探索将 PET 功能代谢状态纳入个体解剖世界模型，以验证低剂量/稀疏投影快速采集或跨检查随访状态推演的可行性。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方项目页 <code>https://vesalius.pai-healthcare.com</code>（含在线交互演示与视频介绍；暂未核验到已公开的官方代码仓库）。</p>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 官方项目页 <a class="resource-link" href="https://vesalius.pai-healthcare.com" target="_blank" rel="noopener noreferrer">https://vesalius.pai-healthcare.com</a>（含在线交互演示与视频介绍；暂未核验到已公开的官方代码仓库）。</p>
               <div class="card-meta"><span class="topic-chip">医学世界模型</span><span class="source-chip">ArXiv · 新加坡国立大学（PAI Lab）等 38 家机构</span><span class="evidence">预印本 v1（未经同行评审）· 547 数据集预训练与 118 项对比评测</span><time class="time" datetime="2026-12-03" title="2026年12月3日">4 天前</time></div>
             </div>
-          </a>
+          </article>
         </div>
       </section>
     </div>
@@ -595,10 +601,10 @@
     <header class="section-heading"><span class="section-index">02 / PRACTICE</span><h2 class="section-title">今日 Tips</h2><p class="section-note">面向硕博科研入门；每条都给出来源、适用条件和常见误区。</p></header>
     <div class="evidence-note"><strong>Learning note</strong><span>Tips 用于科研学习与实验设计。来自单篇论文的启发必须标明研究边界，不写成已经形成共识的指南。</span></div>
     <div class="card-grid tips-grid">
-      <a class="card" href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.9.2.html" target="_blank" rel="noopener noreferrer">
+      <article class="card">
         <span class="card-num">12</span>
         <div class="card-body">
-          <h3 class="card-title">PET DICOM 转 SUVbw：核对剂量单位 Bq/MBq 与衰变时间基准</h3>
+          <h3 class="card-title"><a class="card-link" href="https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.9.2.html" target="_blank" rel="noopener noreferrer">PET DICOM 转 SUVbw：核对剂量单位 Bq/MBq 与衰变时间基准</a></h3>
           <p class="card-summary">构建 PET/CT 分割或定量模型前，必须将 PET DICOM 原始像素值换算为体重标准化摄取值（SUVbw）。根据现行国际标准 DICOM PS3.3 C.8.9.2（PET Isotope Module），放射性药物活度与衰变校正参数全部嵌套在 <code>Radiopharmaceutical Information Sequence (0054,0016)</code> 中；若脚本未严格核对注射剂量单位、衰变时间基准与跨午夜时间戳，极易让整套训练集的 SUV 出现数量级失真或系统性偏移。</p>
           <ul class="card-points">
             <li><strong>操作要点</strong>读取 PET DICOM 时先按 <code>RescaleSlope × pixel + RescaleIntercept</code> 还原活度浓度（确认 <code>Units (0054,1001)</code> 为 <code>BQML</code>）；从 <code>(0054,0016)</code> 读取 <code>Radionuclide Total Dose (0018,1074)</code>（PET IOD 单位为 <strong>Bq</strong>）、<code>Radionuclide Half Life (0018,1075)</code>（秒）与优先使用完整日期时间戳 <code>Radiopharmaceutical Start DateTime (0018,1078)</code>（缺失时再回退至已弃用的 <code>Start Time (0018,1072)</code>，并与 <code>Series Date/Time (0008,0021/0031)</code> 同基准对齐）；同时核对 <code>Decay Correction (0054,1102)</code>（如 <code>START</code> 对应扫描开始时刻）并借助 QIBA 厂商无关 SUV 伪代码或 <code>dcm2niix</code>/临床工作站（如 OsiriX、3D Slicer）抽检至少 5 例肿瘤 SUVmax，误差应控制在 1%–2% 以内。</li>
@@ -607,7 +613,7 @@
           </ul>
           <div class="card-meta"><span class="topic-chip">Tips · PET 定量与 DICOM 核素元数据规范</span><span class="source-chip">DICOM/NEMA · PS3.3 C.8.9.2 PET Isotope Module</span><span class="evidence official">国际标准 · DICOM PS3.3 2026e（现行版）</span><time class="time" datetime="2026" title="DICOM PS3.3 2026e 现行标准">2026年 · PS3.3 2026e</time></div>
         </div>
-      </a>
+      </article>
     </div>
   </section>
 
@@ -729,6 +735,21 @@
 
   const esc = str => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const formatInline = str => esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const formatResource = str => {
+    const clean = String(str || '').replace(/`((?:https?:\/\/|github\.com\/|huggingface\.co\/|gitlab\.com\/)[^`\s]+)`/gi, '$1');
+    const urlRe = /(?:https?:\/\/[^\s<>`"'()（），。；、]+|(?:github\.com|huggingface\.co|gitlab\.com)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_./-]+)?)/gi;
+    let out = '';
+    let last = 0;
+    for (const m of clean.matchAll(urlRe)) {
+      const rawUrl = m[0].replace(/[.,;:]+$/, '');
+      const start = m.index;
+      out += formatInline(clean.slice(last, start));
+      const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+      out += `<a class="resource-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(rawUrl)}</a>`;
+      last = start + rawUrl.length;
+    }
+    return out + formatInline(clean.slice(last));
+  };
 
   const parseArchiveTxt = raw => {
     const data = { meta: {}, groups: [], tips: [] };
@@ -858,19 +879,19 @@
             ? `<ul class="card-points">${p.points.map(pt => `<li><strong>${esc(pt.label)}</strong>${formatInline(pt.text)}</li>`).join('')}</ul>`
             : '';
           const resHtml = p.resource
-            ? `<p class="resource-note"><strong>代码 / 基线资源</strong> ${formatInline(p.resource)}</p>`
+            ? `<p class="resource-note"><strong>代码 / 基线资源</strong> ${formatResource(p.resource)}</p>`
             : '';
           const affilHtml = p.affil ? `<p class="affil-note">${esc(p.affil)}</p>` : '';
           const dtAttr = p.datetime ? ` datetime="${esc(p.datetime)}"` : '';
-          return `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
+          return `<article class="card">
             <span class="card-num">${esc(p.num)}</span>
             <div class="card-body">
-              <h4 class="card-title">${esc(p.title)}</h4>
+              <h4 class="card-title"><a class="card-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h4>
               ${summaryHtml}${pointsHtml}${resHtml}
               <div class="card-meta"><span class="topic-chip">${esc(p.topic)}</span><span class="source-chip">${esc(p.source)}</span><span class="evidence">${esc(p.evidence)}</span><time class="time"${dtAttr}>${esc(p.time)}</time></div>
               ${affilHtml}
             </div>
-          </a>`;
+          </article>`;
         }).join('\n');
         return `<section id="${esc(g.id)}" class="research-group" aria-labelledby="${esc(g.id)}-title">
           <header class="group-heading"><span class="group-index">${esc(g.index)}</span><h3 id="${esc(g.id)}-title" class="group-title">${esc(g.title)}</h3><span class="group-count">${g.papers.length} ${g.papers.length === 1 ? 'paper' : 'papers'}</span></header>
@@ -886,15 +907,15 @@
           ? `<ul class="card-points">${t.points.map(pt => `<li><strong>${esc(pt.label)}</strong>${formatInline(pt.text)}</li>`).join('')}</ul>`
           : '';
         const dtAttr = t.datetime ? ` datetime="${esc(t.datetime)}"` : '';
-        return `<a class="card" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
+        return `<article class="card">
           <span class="card-num">${esc(t.num)}</span>
           <div class="card-body">
-            <h3 class="card-title">${esc(t.title)}</h3>
+            <h3 class="card-title"><a class="card-link" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.title)}</a></h3>
             <p class="card-summary">${formatInline(t.summary)}</p>
             ${pointsHtml}
             <div class="card-meta"><span class="topic-chip">${esc(t.topic)}</span><span class="source-chip">${esc(t.source)}</span><span class="evidence official">${esc(t.evidence)}</span><time class="time"${dtAttr}>${esc(t.time)}</time></div>
           </div>
-        </a>`;
+        </article>`;
       }).join('\n');
       tipsSection.innerHTML = `<header class="section-heading"><span class="section-index">02 / PRACTICE</span><h2 class="section-title">今日 Tips</h2><p class="section-note">面向硕博科研入门；每条都给出来源、适用条件和常见误区。</p></header><div class="evidence-note"><strong>Learning note</strong><span>Tips 用于科研学习与实验设计。来自单篇论文的启发必须标明研究边界，不写成已经形成共识的指南。</span></div><div class="card-grid tips-grid">${tipsHtml || '<p class="empty-state">该期未收录 Tips。</p>'}</div>`;
     }
