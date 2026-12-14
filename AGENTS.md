@@ -104,8 +104,11 @@
 - 仅提出概念、无可靠实验、无数据与基线、机构不可核验的低质量预印本。
 - 只有夸张新闻稿、社交媒体转述或无法访问原始来源的内容。
 - 与当前研究画像无直接关系、也不能说明具体迁移价值的通用医学影像论文。
+- 在 `sources.json` 中被设为 `enabled: false`、列入 `journal_filter.exclude_journals`（如 `EJNMMI Research`），或不满足 `journal_filter.allowed_cas_tiers` / `min_if` 门槛的期刊论文。
 
 ### 1.6 数据源配置
+
+> **手动信源配置文件（`sources.json`）**：全部编号信源（重点期刊、数据库与预印本、会议、历史补充期刊、3–4 区及待筛期刊、Tips 权威来源与代码接口）统一记录在项目根目录 [`sources.json`](./sources.json)。每次执行发现与筛选前必须先读取 `sources.json`：仅检索和准入 `enabled: true` 的信源，并严格遵守其中 `journal_filter` 规则（如已默认禁用 `EJNMMI Research`）。
 
 #### 必查发现源
 1. **PubMed**：发现近期同行评审/Online First 论文，并交叉核对 PMID、期刊、日期与摘要。
@@ -148,6 +151,7 @@
 ```text
 MedAI/
 ├── AGENTS.md           # 项目规则 + 可替换配置区（做同款只需改第 1 节）
+├── sources.json        # 手动维护的编号信源清单与期刊分级/禁用过滤器
 ├── template.html       # 只读视觉与 DOM 基准（含日期切换 Combobox 与「做同款」按钮）
 ├── index.html          # 最新一期公开首页（可下拉切换阅读全部往期）
 └── daily/              # 轻量纯文本历史归档（去除 HTML/CSS/JS，仅保留核心数据与链接）
@@ -156,7 +160,7 @@ MedAI/
 ```
 
 - 只管理当前目录内的文件，不扫描或依赖项目外文档。
-- 日常自动化只允许写入 `index.html`、`daily/index.txt` 和新旧日期不同时产生的一个 `daily/YYYY-MM-DD[-HHmmss].txt`；不得修改 `AGENTS.md`、`template.html` 或其他文件（规则与模板变更只能由交互式人工升级）。
+- 日常自动化只允许写入 `index.html`、`daily/index.txt` 和新旧日期不同时产生的一个 `daily/YYYY-MM-DD[-HHmmss].txt`；不得修改 `AGENTS.md`、`sources.json`、`template.html` 或其他文件（规则与模板变更只能由交互式人工升级）。
 
 ---
 
@@ -242,7 +246,7 @@ DATETIME: YYYY-MM-DD
 
 ## 5. 标准生成流程
 
-1. **准备**：完整读取 `AGENTS.md`、`template.html`、`index.html` 与 `daily/index.txt`；获取北京时间、旧页日期和 Git 状态。
+1. **准备**：完整读取 `AGENTS.md`、`sources.json`、`template.html`、`index.html` 与 `daily/index.txt`；获取北京时间、旧页日期和 Git 状态。
 2. **归档预案**：按第 3.1 节判断是否需要归档并确定目标 `.txt` 路径；旧页日期无法可靠提取时立即停止。
 3. **方向展开与发现**：按第 1 节启用方向与数据源逐项检索，每个来源允许 0 条入选。
 4. **筛选与核验**：应用硬门槛、排除项与去重，回到一手页面核验机构、首次在线日期、摘要、数据、基线、局限与官方代码。
@@ -266,10 +270,10 @@ DATETIME: YYYY-MM-DD
 ```text
 在当前自动化工作目录执行一次“研究日报”完整流程。
 
-1. 当前工作目录就是唯一项目边界。开始时完整读取本目录 `AGENTS.md`，并以其中第 1 节配置区与后续通用规则为准；不得读取父目录或带入其他项目关键词。
-2. 修改前完整读取 `template.html`、`index.html` 与 `daily/index.txt`。日常运行不得修改 `AGENTS.md`、`template.html` 或其他项目文件；只允许写入 `index.html`、`daily/index.txt`，以及新旧日期不同时产生的一个 `daily/YYYY-MM-DD[-HHmmss].txt` 轻量纯文本归档。
+1. 当前工作目录就是唯一项目边界。开始时完整读取本目录 `AGENTS.md` 与 `sources.json`，并以其中第 1 节配置区、`sources.json` 启用开关与过滤条件，以及后续通用规则为准；不得读取父目录或带入其他项目关键词。
+2. 修改前完整读取 `template.html`、`index.html` 与 `daily/index.txt`。日常运行不得修改 `AGENTS.md`、`sources.json`、`template.html` 或其他项目文件；只允许写入 `index.html`、`daily/index.txt`，以及新旧日期不同时产生的一个 `daily/YYYY-MM-DD[-HHmmss].txt` 轻量纯文本归档。
 3. 使用 Asia/Shanghai 当天日期。先可靠提取旧首页自身日期，将旧首页关键数据无损提取为 `daily/<旧页日期>.txt` 并更新 `daily/index.txt`；日期不变则按同日修订处理。无法提取日期、归档冲突或校验失败时立即停止，不得覆盖首页。
-4. 只按照 `AGENTS.md` 第 1 节启用的研究方向与数据源检索；某来源、方向或分段无合格内容允许 0 条，不得凑数。先读摘要/HTML，仅在 finalists 缺少必填信息时读取 PDF。
+4. 只按照 `AGENTS.md` 第 1 节启用的研究方向与 `sources.json` 中启用（`enabled: true`）且符合 `journal_filter` 的数据源检索；某来源、方向或分段无合格内容允许 0 条，不得凑数。先读摘要/HTML，仅在 finalists 缺少必填信息时读取 PDF。
 5. 应用领域+AI 双重相关、时间窗、机构可核验、原始链接可访问等硬门槛，完成同一期硬去重与近 14 天跨日软去重；多版本并存只保留优先级最高且信息完整的一版。
 6. 每篇入选论文提取研究痛点、方法与数据、局限与迁移、代码/基线资源、发表与证据状态；仅在确认作者或机构官方仓库后填写代码链接；英文内容用忠实、完整、克制的中文重写。
 7. 按 `AGENTS.md` Tips 规则生成目标数量的科研 Tips，引用一手权威来源并写清操作要点、适用条件与常见误区；无法核验来源时省略。

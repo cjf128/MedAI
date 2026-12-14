@@ -1,0 +1,1809 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-14",
+  "description": "MedAI 研究日报编号信源清单。手动将条目的 enabled 改为 false 或调整 journal_filter，即可在后续自动化检索与准入筛选中生效。",
+  "journal_filter": {
+    "allowed_cas_tiers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "min_if": null,
+    "exclude_journals": [
+      "EJNMMI Research"
+    ],
+    "allow_preprints": true,
+    "allow_conferences": true,
+    "guide": "1) 已默认禁用 EJNMMI Research；2) 若需一键屏蔽全部中科院 3/4 区期刊，可将 allowed_cas_tiers 改为 [1, 2]；3) 也可直接修改下方对应编号条目的 enabled 为 false，或在 exclude_journals 中添加期刊名。"
+  },
+  "sources": [
+    {
+      "id": 1,
+      "name": "IEEE Transactions on Medical Imaging",
+      "short": "IEEE TMI",
+      "category": "重点必查期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "12.4",
+      "enabled": true,
+      "history_hits": 13,
+      "recent_30d_hits": 5,
+      "issn": "0278-0062",
+      "aliases": [
+        "IEEE TMI",
+        "TMI"
+      ],
+      "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=42",
+      "note": "医学影像计算与 AI 核心顶刊，必查"
+    },
+    {
+      "id": 2,
+      "name": "Medical Image Analysis",
+      "short": "MIA",
+      "category": "重点必查期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "14.0",
+      "enabled": true,
+      "history_hits": 15,
+      "recent_30d_hits": 3,
+      "issn": "1361-8415",
+      "aliases": [
+        "Med Image Anal",
+        "MIA",
+        "Medical Image Analysis",
+        "MedIA"
+      ],
+      "url": "https://www.sciencedirect.com/journal/medical-image-analysis",
+      "note": "医学图像分析旗舰顶刊，必查"
+    },
+    {
+      "id": 3,
+      "name": "IEEE Journal of Biomedical and Health Informatics",
+      "short": "IEEE JBHI",
+      "category": "重点必查期刊",
+      "cas_partition": "中科院2区（小类信息系统/计算生物学1区）",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "7.7",
+      "enabled": true,
+      "history_hits": 3,
+      "recent_30d_hits": 0,
+      "issn": "2168-2194",
+      "aliases": [
+        "IEEE JBHI",
+        "JBHI"
+      ],
+      "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221020",
+      "note": "医工交叉与健康信息学重要期刊，必查"
+    },
+    {
+      "id": 4,
+      "name": "Nature Communications",
+      "short": "NC",
+      "category": "重点必查期刊",
+      "cas_partition": "中科院1区 Top（综合）",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "18.1",
+      "enabled": true,
+      "history_hits": 8,
+      "recent_30d_hits": 2,
+      "issn": "2041-1723",
+      "aliases": [
+        "Nature Communications",
+        "Nat Commun",
+        "NC"
+      ],
+      "url": "https://www.nature.com/ncomms/",
+      "note": "自然子刊综合顶刊，必查"
+    },
+    {
+      "id": 5,
+      "name": "npj Digital Medicine",
+      "short": "npj Digital Medicine",
+      "category": "重点必查期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "15.1–18.0",
+      "enabled": true,
+      "history_hits": 4,
+      "recent_30d_hits": 1,
+      "issn": "2398-6352",
+      "aliases": [
+        "npj Digital Medicine",
+        "NPJ Digit Med",
+        "npj Digit Med"
+      ],
+      "url": "https://www.nature.com/npjdigitalmed/",
+      "note": "数字医学与临床 AI 顶刊，必查"
+    },
+    {
+      "id": 6,
+      "name": "Nature Biomedical Engineering",
+      "short": "Nat Biomed Eng",
+      "category": "重点必查期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "26.3",
+      "enabled": true,
+      "history_hits": 5,
+      "recent_30d_hits": 0,
+      "issn": "2157-846X",
+      "aliases": [
+        "Nat Biomed Eng",
+        "Nature Biomedical Engineering"
+      ],
+      "url": "https://www.nature.com/natbiomedeng/",
+      "note": "生物医学工程顶刊，必查"
+    },
+    {
+      "id": 7,
+      "name": "Radiology",
+      "short": "Radiology",
+      "category": "重点必查期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "11.3–12.1",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "issn": "0033-8419",
+      "aliases": [
+        "Radiology"
+      ],
+      "url": "https://pubs.rsna.org/journal/radiology",
+      "note": "RSNA 放射学旗舰顶刊，必查"
+    },
+    {
+      "id": 8,
+      "name": "PubMed (NCBI E-utilities)",
+      "short": "PubMed",
+      "category": "数据库与预印本",
+      "cas_partition": "N/A（全库索引入口）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "PubMed"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "note": "开放检索入口；实际收录受下方期刊开关与 journal_filter 约束"
+    },
+    {
+      "id": 9,
+      "name": "ArXiv",
+      "short": "ArXiv",
+      "category": "数据库与预印本",
+      "cas_partition": "N/A（预印本）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 188,
+      "recent_30d_hits": 39,
+      "aliases": [
+        "ArXiv",
+        "arXiv"
+      ],
+      "url": "https://arxiv.org/",
+      "note": "90 天窗口高质量预印本；须严格核验机构与实验基线"
+    },
+    {
+      "id": 10,
+      "name": "medRxiv",
+      "short": "medRxiv",
+      "category": "数据库与预印本",
+      "cas_partition": "N/A（预印本）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "medRxiv",
+        "medRxiv 预印本"
+      ],
+      "url": "https://www.medrxiv.org/",
+      "note": "医学预印本补充来源"
+    },
+    {
+      "id": 11,
+      "name": "Research Square",
+      "short": "Research Square",
+      "category": "数据库与预印本",
+      "cas_partition": "N/A（预印本）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 4,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Research Square",
+        "Research Square 预印本"
+      ],
+      "url": "https://www.researchsquare.com/",
+      "note": "预印本平台（历史偶见收录）"
+    },
+    {
+      "id": 12,
+      "name": "MICCAI",
+      "short": "MICCAI",
+      "category": "学术会议",
+      "cas_partition": "N/A（医学影像顶会）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 33,
+      "recent_30d_hits": 12,
+      "aliases": [
+        "MICCAI",
+        "MICCAI 2026",
+        "MICCAI Workshop",
+        "MICCAI TIA Workshop"
+      ],
+      "url": "https://conferences.miccai.org/",
+      "note": "医学图像计算核心顶会及卫星研讨会"
+    },
+    {
+      "id": 13,
+      "name": "CVPR",
+      "short": "CVPR",
+      "category": "学术会议",
+      "cas_partition": "N/A（计算机视觉顶会）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "CVPR"
+      ],
+      "url": "https://cvpr.thecvf.com/",
+      "note": "主会或医学影像相关 workshop"
+    },
+    {
+      "id": 14,
+      "name": "ICCV",
+      "short": "ICCV",
+      "category": "学术会议",
+      "cas_partition": "N/A（计算机视觉顶会）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "ICCV"
+      ],
+      "url": "https://iccv.thecvf.com/",
+      "note": "主会或医学影像相关 workshop"
+    },
+    {
+      "id": 15,
+      "name": "NeurIPS",
+      "short": "NeurIPS",
+      "category": "学术会议",
+      "cas_partition": "N/A（机器学习顶会）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "NeurIPS",
+        "NeurIPS 2026"
+      ],
+      "url": "https://neurips.cc/",
+      "note": "仅收录医学影像/医学世界模型相关论文"
+    },
+    {
+      "id": 16,
+      "name": "WACV",
+      "short": "WACV",
+      "category": "学术会议",
+      "cas_partition": "N/A（计算机视觉会议）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "WACV",
+        "WACV 2027"
+      ],
+      "url": "https://wacv.thecvf.com/",
+      "note": "历史偶见收录"
+    },
+    {
+      "id": 17,
+      "name": "ACL",
+      "short": "ACL",
+      "category": "学术会议",
+      "cas_partition": "N/A（自然语言顶会）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "ACL",
+        "ACL 2026"
+      ],
+      "url": "https://www.aclweb.org/",
+      "note": "仅限影像 Agent/多模态工作流相关"
+    },
+    {
+      "id": 18,
+      "name": "Machine Learning for Healthcare (MLHC)",
+      "short": "MLHC",
+      "category": "学术会议",
+      "cas_partition": "N/A（医疗机器学习会议）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Mach Learn Health"
+      ],
+      "url": "https://www.mlforhc.org/",
+      "note": "历史偶见收录"
+    },
+    {
+      "id": 19,
+      "name": "Journal of Nuclear Medicine",
+      "short": "JNM",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "9.6",
+      "enabled": true,
+      "history_hits": 9,
+      "recent_30d_hits": 4,
+      "issn": "0161-5505",
+      "aliases": [
+        "J Nucl Med",
+        "JNM"
+      ],
+      "url": "https://jnm.snmjournals.org/",
+      "note": "核医学顶刊；建议考虑升级为必查重点期刊"
+    },
+    {
+      "id": 20,
+      "name": "European Journal of Nuclear Medicine and Molecular Imaging",
+      "short": "EJNMMI",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "7.6",
+      "enabled": true,
+      "history_hits": 10,
+      "recent_30d_hits": 0,
+      "issn": "1619-7070",
+      "aliases": [
+        "Eur J Nucl Med Mol Imaging",
+        "European Journal of Nuclear Medicine and Molecular Imaging"
+      ],
+      "url": "https://link.springer.com/journal/259",
+      "note": "核医学顶刊；注意与 EJNMMI Research 区分"
+    },
+    {
+      "id": 21,
+      "name": "International Journal of Radiation Oncology, Biology, Physics",
+      "short": "IJROBP",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "7.4",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "issn": "0360-3016",
+      "aliases": [
+        "IJROBP",
+        "Int J Radiat Oncol Biol Phys"
+      ],
+      "url": "https://www.redjournal.org/",
+      "note": "放疗红皮书顶刊，常发鼻咽癌 PET/CT 与靶区研究"
+    },
+    {
+      "id": 22,
+      "name": "Radiology: Artificial Intelligence",
+      "short": "Radiol Artif Intell",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "20.1",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "issn": "2638-6100",
+      "aliases": [
+        "Radiol Artif Intell"
+      ],
+      "url": "https://pubs.rsna.org/journal/ai",
+      "note": "RSNA 放射影像 AI 权威子刊"
+    },
+    {
+      "id": 23,
+      "name": "Nature",
+      "short": "Nature",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top（综合）",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "高影响综合顶刊",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Nature"
+      ],
+      "url": "https://www.nature.com/nature",
+      "note": "历史通过研究追踪偶有收录"
+    },
+    {
+      "id": 24,
+      "name": "Science",
+      "short": "Science",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top（综合）",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "高影响综合顶刊",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Science"
+      ],
+      "url": "https://www.science.org/journal/science",
+      "note": "历史通过研究追踪偶有收录"
+    },
+    {
+      "id": 25,
+      "name": "Nature Medicine",
+      "short": "Nat Med",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "52.5",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Nature Medicine"
+      ],
+      "url": "https://www.nature.com/nm/",
+      "note": "临床转化医学顶刊"
+    },
+    {
+      "id": 26,
+      "name": "The Lancet Digital Health",
+      "short": "Lancet Digit Health",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "25.5",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Lancet Digit Health"
+      ],
+      "url": "https://www.thelancet.com/journals/landig/home",
+      "note": "数字医疗顶级期刊"
+    },
+    {
+      "id": 27,
+      "name": "Nature Computational Science",
+      "short": "Nat Comput Sci",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "20.3",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Nature Computational Science"
+      ],
+      "url": "https://www.nature.com/natcomputsci/",
+      "note": "计算科学子刊"
+    },
+    {
+      "id": 28,
+      "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "short": "IEEE TPAMI",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "20.4",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "IEEE TPAMI"
+      ],
+      "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=34",
+      "note": "计算机视觉与模式识别顶刊"
+    },
+    {
+      "id": 29,
+      "name": "Advanced Science",
+      "short": "Adv Sci",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top（综合）",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "14.1",
+      "enabled": true,
+      "history_hits": 4,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Adv Sci",
+        "Advanced Science"
+      ],
+      "url": "https://onlinelibrary.wiley.com/journal/21983844",
+      "note": "交叉综合期刊"
+    },
+    {
+      "id": 30,
+      "name": "Research",
+      "short": "Research",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top（综合）",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "12.9",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Research"
+      ],
+      "url": "https://spj.science.org/journal/research",
+      "note": "中国科协与 AAAS 合办综合期刊"
+    },
+    {
+      "id": 31,
+      "name": "Brain",
+      "short": "Brain",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "12.6",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Brain"
+      ],
+      "url": "https://academic.oup.com/brain",
+      "note": "神经影像与临床神经病学顶刊"
+    },
+    {
+      "id": 32,
+      "name": "EBioMedicine",
+      "short": "EBioMedicine",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "10.8–11.2",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "EBioMedicine"
+      ],
+      "url": "https://www.thelancet.com/journals/ebiom/home",
+      "note": "Lancet 旗下转化生物医学期刊"
+    },
+    {
+      "id": 33,
+      "name": "IEEE Transactions on Image Processing",
+      "short": "IEEE TIP",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院1区 Top",
+      "cas_tier": 1,
+      "jcr": "Q1",
+      "if_approx": "10.8",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "IEEE TIP"
+      ],
+      "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=83",
+      "note": "图像处理顶刊"
+    },
+    {
+      "id": 34,
+      "name": "Artificial Intelligence in Medicine",
+      "short": "Artif Intell Med",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "7.8",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Artif Intell Med"
+      ],
+      "url": "https://www.sciencedirect.com/journal/artificial-intelligence-in-medicine",
+      "note": "医学人工智能老牌期刊"
+    },
+    {
+      "id": 35,
+      "name": "Communications Medicine",
+      "short": "Commun Med",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "7.4",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Commun Med"
+      ],
+      "url": "https://www.nature.com/commsmed/",
+      "note": "Nature Portfolio 医学子刊"
+    },
+    {
+      "id": 36,
+      "name": "Scientific Data",
+      "short": "Sci Data",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区（综合）",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "7.2",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Sci Data"
+      ],
+      "url": "https://www.nature.com/sdata/",
+      "note": "公开医学影像基准数据集发布刊"
+    },
+    {
+      "id": 37,
+      "name": "Chinese Journal of Cancer Research",
+      "short": "Chin J Cancer Res",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "6.7",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Chin J Cancer Res"
+      ],
+      "url": "https://www.cjcrcn.org/",
+      "note": "肿瘤研究期刊"
+    },
+    {
+      "id": 38,
+      "name": "European Radiology",
+      "short": "Eur Radiol",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "6.0",
+      "enabled": true,
+      "history_hits": 3,
+      "recent_30d_hits": 1,
+      "issn": "0938-7994",
+      "aliases": [
+        "European Radiology",
+        "Eur Radiol"
+      ],
+      "url": "https://link.springer.com/journal/330",
+      "note": "欧洲放射学会主力期刊，PET/CT 发文多"
+    },
+    {
+      "id": 39,
+      "name": "NeuroImage",
+      "short": "NeuroImage",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区 Top（小类神经成像1区）",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "5.3",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Neuroimage",
+        "NeuroImage"
+      ],
+      "url": "https://www.sciencedirect.com/journal/neuroimage",
+      "note": "脑 PET/MRI 神经影像旗舰刊"
+    },
+    {
+      "id": 40,
+      "name": "Cancer Imaging",
+      "short": "Cancer Imaging",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q1/Q2",
+      "if_approx": "4.8",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Cancer Imaging"
+      ],
+      "url": "https://cancerimagingjournal.biomedcentral.com/",
+      "note": "肿瘤影像专业刊"
+    },
+    {
+      "id": 41,
+      "name": "IEEE Transactions on Biomedical Engineering",
+      "short": "IEEE TBME",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q2",
+      "if_approx": "4.4",
+      "enabled": true,
+      "history_hits": 6,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "IEEE TBME"
+      ],
+      "url": "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=10",
+      "note": "生物医学工程老牌权威期刊"
+    },
+    {
+      "id": 42,
+      "name": "Academic Radiology",
+      "short": "Acad Radiol",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "3.8–4.7",
+      "enabled": true,
+      "history_hits": 6,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Acad Radiol"
+      ],
+      "url": "https://www.academicradiology.org/",
+      "note": "美国学术放射学会期刊；IF 接近 4 分上下"
+    },
+    {
+      "id": 43,
+      "name": "Oral Oncology",
+      "short": "Oral Oncol",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q2",
+      "if_approx": "3.9–4.0",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Oral Oncology"
+      ],
+      "url": "https://www.sciencedirect.com/journal/oral-oncology",
+      "note": "头颈口腔肿瘤学刊"
+    },
+    {
+      "id": 44,
+      "name": "European Journal of Radiology",
+      "short": "EJR",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q1",
+      "if_approx": "3.3–3.9",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Eur J Radiol"
+      ],
+      "url": "https://www.ejradiology.com/",
+      "note": "虽为中科院2区但 IF 约 3.3–3.9，可按需保留或设限"
+    },
+    {
+      "id": 45,
+      "name": "Journal of Magnetic Resonance Imaging",
+      "short": "JMRI",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区（小类核医学3区）",
+      "cas_tier": 2,
+      "jcr": "Q1/Q2",
+      "if_approx": "3.3–3.5",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Journal of Magnetic Resonance Imaging"
+      ],
+      "url": "https://onlinelibrary.wiley.com/journal/15222586",
+      "note": "大类2区但小类核医学3区、IF 约 3.3–3.5"
+    },
+    {
+      "id": 46,
+      "name": "EJNMMI Physics",
+      "short": "EJNMMI Phys",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q2",
+      "if_approx": "3.1–3.5",
+      "enabled": true,
+      "history_hits": 4,
+      "recent_30d_hits": 3,
+      "aliases": [
+        "EJNMMI Physics",
+        "EJNMMI Phys"
+      ],
+      "url": "https://ejnmmiphys.springeropen.com/",
+      "note": "2区但 IF 约 3.1–3.5；偏核医学重建与物理工程"
+    },
+    {
+      "id": 47,
+      "name": "Physics and Imaging in Radiation Oncology",
+      "short": "phiRO",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区",
+      "cas_tier": 2,
+      "jcr": "Q2",
+      "if_approx": "3.2",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 2,
+      "aliases": [
+        "Phys Imaging Radiat Oncol"
+      ],
+      "url": "https://www.sciencedirect.com/journal/physics-and-imaging-in-radiation-oncology",
+      "note": "2区但 IF 约 3.2；放疗成像与靶区勾画专刊"
+    },
+    {
+      "id": 48,
+      "name": "Journal of Imaging Informatics in Medicine",
+      "short": "JIIM",
+      "category": "1-2区历史补充期刊",
+      "cas_partition": "中科院2区（工程技术）",
+      "cas_tier": 2,
+      "jcr": "Q2",
+      "if_approx": "3.1",
+      "enabled": true,
+      "history_hits": 14,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "J Imaging Inform Med",
+        "JIIM"
+      ],
+      "url": "https://link.springer.com/journal/10278",
+      "note": "原 J Digital Imaging；2区但 IF 约 3.1"
+    },
+    {
+      "id": 49,
+      "name": "EJNMMI Research",
+      "short": "EJNMMI Res",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1/Q2",
+      "if_approx": "3.1",
+      "enabled": false,
+      "history_hits": 4,
+      "recent_30d_hits": 2,
+      "issn": "2191-219X",
+      "aliases": [
+        "EJNMMI Res",
+        "EJNMMI Research"
+      ],
+      "url": "https://ejnmmires.springeropen.com/",
+      "note": "已按用户要求禁用（中科院3区）；2026-12-14 当期曾收录 1 篇，后续不再纳入"
+    },
+    {
+      "id": 50,
+      "name": "Translational Cancer Research",
+      "short": "Transl Cancer Res",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q3/Q4",
+      "if_approx": "2.1",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Transl Cancer Res"
+      ],
+      "url": "https://tcr.amegroups.org/",
+      "note": "中科院4区低分刊（IF ~2.1），2026-12-14 当期第 01 篇来源；建议改为 false"
+    },
+    {
+      "id": 51,
+      "name": "Physica Medica",
+      "short": "Phys Med",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "2.7",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Phys Med"
+      ],
+      "url": "https://www.physicamedica.com/",
+      "note": "中科院3区低分刊（IF ~2.7），2026-12-14 当期第 03 篇来源；建议按需改为 false"
+    },
+    {
+      "id": 52,
+      "name": "The Laryngoscope",
+      "short": "The Laryngoscope",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "2.0–2.2",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "The Laryngoscope"
+      ],
+      "url": "https://onlinelibrary.wiley.com/journal/15314995",
+      "note": "中科院3区低分刊（IF ~2.0–2.2），2026-12-07 曾收录；建议改为 false"
+    },
+    {
+      "id": 53,
+      "name": "Nuclear Medicine Communications",
+      "short": "Nucl Med Commun",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q3",
+      "if_approx": "1.3–1.4",
+      "enabled": true,
+      "history_hits": 4,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Nucl Med Commun"
+      ],
+      "url": "https://journals.lww.com/nuclearmedicinecomm/",
+      "note": "中科院4区极低分刊（IF ~1.3–1.4）；强烈建议改为 false"
+    },
+    {
+      "id": 54,
+      "name": "Physics in Medicine & Biology",
+      "short": "PMB",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1/Q2",
+      "if_approx": "3.1–3.3",
+      "enabled": true,
+      "history_hits": 8,
+      "recent_30d_hits": 3,
+      "aliases": [
+        "Phys Med Biol",
+        "Physics in Medicine & Biology"
+      ],
+      "url": "https://iopscience.iop.org/journal/0031-9155",
+      "note": "医学物理老牌传统期刊，但中科院分区为3区（IF ~3.1–3.3），可按需保留或关闭"
+    },
+    {
+      "id": 55,
+      "name": "Medical Physics",
+      "short": "Med Phys",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1",
+      "if_approx": "3.2",
+      "enabled": true,
+      "history_hits": 5,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Med Phys",
+        "Medical Physics"
+      ],
+      "url": "https://aapm.onlinelibrary.wiley.com/journal/24734209",
+      "note": "AAPM 官方医学物理老牌期刊，JCR Q1 但中科院为3区（IF ~3.2）"
+    },
+    {
+      "id": 56,
+      "name": "Cancers",
+      "short": "Cancers",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1/Q2",
+      "if_approx": "4.8",
+      "enabled": true,
+      "history_hits": 7,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Cancers"
+      ],
+      "url": "https://www.mdpi.com/journal/cancers",
+      "note": "MDPI 开源期刊，中科院3区；建议改为 false"
+    },
+    {
+      "id": 57,
+      "name": "Diagnostics",
+      "short": "Diagnostics",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1",
+      "if_approx": "3.3–3.8",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Diagnostics"
+      ],
+      "url": "https://www.mdpi.com/journal/diagnostics",
+      "note": "MDPI 开源期刊，中科院3区；建议改为 false"
+    },
+    {
+      "id": 58,
+      "name": "Translational Lung Cancer Research",
+      "short": "TLCR",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "3.4–3.5",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Translational Lung Cancer Research",
+        "Transl Lung Cancer Res"
+      ],
+      "url": "https://tlcr.amegroups.org/",
+      "note": "中科院3区；建议改为 false"
+    },
+    {
+      "id": 59,
+      "name": "Japanese Journal of Radiology",
+      "short": "Jpn J Radiol",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q1/Q2",
+      "if_approx": "2.9–4.1",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Jpn J Radiol",
+        "Japanese Journal of Radiology"
+      ],
+      "url": "https://link.springer.com/journal/11604",
+      "note": "中科院4区；建议改为 false"
+    },
+    {
+      "id": 60,
+      "name": "Zeitschrift für Medizinische Physik",
+      "short": "Z Med Phys",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区（部分小类3区）",
+      "cas_tier": 4,
+      "jcr": "Q1/Q2",
+      "if_approx": "4.7",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 1,
+      "aliases": [
+        "Zeitschrift für Medizinische Physik",
+        "Z Med Phys"
+      ],
+      "url": "https://www.sciencedirect.com/journal/zeitschrift-fur-medizinische-physik",
+      "note": "中科院4区（部分小类3区）；建议按需关闭"
+    },
+    {
+      "id": 61,
+      "name": "Visual Computing for Industry, Biomedicine, and Art",
+      "short": "VCIBA",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1/Q2",
+      "if_approx": "6.7",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Visual Computing for Industry, Biomedicine, and Art"
+      ],
+      "url": "https://vciba.springeropen.com/",
+      "note": "IF 较高（~6.7）但中科院归类3区"
+    },
+    {
+      "id": 62,
+      "name": "PLOS Digital Health",
+      "short": "PLOS Digit Health",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1",
+      "if_approx": "7.7",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "PLOS Digital Health"
+      ],
+      "url": "https://journals.plos.org/digitalhealth/",
+      "note": "IF 约 7.7 但中科院归类3区"
+    },
+    {
+      "id": 63,
+      "name": "PLOS ONE",
+      "short": "PLOS ONE",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "2.8–2.9",
+      "enabled": true,
+      "history_hits": 3,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "PLOS One",
+        "PLoS One"
+      ],
+      "url": "https://journals.plos.org/plosone/",
+      "note": "综合大刊，中科院3区；建议改为 false"
+    },
+    {
+      "id": 64,
+      "name": "Scientific Reports",
+      "short": "Sci Rep",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1",
+      "if_approx": "4.9",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Sci Rep"
+      ],
+      "url": "https://www.nature.com/srep/",
+      "note": "综合大刊，中科院3区；建议改为 false"
+    },
+    {
+      "id": 65,
+      "name": "BMC Cancer",
+      "short": "BMC Cancer",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "4.1",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "BMC Cancer"
+      ],
+      "url": "https://bmccancer.biomedcentral.com/",
+      "note": "中科院3区；建议改为 false"
+    },
+    {
+      "id": 66,
+      "name": "Journal of Clinical Medicine",
+      "short": "J Clin Med",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1",
+      "if_approx": "3.3",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "J Clin Med"
+      ],
+      "url": "https://www.mdpi.com/journal/jcm",
+      "note": "MDPI 开源期刊，中科院3区；建议改为 false"
+    },
+    {
+      "id": 67,
+      "name": "Journal of Alzheimer's Disease",
+      "short": "JAD",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "3.4",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "J Alzheimers Dis"
+      ],
+      "url": "https://www.j-alz.com/",
+      "note": "中科院3区；建议改为 false"
+    },
+    {
+      "id": 68,
+      "name": "Journal of Imaging",
+      "short": "J Imaging",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "3.8",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "J Imaging"
+      ],
+      "url": "https://www.mdpi.com/journal/jimaging",
+      "note": "MDPI 开源期刊，中科院3区；建议改为 false"
+    },
+    {
+      "id": 69,
+      "name": "Quantitative Imaging in Medicine and Surgery",
+      "short": "QIMS",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "2.8",
+      "enabled": true,
+      "history_hits": 4,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Quant Imaging Med Surg",
+        "Quantitative Imaging in Medicine and Surgery",
+        "QIMS"
+      ],
+      "url": "https://qims.amegroups.org/",
+      "note": "中科院3区低分刊（IF ~2.8）；建议改为 false"
+    },
+    {
+      "id": 70,
+      "name": "Ophthalmology and Therapy",
+      "short": "Ophthalmol Ther",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1/Q2",
+      "if_approx": "4.2",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Ophthalmol Ther"
+      ],
+      "url": "https://link.springer.com/journal/40123",
+      "note": "中科院3区（历史仅 1 条非核心模态记录）"
+    },
+    {
+      "id": 71,
+      "name": "Digital Health",
+      "short": "Digital Health",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1/Q2",
+      "if_approx": "3.9",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Digital Health"
+      ],
+      "url": "https://journals.sagepub.com/home/dhj",
+      "note": "中科院3区；建议改为 false"
+    },
+    {
+      "id": 72,
+      "name": "Acta Neurochirurgica",
+      "short": "Acta Neurochir",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "1.9",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Acta Neurochir"
+      ],
+      "url": "https://link.springer.com/journal/701",
+      "note": "中科院3区极低分刊（IF ~1.9）；建议改为 false"
+    },
+    {
+      "id": 73,
+      "name": "World Journal of Otorhinolaryngology - Head and Neck Surgery",
+      "short": "WJO-HNS",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2 (ESCI)",
+      "if_approx": "1.4",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "World J Otorhinolaryngol Head Neck Surg"
+      ],
+      "url": "https://onlinelibrary.wiley.com/journal/25891081",
+      "note": "中科院3区极低分刊（IF ~1.4）；建议改为 false"
+    },
+    {
+      "id": 74,
+      "name": "Frontiers in Oncology",
+      "short": "Front Oncol",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区（小类3/4区）",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "3.3–3.5",
+      "enabled": true,
+      "history_hits": 3,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Front Oncol"
+      ],
+      "url": "https://www.frontiersin.org/journals/oncology",
+      "note": "Frontiers 系列，中科院3区；建议改为 false"
+    },
+    {
+      "id": 75,
+      "name": "Frontiers in Aging Neuroscience",
+      "short": "Front Aging Neurosci",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q1",
+      "if_approx": "5.2",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Front Aging Neurosci"
+      ],
+      "url": "https://www.frontiersin.org/journals/aging-neuroscience",
+      "note": "Frontiers 系列，中科院3区；建议按需设为 false"
+    },
+    {
+      "id": 76,
+      "name": "Frontiers in Medicine",
+      "short": "Front Med",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "3.1–3.6",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Front Med"
+      ],
+      "url": "https://www.frontiersin.org/journals/medicine",
+      "note": "Frontiers 系列，中科院3区；建议改为 false"
+    },
+    {
+      "id": 77,
+      "name": "Frontiers in Cardiovascular Medicine",
+      "short": "Front Cardiovasc Med",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3区",
+      "cas_tier": 3,
+      "jcr": "Q2",
+      "if_approx": "3.0",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Front Cardiovasc Med"
+      ],
+      "url": "https://www.frontiersin.org/journals/cardiovascular-medicine",
+      "note": "Frontiers 系列，中科院3区；建议改为 false"
+    },
+    {
+      "id": 78,
+      "name": "Frontiers in Medical Technology",
+      "short": "Front Med Technol",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院3-4区 (ESCI)",
+      "cas_tier": 3,
+      "jcr": "Q2/Q3 (ESCI)",
+      "if_approx": "4.6",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Front Med Technol"
+      ],
+      "url": "https://www.frontiersin.org/journals/medical-technology",
+      "note": "ESCI 收录，中科院3-4区；建议改为 false"
+    },
+    {
+      "id": 79,
+      "name": "Frontiers in Genome Editing",
+      "short": "Front Genome Ed",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "生物学3区 (ESCI)",
+      "cas_tier": 3,
+      "jcr": "ESCI",
+      "if_approx": "5.9",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Front Genome Ed"
+      ],
+      "url": "https://www.frontiersin.org/journals/genome-editing",
+      "note": "非影像主题，历史偶见；建议改为 false"
+    },
+    {
+      "id": 80,
+      "name": "Frontiers in Radiology",
+      "short": "Front Radiol",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区 / ESCI 暂缺正式分区",
+      "cas_tier": 4,
+      "jcr": "Q1 (ESCI)",
+      "if_approx": "4.0",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Front Radiol"
+      ],
+      "url": "https://www.frontiersin.org/journals/radiology",
+      "note": "ESCI 新刊；建议改为 false"
+    },
+    {
+      "id": 81,
+      "name": "British Journal of Radiology",
+      "short": "Br J Radiol",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q2",
+      "if_approx": "3.4",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Br J Radiol"
+      ],
+      "url": "https://academic.oup.com/bjr",
+      "note": "中科院4区；建议改为 false"
+    },
+    {
+      "id": 82,
+      "name": "International Journal of Computer Assisted Radiology and Surgery",
+      "short": "Int J CARS",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q2",
+      "if_approx": "2.8",
+      "enabled": true,
+      "history_hits": 4,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Int J CARS",
+        "Int J Comput Assist Radiol Surg",
+        "IJCARS"
+      ],
+      "url": "https://link.springer.com/journal/11548",
+      "note": "IJCARS；虽与 MICCAI 社区接近但中科院为4区（IF ~2.8）"
+    },
+    {
+      "id": 83,
+      "name": "Molecular Imaging and Biology",
+      "short": "Mol Imaging Biol",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q2",
+      "if_approx": "2.5",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Mol Imaging Biol"
+      ],
+      "url": "https://link.springer.com/journal/11307",
+      "note": "中科院4区（IF ~2.5）；建议改为 false"
+    },
+    {
+      "id": 84,
+      "name": "Journal of Applied Clinical Medical Physics",
+      "short": "J Appl Clin Med Phys",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q2",
+      "if_approx": "2.5",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "J Appl Clin Med Phys"
+      ],
+      "url": "https://aapm.onlinelibrary.wiley.com/journal/15269914",
+      "note": "中科院4区（IF ~2.5）；建议改为 false"
+    },
+    {
+      "id": 85,
+      "name": "Cancer Treatment and Research Communications",
+      "short": "Cancer Treat Res Commun",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q3",
+      "if_approx": "3.5",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Cancer Treat Res Commun"
+      ],
+      "url": "https://www.sciencedirect.com/journal/cancer-treatment-and-research-communications",
+      "note": "中科院4区；建议改为 false"
+    },
+    {
+      "id": 86,
+      "name": "Psychiatry Research: Neuroimaging",
+      "short": "Psychiatry Res Neuroimaging",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q3",
+      "if_approx": "2.4",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Psychiatry Res Neuroimaging"
+      ],
+      "url": "https://www.sciencedirect.com/journal/psychiatry-research-neuroimaging",
+      "note": "中科院4区（IF ~2.4）；建议改为 false"
+    },
+    {
+      "id": 87,
+      "name": "Clinical Physiology and Functional Imaging",
+      "short": "Clin Physiol Funct Imaging",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q3/Q4",
+      "if_approx": "1.7",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Clin Physiol Funct Imaging"
+      ],
+      "url": "https://onlinelibrary.wiley.com/journal/1475097x",
+      "note": "中科院4区极低分刊（IF ~1.7）；强烈建议改为 false"
+    },
+    {
+      "id": 88,
+      "name": "Biomedical Physics & Engineering Express",
+      "short": "BPEX",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q3",
+      "if_approx": "1.6–2.0",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Biomed Phys Eng Express"
+      ],
+      "url": "https://iopscience.iop.org/journal/2057-1976",
+      "note": "中科院4区极低分刊（IF ~1.6–2.0）；强烈建议改为 false"
+    },
+    {
+      "id": 89,
+      "name": "Biomedizinische Technik (Biomedical Engineering)",
+      "short": "Biomed Tech",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "中科院4区",
+      "cas_tier": 4,
+      "jcr": "Q4",
+      "if_approx": "1.3",
+      "enabled": true,
+      "history_hits": 1,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Biomed Tech"
+      ],
+      "url": "https://www.degruyter.com/journal/key/bmte/html",
+      "note": "中科院4区极低分刊（IF ~1.3）；强烈建议改为 false"
+    },
+    {
+      "id": 90,
+      "name": "Asian Pacific Journal of Cancer Prevention",
+      "short": "APJCP",
+      "category": "3-4区及待筛期刊",
+      "cas_partition": "未进中科院分区（无稳定 SCI IF）",
+      "cas_tier": 4,
+      "jcr": "N/A",
+      "if_approx": "无官方稳定 IF",
+      "enabled": true,
+      "history_hits": 2,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Asian Pac J Cancer Prev"
+      ],
+      "url": "https://journal.waocp.org/",
+      "note": "中科院分区表未收录且无稳定 IF；强烈建议改为 false"
+    },
+    {
+      "id": 91,
+      "name": "DICOM / NEMA 标准规范",
+      "short": "DICOM/NEMA",
+      "category": "Tips权威来源",
+      "cas_partition": "N/A（国际标准）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "DICOM/NEMA"
+      ],
+      "url": "https://dicom.nema.org/",
+      "note": "Tips 第一优先级：国际标准（SUV/切片排序/坐标等）"
+    },
+    {
+      "id": 92,
+      "name": "SNMMI / EANM / AAPM / ACR-RSNA 指南与 QIBA 规范",
+      "short": "学会指南",
+      "category": "Tips权威来源",
+      "cas_partition": "N/A（国际专业学会）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "SNMMI",
+        "EANM",
+        "AAPM",
+        "ACR/RSNA",
+        "QIBA"
+      ],
+      "url": "https://www.eanm.org/",
+      "note": "Tips 第一优先级：核医学与放射学学会权威指南"
+    },
+    {
+      "id": 93,
+      "name": "MONAI 官方源码与技术文档",
+      "short": "MONAI",
+      "category": "Tips权威来源",
+      "cas_partition": "N/A（官方开源文档）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "MONAI"
+      ],
+      "url": "https://github.com/Project-MONAI/MONAI",
+      "note": "Tips 第二优先级：医学影像深度学习官方框架文档"
+    },
+    {
+      "id": 94,
+      "name": "SimpleITK / ITK / PyTorch 官方技术文档",
+      "short": "SimpleITK/ITK/PyTorch",
+      "category": "Tips权威来源",
+      "cas_partition": "N/A（官方开源文档）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "SimpleITK",
+        "ITK",
+        "PyTorch"
+      ],
+      "url": "https://simpleitk.org/",
+      "note": "Tips 第二优先级：影像重采样/配准与张量底层官方文档"
+    },
+    {
+      "id": 95,
+      "name": "Crossref / OpenAlex / Europe PMC API",
+      "short": "元数据核验源",
+      "category": "核验与代码接口",
+      "cas_partition": "N/A（辅助核验）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "Crossref",
+        "OpenAlex",
+        "Europe PMC"
+      ],
+      "url": "https://api.crossref.org/",
+      "note": "用于补充检索重点期刊、回溯最早在线日期与作者机构"
+    },
+    {
+      "id": 96,
+      "name": "GitHub",
+      "short": "GitHub",
+      "category": "核验与代码接口",
+      "cas_partition": "N/A（官方代码核验）",
+      "cas_tier": null,
+      "jcr": "N/A",
+      "if_approx": "N/A",
+      "enabled": true,
+      "history_hits": 0,
+      "recent_30d_hits": 0,
+      "aliases": [
+        "GitHub"
+      ],
+      "url": "https://github.com/",
+      "note": "仅在论文入选后检索作者/机构官方代码仓库，不作为独立论文条目"
+    }
+  ]
+}
