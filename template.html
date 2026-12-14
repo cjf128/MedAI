@@ -226,9 +226,10 @@
   [data-theme="dark"] .resource-link:hover { color: #0e1716; }
 
   .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: auto; padding-top: 6px; }
-  .topic-chip, .source-chip, .evidence, .time { font-size: .7rem; line-height: 1.45; }
+  .topic-chip, .source-chip, .center-chip, .evidence, .time { font-size: .7rem; line-height: 1.45; }
   .topic-chip { padding: 2px 9px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-soft); font-weight: 500; }
   .source-chip { padding: 2px 8px; border-radius: var(--radius-xs); background: var(--tips-bg); color: var(--tips); font-weight: 600; }
+  .center-chip { padding: 2px 8px; border-radius: var(--radius-xs); background: var(--ochre-bg); color: var(--ochre); font-weight: 500; }
   .evidence { padding: 2px 8px; border-radius: var(--radius-xs); background: var(--surface-soft); border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
   .evidence.official { background: var(--tips-bg); border-color: var(--tips-border); color: var(--tips); }
   .time { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
@@ -314,7 +315,7 @@
           <p class="hero-deck">围绕项目研究画像追踪可核验的论文、数据集、基线与官方代码；每期补充一条有权威来源、适用条件与常见误区的科研实践提示。</p>
         </div>
         <div class="source-strip" aria-label="来源与质量标准">
-          <div class="source-cell"><small>Research Discovery</small><strong>PubMed · 重点期刊 · 会议 · ArXiv</strong></div>
+          <div class="source-cell"><small>Research Discovery</small><strong>PubMed（1–3区） · 顶会（MICCAI/ICML/CVPR 等） · ArXiv</strong></div>
           <div class="source-cell"><small>Reproducibility</small><strong>数据集 · 基线 · 作者官方代码</strong></div>
           <div class="source-cell"><small>Editorial Rule</small><strong>90 天窗口 · 权威 Tips · 宁缺毋滥</strong></div>
         </div>
@@ -366,7 +367,7 @@
         <div class="card-grid">
           <article class="card">
             <span class="card-num">01</span>
-            <div class="card-body"><h4 class="card-title"><a class="card-link" href="{{PAPER_URL}}" target="_blank" rel="noopener noreferrer">{{不超过30字的论文标题}}</a></h4><p class="card-summary">{{完整中文研究解读，不截断}}</p><ul class="card-points"><li><strong>研究痛点</strong>{{论文解决的问题}}</li><li><strong>方法与数据</strong>{{方法、数据集、样本和主要基线}}</li><li><strong>局限与迁移</strong>{{局限及迁移到项目方向仍需验证的条件}}</li></ul><p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="{{CODE_URL}}" target="_blank" rel="noopener noreferrer">{{CODE_URL}}</a>{{复现说明；无则写未核验到官方代码}}</p><div class="card-meta"><span class="topic-chip">{{研究分段}}</span><span class="source-chip">{{期刊简称/会议/ArXiv}} · {{大学/研究机构}}</span><span class="evidence">{{发表状态 + 研究设计}}</span><time class="time">{{实际在线发布日期}}</time></div></div>
+            <div class="card-body"><h4 class="card-title"><a class="card-link" href="{{PAPER_URL}}" target="_blank" rel="noopener noreferrer">{{不超过30字的论文标题}}</a></h4><p class="card-summary">{{完整中文研究解读，不截断}}</p><ul class="card-points"><li><strong>研究痛点</strong>{{论文解决的问题}}</li><li><strong>方法与数据</strong>{{方法、数据集、样本和主要基线}}</li><li><strong>局限与迁移</strong>{{局限及迁移到项目方向仍需验证的条件}}</li></ul><p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="{{CODE_URL}}" target="_blank" rel="noopener noreferrer">{{CODE_URL}}</a>{{复现说明；无则写未核验到官方代码}}</p><div class="card-meta"><span class="topic-chip">{{研究分段}}</span><span class="source-chip">{{文章来源（期刊写简称 · IF · 中科院分区）}}</span><span class="center-chip">{{大学/研究机构/医学中心}}</span><span class="evidence">{{发表状态 + 研究设计}}</span><time class="time">{{实际在线发布日期}}</time></div></div>
           </article>
         </div>
       </section>
@@ -650,12 +651,20 @@
             : '';
           const affilHtml = p.affil ? `<p class="affil-note">${esc(p.affil)}</p>` : '';
           const dtAttr = p.datetime ? ` datetime="${esc(p.datetime)}"` : '';
+          let sourceVal = p.source || '';
+          let centerVal = p.center || p.institution || '';
+          if (!centerVal && sourceVal.includes('·')) {
+            const dotPos = sourceVal.indexOf('·');
+            centerVal = sourceVal.slice(dotPos + 1).trim();
+            sourceVal = sourceVal.slice(0, dotPos).trim();
+          }
+          const centerChipHtml = centerVal ? `<span class="center-chip">${esc(centerVal)}</span>` : '';
           return `<article class="card">
             <span class="card-num">${esc(p.num)}</span>
             <div class="card-body">
               <h4 class="card-title"><a class="card-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h4>
               ${summaryHtml}${pointsHtml}${resHtml}
-              <div class="card-meta"><span class="topic-chip">${esc(p.topic)}</span><span class="source-chip">${esc(p.source)}</span><span class="evidence">${esc(p.evidence)}</span><time class="time"${dtAttr}>${esc(p.time)}</time></div>
+              <div class="card-meta"><span class="topic-chip">${esc(p.topic)}</span><span class="source-chip">${esc(sourceVal)}</span>${centerChipHtml}<span class="evidence">${esc(p.evidence)}</span><time class="time"${dtAttr}>${esc(p.time)}</time></div>
               ${affilHtml}
             </div>
           </article>`;
