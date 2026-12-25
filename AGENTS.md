@@ -33,9 +33,9 @@
 | 研究目标 | 追踪课题；寻找可复现基线、数据集、官方代码与临床问题 |
 | 核心模态 | PET/CT；必要时纳入可明确迁移到 PET/CT 的 CT、PET 或多模态医学影像方法 |
 | 收录边界 | 必须同时具备医学影像/临床问题与 AI/计算方法双重属性，并说明对本画像的直接价值或迁移价值 |
-| 时间窗 | 执行日前 90 天 |
-| 优先窗口 | 近 30 天 |
-| 每期论文数 | 目标 5–12 篇，宁缺毋滥 |
+| 时间窗 | 执行日前 90 天（注：方向 1「医学影像 Mamba 研究」首次全网建库已完全放开时间窗；后续日常增量追踪聚焦尚未归档的新进展） |
+| 优先窗口 | 近 30 天（方向 1 全网首次建库除外） |
+| 每期论文数 | 目标 5–12 篇，宁缺毋滥（新方向首次全网建库专刊可按实际核验总量放宽） |
 | Tips 数量 | 目标 1 条 |
 | 跨日去重 | 软去重，见第 3.3 节 |
 
@@ -43,7 +43,7 @@
 
 | 顺序 | 方向 ID | 名称 | 启用 | 关注任务 |
 |---|---|---|---|---|
-| 1 | `npc-petct-research` | 鼻咽癌 PET/CT 研究 | 是 | 分割、检测、诊断与分期、疗效评估、预后、放疗靶区研究 |
+| 1 | `mamba-medical-imaging` | 医学影像 Mamba 研究（核医学优先） | 是 | 分割、分类诊断、预后、低剂量去噪与重建、示踪剂分离、多模态融合（PET/CT/SPECT 优先，全时间窗收录） |
 | 2 | `nuclear-medicine-segmentation` | 核医学深度学习分割 | 是 | PET、SPECT 及其混合影像中的器官、病灶、转移灶与靶区分割 |
 | 3 | `nuclear-medicine-classification` | 核医学深度学习分类 | 是 | 诊断、分型、分期、疗效反应及其他离散标签预测 |
 | 4 | `medical-imaging-foundation-model` | 医学影像基础模型 | 是（PET/CT 优先） | PET/CT 优先；覆盖全部医学影像的预训练、通用表征、多任务与迁移研究 |
@@ -55,12 +55,11 @@
 
 检索时先按概念组构造自然语言查询，再转换为各来源各自支持的语法；禁止把某一来源的查询语法机械复制到所有来源。
 
-#### A. 鼻咽癌 PET/CT 研究
-- 疾病：`nasopharyngeal carcinoma`、`NPC`；`head and neck cancer` 仅在明确包含鼻咽癌队列、鼻咽癌亚组或可验证迁移价值时使用。
-- 模态：`PET/CT`、`PET-CT`、`PET CT`、`positron emission tomography/computed tomography`；必须处于 PET 与 CT 联合影像语境。
-- 病灶与靶区：`primary tumor`、`lymph node`、`nodal disease`、`GTVp`、`GTVn`、`gross tumor volume`、`radiotherapy target`。
-- 研究任务：`segmentation`、`delineation`、`contouring`、`lesion detection`、`diagnosis`、`staging`、`treatment response`、`prognosis`、`survival prediction`、`radiotherapy planning`。
-- 方法线索：`deep learning`、`machine learning`、`radiomics`、`multimodal fusion`、`self-supervised learning`、`foundation model`；纯临床研究或无 AI/计算方法的影像分析不收录。
+#### A. 医学影像 Mamba 研究（核医学优先）
+- 核心架构：`Mamba`、`VMamba`、`Vision Mamba`、`State Space Model`、`SSM`、`VSS`、`SS2D`、`U-Mamba`、`SegMamba`、`Swin-UMamba`、`VM-UNet`、`nnMamba`、`MedMamba`。
+- 优先模态：`PET/CT`、`PET-CT`、`PET/MRI`、`SPECT`、`SPECT/CT`、`total-body PET`、`low-dose PET`、`18F-FDG`、`68Ga-PSMA`、`18F-PSMA`、`FAPI`、`DOTATATE`、`autoPET`、`HECKTOR`、`PCLT20K`；必要时纳入可明确迁移到 PET/CT 的 3D CT/MRI 医学影像 Mamba 代表性基线。
+- 研究任务（不限于分割）：`segmentation`、`delineation`、`classification`、`diagnosis`、`prognosis`、`progression prediction`、`denoising`、`reconstruction`、`attenuation correction`、`synthesis`、`dual-tracer separation`、`multimodal image fusion`。
+- 收录边界：仅限医学影像领域（排除兽医宠物误命中、毒蛇病例、纯文本/非影像时序、工业与自然图像）；核医学（PET/SPECT）相关研究绝对优先，首次全网建库完全放开时间窗并保留可核验的顶刊顶会与高质量预印本。
 
 #### B. 核医学深度学习分割
 - 模态：`nuclear medicine`、`PET`、`SPECT`、`PET/CT`、`SPECT/CT`、`PET/MRI`、`whole-body PET`、`total-body PET`。
@@ -122,8 +121,8 @@
 | Nature Biomedical Engineering | Nature Biomedical Engineering | Nature / DOI |
 | Radiology | Radiology | RSNA / DOI |
 
-3. **会议**：**MICCAI** 官方论文集/DOI；**ICML、NeurIPS、ICLR、CVPR、ICCV、ECCV、AAAI、IJCAI** 等 CCF 计算机视觉与人工智能相关顶会主会或医学影像 workshop 官方页面/论文集（仍须通过研究画像与 90 天时间窗筛选）。
-4. **ArXiv**：高质量预印本补充；查询必须加入 90 天 `submittedDate` 限制，优先按相关度，再参考日期。
+3. **会议**：**MICCAI** 官方论文集/DOI；**ICML、NeurIPS、ICLR、CVPR、ICCV、ECCV、AAAI、IJCAI** 等 CCF 计算机视觉与人工智能相关顶会主会或医学影像 workshop 官方页面/论文集；核医学与医学影像工程领域可补充 **ISBI、EMBC、NSS/MIC、ICHI** 等 IEEE 正式会议论文集（非首次全网建库时仍须通过时间窗筛选）。
+4. **ArXiv**：高质量预印本补充；常规日常追踪加入 90 天 `submittedDate` 限制，首次全网建库方向（如方向 1）放开时间窗限制，优先按相关度与引用/代码质量筛选。
 
 #### 核验与代码原则
 - 最终必须回到出版社、DOI、官方会议页或 ArXiv 原文核验标题、作者、机构、摘要、首次在线日期与版本。

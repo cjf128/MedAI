@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="医学人工智能论文研究与科研实践提示简报">
-<title>MedAI Brief · 2026年12月21日</title>
+<title>MedAI Brief · 2026年12月25日</title>
 <style>
   :root {
     color-scheme: light;
@@ -285,7 +285,7 @@
   }
 </style>
 </head>
-<body data-template="clinical-dossier-v4" data-latest-date="2026-12-21" data-title-prefix="MedAI Brief" data-repo-url="https://github.com/cjf128/MedAI">
+<body data-template="clinical-dossier-v4" data-latest-date="2026-12-25" data-title-prefix="MedAI Brief" data-repo-url="https://github.com/cjf128/MedAI">
 <a class="skip-link" href="#main-content">跳到正文</a>
 <div class="reading-progress" aria-hidden="true"></div>
 
@@ -310,14 +310,14 @@
     <div class="hero-grid">
       <div class="hero-lead">
         <div>
-          <p class="eyebrow">Medical AI Daily · 2026年12月21日</p>
-          <h1 class="hero-title">医学 AI <em>研究证据简报</em></h1>
-          <p class="hero-deck">本期聚焦 MICCAI 2026 LLM 推理去伪影分割 RADIANT-PET、Phys Med Biol 域对齐 CT-DINOv3 与全身 FDG PET/CT 基础模型检测验证、EJNMMI Physics 跨模态平扫 CT 心肌定量分割及未重建 SPECT 投影轻量分类，并遴选 MedIA 抗幻觉反事实解码 PCCD、多教师 CT 蒸馏 MOSAIC、IEEE TMI 医生反馈闭环 Clinical-SAM、JBI CARE-CT、BrainTRACE v2 及医疗世界模型 MR-World。</p>
+          <p class="eyebrow">Medical AI Daily · 2026年12月25日</p>
+          <h1 class="hero-title">医学影像 Mamba <em>全网首次汇总专刊</em></h1>
+          <p class="hero-deck">本期为「医学影像 Mamba 研究（核医学优先）」全网无时间限制首次建库专刊：共收录 33 篇核验研究（含 21 篇 PET/CT、SPECT 与 MRI/PET 核医学直接工作，覆盖分割、分类/预后、低剂量去噪/重建、双示踪剂分离与多模态融合，以及 12 篇高引/顶刊顶会通用 3D/2D Mamba 基线）与 1 条含 PET 模态的 nnUZoo 公平对比避坑 Tips。</p>
         </div>
         <div class="source-strip" aria-label="来源与质量标准">
           <div class="source-cell"><small>Research Discovery</small><strong>PubMed（1–3区） · 顶会（MICCAI/ICML/CVPR 等） · ArXiv</strong></div>
           <div class="source-cell"><small>Reproducibility</small><strong>数据集 · 基线 · 作者官方代码</strong></div>
-          <div class="source-cell"><small>Editorial Rule</small><strong>90 天窗口 · 权威 Tips · 宁缺毋滥</strong></div>
+          <div class="source-cell"><small>Editorial Rule</small><strong>核医学优先 · 全时间窗建库 · 宁缺毋滥</strong></div>
         </div>
       </div>
 
@@ -326,8 +326,8 @@
           <div class="issue-head">
             <span class="issue-label">Latest Issue</span>
           </div>
-          <p class="issue-date">2026年12月21日<br>星期一 · 北京时间</p>
-          <div class="issue-total"><strong>13</strong><span>条精选内容<br>12 篇研究 · 1 条 Tips</span></div>
+          <p class="issue-date">2026年12月25日<br>星期五 · 北京时间</p>
+          <div class="issue-total"><strong>34</strong><span>条精选内容<br>33 篇研究 · 1 条 Tips</span></div>
         </div>
         <div class="issue-switcher">
           <label for="issue-select">
@@ -336,7 +336,8 @@
           </label>
           <div class="issue-select-wrap">
             <select id="issue-select" class="issue-select" aria-label="选择简报日期">
-          <option value="2026-12-21" selected>2026-12-21（最新一期）</option>
+          <option value="2026-12-25" selected>2026-12-25（最新一期 · Mamba 专刊）</option>
+          <option value="2026-12-21">2026-12-21</option>
           <option value="2026-12-14">2026-12-14</option>
           <option value="2026-12-07">2026-12-07</option>
           <option value="2026-12-03">2026-12-03</option>
@@ -395,210 +396,504 @@
 <nav class="nav" aria-label="医学 AI 日报导航">
   <div class="shell nav-inner">
     <span class="nav-brand">Contents / Evidence Map</span>
-    <a class="nav-link active" href="#research">论文研究 <span class="nav-count">12</span></a>
-      <a class="nav-link" href="#direction-nuclear-medicine-segmentation">核医学深度学习分割 <span class="nav-count">3</span></a>
-      <a class="nav-link" href="#direction-nuclear-medicine-classification">核医学深度学习分类 <span class="nav-count">1</span></a>
-      <a class="nav-link" href="#direction-medical-imaging-foundation-model">医学影像基础模型（PET/CT 优先） <span class="nav-count">3</span></a>
-      <a class="nav-link" href="#direction-medical-imaging-agent">医学影像 Agent <span class="nav-count">3</span></a>
-      <a class="nav-link" href="#direction-medical-world-model">医学世界模型 <span class="nav-count">2</span></a>
+    <a class="nav-link active" href="#research">论文研究 <span class="nav-count">33</span></a>
+      <a class="nav-link" href="#direction-mamba-nm-segmentation">PET/CT 与核医学 Mamba 分割 <span class="nav-count">10</span></a>
+      <a class="nav-link" href="#direction-mamba-nm-classification">核医学 Mamba 分类、诊断与预后 <span class="nav-count">5</span></a>
+      <a class="nav-link" href="#direction-mamba-nm-reconstruction">核医学 Mamba 去噪、重建与双示踪剂分离 <span class="nav-count">4</span></a>
+      <a class="nav-link" href="#direction-mamba-nm-fusion">核医学多模态 Mamba 影像融合 <span class="nav-count">2</span></a>
+      <a class="nav-link" href="#direction-mamba-foundational-baselines">医学影像 Mamba 代表性通用基线 <span class="nav-count">12</span></a>
     <a class="nav-link nav-link--tips" href="#tips">今日 Tips <span class="nav-count">1</span></a>
   </div>
 </nav>
 
 <main id="main-content" class="shell">
   <section id="research" class="section">
-    <header class="section-heading"><span class="section-index">01 / RESEARCH</span><h2 class="section-title">论文研究</h2><p class="section-note">仅展示本期有合格论文的分段；卡片完整展示中文摘要，不截断。</p></header>
-    <div class="evidence-note"><strong>Evidence note</strong><span>以下为研究信息摘要，不代表方法已经完成临床验证。注：本期鼻咽癌 PET/CT 直接细分方向经检索近 90 天与 14 天跨期去重后暂缺双属性全达标新作，故置空不凑数；但 RADIANT-PET、CT-DINOv3（含 HECKTOR 头颈 PET/CT）及 Clinical-SAM（含头颈 PET 基准）均具有明确的头颈部及核医学迁移参考价值。</span></div>
+    <header class="section-heading"><span class="section-index">01 / RESEARCH</span><h2 class="section-title">医学影像 Mamba 研究全览</h2><p class="section-note">全时间窗（2024–2026）核医学优先；点击卡片主标题直达原文，代码链接独立可点。</p></header>
+    <div class="evidence-note"><strong>Evidence note</strong><span>本专刊按需求完全放开时间窗（覆盖 2024–2026 年），仅收录医学影像领域并优先呈现核医学研究；已剔除非医学误命中（兽医宠物、毒蛇等）、中科院 4 区刊物及无法核验机构的摘要。所有预印本、会议成果与回顾性验证均须与前瞻临床证据严格区分。</span></div>
     <div class="research-groups">
-      <section id="direction-nuclear-medicine-segmentation" class="research-group" aria-labelledby="direction-nuclear-medicine-segmentation-title">
-        <header class="group-heading"><span class="group-index">R.01 / RESEARCH PROFILE</span><h3 id="direction-nuclear-medicine-segmentation-title" class="group-title">核医学深度学习分割</h3><span class="group-count">3 papers</span></header>
+      <section id="direction-mamba-nm-segmentation" class="research-group" aria-labelledby="direction-mamba-nm-segmentation-title">
+        <header class="group-heading"><span class="group-index">R.01 / NUCLEAR MEDICINE MAMBA</span><h3 id="direction-mamba-nm-segmentation-title" class="group-title">PET/CT 与核医学 Mamba 分割</h3><span class="group-count">10 papers</span></header>
         <div class="card-grid">
           <article class="card">
             <span class="card-num">01</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/978-3-032-38082-1_44" target="_blank" rel="noopener noreferrer">RADIANT-PET：LLM 与强化学习联合抑制生理伪影的 PET/CT 分割</a></h4>
-              <p class="card-summary">全身 PET/CT 肿瘤分割长期受限于生理性高摄取（如脑、心肌、泌尿系）引发的假阳性误报。俄亥俄州立大学等团队在 MICCAI 2026 提出 RADIANT-PET：先以宽松阈值或高灵敏分割网络保留全部可疑摄取区，再将摄取强度、形态及 TotalSegmentator 解剖位置编码为结构化描述，交由 GRPO 强化学习微调的大语言模型逐一甄别真假病灶。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/cvpr52734.2025.01459" target="_blank" rel="noopener noreferrer">CIPA：面向肺肿瘤 PET-CT 分割的跨模态交互感知 Mamba 网络</a></h4>
+              <p class="card-summary">PET-CT 肺肿瘤分割受制于低信噪比、呼吸运动伪影与公开大样本稀缺。湖南大学联合天津医科大学肿瘤医院等在 CVPR 2025 发布含 605 例患者、21,930 对切片的大型数据集 PCLT20K，并提出通道状态空间校错与动态跨模态交互网络 CIPA，成为当前 PET-CT 肺肿瘤 Mamba 分割的核心公开基线。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>常规深度学习 PET/CT 分割在灵敏度与特异度间难以兼顾，生理性高摄取与局部伪影易造成显著假阳性与体积高估。</li>
-                <li><strong>方法与数据</strong>采用四阶段流水线（HS-UNet 0.1 低阈值或 SUV 3.5/2.5 阈值生成候选、分水岭分离粘连区、提取解剖重叠/椎体定位结构化描述、GRPO 强化学习以二分类+解剖定位双奖励训练局部 LLM LoRA 裁决）。开源评测 CSV 显示：在 AutoPET 21 例测试上，SUV 阈值候选 Dice 0.3340（精准率 0.2528）经 LoRA 过滤后升至 0.8179（超越 nnU-Net v2 的 0.7828，候选准确率 98.05%）；OSU 机构 21 例上结合报告达 Dice 0.8448（超越 nnU-Net v2 的 0.7174）。</li>
-                <li><strong>局限与迁移</strong>MICCAI 2026 会议论文；作者在仓库说明因涉及院内临床报告隐私，仅开源无报告版 AutoPET LoRA 权重及结构化文本训练集；四阶段串联包含 TotalSegmentator 预处理，推理链较长，迁移至头颈部或鼻咽癌 PET/CT 需校验局部解剖词表适配度。</li>
+                <li><strong>研究痛点</strong>早期 PET-CT 肺肿瘤分割研究多依赖小规模私有队列，且单一模态噪声干扰削弱了代谢与解剖特征互补性。</li>
+                <li><strong>方法与数据</strong>设计通道级校正模块（CRM，通过跨模态通道状态空间块过滤模态专属噪声）及动态跨模态交互模块（DCIM，以 PET 区域位置线索桥接 CT 局部特征关系），并在新建的 <code>PCLT20K</code>（605 例患者、21,930 对配准 PET-CT）上完成系统基准验证（被引 30 次）。</li>
+                <li><strong>局限与迁移</strong>数据集中于肺癌二维切片级配准任务，对全身多发转移灶或头颈部淋巴结 3D 体上下文尚需扩展；但其开源的 <code>PCLT20K</code> 与 MIT 协议代码已成为核医学多模态 Mamba 分割最常用的标准对照。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/jwang-580/RADIANT-PET" target="_blank" rel="noopener noreferrer">https://github.com/jwang-580/RADIANT-PET</a>（未声明开源许可证，2026年6月21日更新；含 <code>preprocess.py</code>、<code>GRPO/training/</code> 训练入口、Zenodo 权重入口及 AutoPET/OSU 逐例评测 CSV）</p>
-              <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">MICCAI 2026</span><span class="center-chip">俄亥俄州立大学综合癌症中心 / 玛希隆大学</span><span class="evidence">顶会发表（MICCAI 2026）· 双中心队列与开源基线验证</span><time class="time" datetime="2026-09-25" title="2026年9月25日">2026年9月25日</time></div>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/mj129/CIPA" target="_blank" rel="noopener noreferrer">https://github.com/mj129/CIPA</a>（MIT 协议，79 stars，2025年5月12日更新；含 CIPA 模型代码与 PCLT20K 数据集申请入口，仅限非商业科研）</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">CVPR 2025</span><span class="center-chip">湖南大学 / 南开大学 / 湖南师范大学 / 天津医科大学肿瘤医院</span><span class="evidence">顶会正式发表（CVPR 2025）· 公开大队列基准</span><time class="time" datetime="2025-06-10" title="2025年6月10日">2025年6月10日</time></div>
             </div>
           </article>
           <article class="card">
             <span class="card-num">02</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1088/1361-6560/aeb29f" target="_blank" rel="noopener noreferrer">域对齐自监督：CT 专属 DINOv3 预训练提升 PET/CT 肿瘤分割</a></h4>
-              <p class="card-summary">如何兼顾自监督预训练的数据规模与医学模态邻近性尚缺受控实证。佐治亚理工学院与芝加哥大学、埃默里大学系统对比了自然图像、乳腺 X 线、不同样本量的 CT 及 PET 上预训练的 DINOv3 编码器在冻结条件下驱动 nnU-Net 分割 PET/CT 肿瘤的表现，在全身 FDG/PSMA（autoPET）与头颈转移淋巴结/原发灶（HECKTOR）上给出明确实证规律。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.media.2026.103956" target="_blank" rel="noopener noreferrer">解剖引导提示与 Mamba 编码的全身乳腺癌 PET-CT 分割</a></h4>
+              <p class="card-summary">全身 PET-CT 转移性乳腺癌病灶小且分散、标注稀缺，跨模态异质性限制融合效果。澳门理工大学、中山大学附属第五医院与荷兰癌症研究所等在 Medical Image Analysis 提出先生成器官伪标签作解剖提示、再以掩膜 3D 块自对齐预训练 PET/CT，最后由 Mamba 提示编码器与超网络交叉注意力实现动态解剖融合。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>PET/CT 分割引入大视觉基础模型时，自然图像海量预训练与有限规模同域医学数据预训练之间的相对收益长期缺乏控制变量检验。</li>
-                <li><strong>方法与数据</strong>以随机初始化及分别在自然图像、乳腺 X 线、不同切片数规模的 CT 与 PET 上预训练的 DINOv3 冻结编码器接入 nnU-Net，并在 autoPET（全身 FDG/PSMA）和 HECKTOR（头颈部原发灶与转移淋巴结 PET/CT）开展五折交叉验证。结果显示 CT 预训练在淋巴结、FDG 与 PSMA 病灶 Dice 总体领先；PET 预训练在同数据量下优于 CT（如 PSMA 与原发灶表现），但受制于数据总量仍低于大规模 CT 预训练；自然图像预训练虽规模最大却未胜过从头训练。</li>
-                <li><strong>局限与迁移</strong>仅评估冻结编码器迁移与五折内部验证，未报告完整端到端微调对比及外部跨中心前瞻测试，也未核验到开源仓库；不过 HECKTOR 头颈 PET/CT 淋巴结与原发灶发现可直接指导鼻咽癌 PET/CT 双编码器预训练选型。</li>
+                <li><strong>研究痛点</strong>转移病灶体积微小、全身分布离散，常规 PET/CT 融合难以充分抑制生理摄取并利用解剖器官先验。</li>
+                <li><strong>方法与数据</strong>采用三阶段设计：师生模型生成器官伪标签充当解剖提示；掩膜 3D 块重建实现 PET 与 CT 共享潜空间跨模态自对齐预训练；下游引入基于 Mamba 的提示编码器与 Hypernet-Controlled Cross-Attention 动态融合，在两个涵盖原发/转移乳腺癌及其他癌种的数据集上优于 8 种 CNN、Transformer 与 Mamba 方法。</li>
+                <li><strong>局限与迁移</strong>摘要未披露具体样本例数及定量 Dice 值，且目前未检索到官方公开代码；但其“3D 跨模态掩膜预训练 + 器官解剖 Mamba 提示编码”思路对多示踪剂全身肿瘤分割具有很高参考价值。</li>
               </ul>
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">Phys Med Biol · IF 3.1 · 中科院3区</span><span class="center-chip">佐治亚理工学院 / 芝加哥大学 / 埃默里大学</span><span class="evidence">同行评审 · 在线发表 · 受控交叉验证基准对比</span><time class="time" datetime="2026-10-23" title="2026年10月23日">2026年10月23日</time></div>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">Med Image Anal · IF 14.0 · 中科院1区</span><span class="center-chip">澳门理工大学 / 中山大学附属第五医院 / 荷兰癌症研究所</span><span class="evidence">同行评审 · 在线发表 · 多癌种双数据集对比</span><time class="time" datetime="2026-01-22" title="2026年1月22日">2026年1月22日</time></div>
             </div>
           </article>
           <article class="card">
             <span class="card-num">03</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1186/s40658-026-00962-5" target="_blank" rel="noopener noreferrer">平扫 CT 深度学习心肌分割助力 SPECT 灌注极坐标图定量</a></h4>
-              <p class="card-summary">严重心肌灌注缺损或高心外放射性摄取患者在 SPECT 心肌灌注显像中常导致商业软件自动勾画失真、依赖繁重人工修正。得克萨斯大学西南医学中心联合 MD 安德森与 UCSF 团队巧妙利用高摄取 18F-FDG PET/CT 生成可靠心肌真值掩膜来训练平扫 CT nnU-Net，直接迁移至 99mTc-sestamibi SPECT/CT 验证极坐标图定量稳定度。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/JBHI.2025.3629035" target="_blank" rel="noopener noreferrer">M-AECA Net：融合 Mamba 辅助编码与交叉注意力的 PET/CT 分割</a></h4>
+              <p class="card-summary">PET/CT 在鼻咽癌、淋巴瘤与肺癌等放疗靶区勾画中价值突出，但边界模糊且病灶散在全身。东北大学与史蒂文斯理工学院在 IEEE JBHI 扩展 TotalSegmentator 预训练的 STUNet，嵌入 Mamba 辅助编码器（M-AE）补充多尺度全局特征，并在 Hecktor 与 AutoPET 两大经典核医学基准上验证优势。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>重度灌注缺损或肝脾高摄取严重干扰核医学 SPECT 图像本身的自动心肌边界提取，现有商用软件仍需大量手动微调。</li>
-                <li><strong>方法与数据</strong>利用 125 例均匀心肌摄取的 <code>18F-FDG PET/CT</code> 简单阈值提取心肌真值掩膜，训练仅以非增强平扫 CT 为输入的 <code>nnU-Net</code>，随后在 50 例均匀摄取及 50 例伴有严重缺损/高心外摄取的 <code>99mTc-sestamibi SPECT/CT</code> MPI 队列测试并由三名核医学心脏医师盲评。网络在 PET/CT 验证集达 DSC <code>0.866±0.035</code>，跨模态迁移至 SPECT/CT 测试集达 DSC <code>0.846±0.026</code>；极坐标图定量差异主要集中在靠近室间隔的基底部节段（约 10% 偏差），医师 Likert 评分证实改善了瓣膜平面与室间隔定位。</li>
-                <li><strong>局限与迁移</strong>仅在单系列回顾性 SPECT/CT 样本（验证 50 + 难例 50 例）开展评价，未对比商用软件跨厂商外部中心普适性且依赖 PET-CT 空间配准质量；其“以均匀高对比 PET 构建标签训练解剖 CT 分割模型反哺 SPECT”范式极具核医学跨模态推广价值。</li>
+                <li><strong>研究痛点</strong>单纯卷积骨干缺乏长程全身上下文，难以稳定界定模糊边界及随机分布的多发肿瘤灶。</li>
+                <li><strong>方法与数据</strong>以预训练 <code>STUNet</code> 为主干，引入 Mamba 辅助编码器（M-AE）提取多尺度全局上下文，并通过跨分支特征融合模块（IBFFM）借助交叉注意力与特征子空间投影整合局部/全局信息。在 <code>HECKTOR</code>（头颈 PET/CT）与 <code>AutoPET</code> 测试集上平均 DSC 分别达 <code>70.86%</code> 与 <code>64.91%</code>，消融实验确认 M-AE 与 IBFFM 各自增益显著。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库；摘要未报告跨示踪剂（如 PSMA/FAPI）外部中心泛化，但直接涵盖鼻咽癌/头颈 PET/CT（HECKTOR）与全身 AutoPET 双基准，契合放疗靶区迁移。</li>
               </ul>
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">核医学深度学习分割</span><span class="source-chip">EJNMMI Phys · IF 3.5 · 中科院2区</span><span class="center-chip">得克萨斯大学西南医学中心 / MD 安德森癌症中心 / UCSF</span><span class="evidence">同行评审 · 在线发表 · 跨 PET/SPECT 迁移验证</span><time class="time" datetime="2026-11-03" title="2026年11月3日">2026年11月3日</time></div>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">IEEE J Biomed Health Inform · IF 7.7 · 中科院2区</span><span class="center-chip">东北大学 / 史蒂文斯理工学院</span><span class="evidence">同行评审 · 在线发表 · HECKTOR/AutoPET 双基准验证</span><time class="time" datetime="2026-05-01" title="2026年5月1日">2026年5月1日</time></div>
             </div>
           </article>
-        </div>
-      </section>
-      <section id="direction-nuclear-medicine-classification" class="research-group" aria-labelledby="direction-nuclear-medicine-classification-title">
-        <header class="group-heading"><span class="group-index">R.02 / RESEARCH PROFILE</span><h3 id="direction-nuclear-medicine-classification-title" class="group-title">核医学深度学习分类</h3><span class="group-count">1 paper</span></header>
-        <div class="card-grid">
           <article class="card">
             <span class="card-num">04</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.64898/2026.12.17.26370649" target="_blank" rel="noopener noreferrer">基于原始未重建 SPECT 投影的轻量心肌灌注深度学习分类</a></h4>
-              <p class="card-summary">心肌灌注 SPECT 人工智能研究长期聚焦迭代重建后体数据或极坐标图，但不同硬件与重建参数极易引入算法漂移。设拉子医科大学与萨伦托大学基于 2,123 例患者直接面向未重建探测器投影开展超轻量模型训练，在内部留出队列上仅靠约 140 KiB 模型即在普通 CPU 上实现 3.3 毫秒/例推理与最高 AUC 0.970 的诊断分级。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.eswa.2026.132776" target="_blank" rel="noopener noreferrer">IMH-Net：重要性感知动态扫描 Mamba 与超图 PET/CT 分割</a></h4>
+              <p class="card-summary">传统视觉 Mamba 的固定扫描路径易产生顺序偏置，且跳跃连接多停留于低阶特征拼接。长沙理工大学与曼彻斯特大学等在 Expert Systems with Applications 提出 IMH-Net：通过重要性感知 Mamba（IA-Mamba）动态重排显著区域优先扫描，结合瓶颈空频增强与跳跃连接跨模态超图桥接，在三大公开 PET/CT 基准取得领先。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>依赖重建体与极坐标图的核医学分类模型易受重建算法、散射/衰减校正及商业工作站后处理差异影响。</li>
-                <li><strong>方法与数据</strong>回顾纳入 2,123 例接受两日法 <code>99mTc</code> 负荷/静息心肌灌注 SPECT 检查的患者（参考标签由两位专家据极坐标图判读并由核医学心脏专科复核），设计仅输入两通道 <code>64×64</code> 半弧均值未重建投影（共 8,192 标量特征）的 27,665 参数紧凑分类器（约 140 KiB）。纯负荷投影分类在内部测试（n=198）AUC 0.913（95% CI 0.871–0.948），同中心留出队列（n=809）AUC 0.970（0.958–0.981）；ARM64 CPU 单例 DICOM 推理中位耗时 3.3 ms（95 分位 3.8 ms）；配对时相实验（n=793）表明融合负荷+静息投影优于单负荷（AUC 0.940 对 0.895，差值 0.045，P=1.56×10⁻⁸）。</li>
-                <li><strong>局限与迁移</strong>尚属预印本，标签直接沿用专家重建极坐标图判读且属单中心回顾研究，未在多厂商不同准直器/扫描仪外部中心检验，也尚未确立免除静息扫描或减低辐射剂量的临床有效性；直接投影端推理路径为无重建低延迟核医学质控与分诊提供了新方案。</li>
+                <li><strong>研究痛点</strong>固定序列展开顺序限制了 Mamba 对小体积高摄取病灶的优先感知，常规跳跃融合也难以建模模态间高阶语义耦合。</li>
+                <li><strong>方法与数据</strong>包含三大模块：编码端 <code>IA-Mamba</code> 估计块重要性并动态重排扫描顺序优先建模显著病灶区；瓶颈层 <code>CSCEM</code> 在空间与通道维协同增强互补语义并抑制冲突噪声；跳跃层 <code>CHB</code> 构建模态内/间超边并利用超图卷积与超图注意力实现高阶耦合。在 <code>STS</code>、<code>HECKTOR 2022</code> 与 <code>ECPC</code> 三个公开数据集上 DSC 分别达 <code>81.82%</code>、<code>80.86%</code> 与 <code>91.40%</code>。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库，且动态重排与超图注意力带来额外显存与延迟开销；但在 <code>HECKTOR 2022</code> 头颈 PET/CT 上的结果突出，对肿瘤高阶跨模态特征融合颇具启发。</li>
               </ul>
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">核医学深度学习分类</span><span class="source-chip">medRxiv</span><span class="center-chip">设拉子医科大学 / 萨伦托大学</span><span class="evidence">预印本 · 大样本单中心留出验证</span><time class="time" datetime="2026-12-18" title="2026年12月18日">3 天前</time></div>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">Expert Syst Appl · IF 9.4 · 中科院1区</span><span class="center-chip">长沙理工大学 / 曼彻斯特大学 / 曼彻斯特城市大学 / 湘潭大学</span><span class="evidence">同行评审 · 在线发表 · 三公开基准对比验证</span><time class="time" datetime="2026-05-06" title="2026年5月6日">2026年5月6日</time></div>
             </div>
           </article>
-        </div>
-      </section>
-      <section id="direction-medical-imaging-foundation-model" class="research-group" aria-labelledby="direction-medical-imaging-foundation-model-title">
-        <header class="group-heading"><span class="group-index">R.03 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-foundation-model-title" class="group-title">医学影像基础模型（PET/CT 优先）</h3><span class="group-count">3 papers</span></header>
-        <div class="card-grid">
           <article class="card">
             <span class="card-num">05</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1088/1361-6560/aebf1c" target="_blank" rel="noopener noreferrer">多模态基础模型预训练改善全身 FDG PET/CT 多病灶检测定位</a></h4>
-              <p class="card-summary">继全身 PET/CT 语义分割之后，基础模型在面向稀疏多发转移灶的目标级定位与 FROC 检测工作流上的增益尚需定量验证。耶鲁大学团队在 1,014 例 AutoPET 全身 FDG PET/CT 上对比随机初始化与多中心掩膜自编码 PET/CT 基础模型初始化的 3D 单阶段检测器，证实预训练能在小病灶分层上持续抬高敏感度并降低同假阳性率漏检。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/isbi61048.2026.11515799" target="_blank" rel="noopener noreferrer">vMambaX：上下文门控视觉 Mamba 轻量 PET-CT 肺肿瘤分割</a></h4>
+              <p class="card-summary">为了在降低计算复杂度的前提下有效抑制 PET-CT 噪声并强化互补特征，罗马生物医学自由大学联合深圳大学、圣拉斐尔医院与于默奥大学等在 IEEE ISBI 2026 提出轻量多模态框架 vMambaX，依托上下文门控跨模态感知模块在 PCLT20K 上取得优于基线的精度-开销折中并开源 MIT 代码。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>全身 FDG PET/CT 多病灶尤其是微小病灶存在高生理摄取背景干扰，单纯体素分割或从头训练三维检测器灵敏度受限。</li>
-                <li><strong>方法与数据</strong>基于 AutoPET 队列（n=1,014，按 700/114/200 患者独立划分），将病灶掩膜转换为 3D 边界框构建基于 <code>PlainConvUNet</code> 骨干的单阶段三维病灶检测器，严格比较“纯 PET”“纯 CT”“PET+CT 从头训练”与“多中心掩膜自编码 PET/CT 多模态基础模型权重初始化”四种配置，以自由响应 ROC（FROC）、AFROC 与按病灶体积分层的操作曲线评估。PET+CT 显著优于单模态，基础模型初始化在不改动下游检测结构的前提下，使每扫描 1–4 假阳性区间绝对 FROC 灵敏度提升 0.034–0.041，AFROC AUC 提升 0.028，主要增效集中在较小病灶层级。</li>
-                <li><strong>局限与迁移</strong>仅在 AutoPET 单中心/挑战公开队列（FDG 示踪剂为主）完成内部划分评测，尚未跨越 68Ga-PSMA/FAPI 等异质示踪剂或鼻咽癌局部微小结节验证；其“掩膜自编码 PET/CT 编码器无缝热启动下游检测头”框架可零架构改动直接迁移至其他 PET/CT 检测课题。</li>
+                <li><strong>研究痛点</strong>复杂跨模态融合 Transformer 参数与算力过高，制约临床工作站及多中心轻量部署。</li>
+                <li><strong>方法与数据</strong>基于 Visual Mamba 架构设计上下文门控跨模态感知模块（CGM），自适应调节 PET 与 CT 特征间的信息传递、突出关键病灶区域并抑制噪声；在公开 <code>PCLT20K</code> 数据集上超越对比基线且保持更低计算复杂度。</li>
+                <li><strong>局限与迁移</strong>主要在 <code>PCLT20K</code> 肺癌二维切片上开展验证，摘要未列出具体 Dice 数值；MIT 开源仓库可作为低算力 PET/CT 跨模态 Mamba 融合对照基线。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">医学影像基础模型（PET/CT 优先）</span><span class="source-chip">Phys Med Biol · IF 3.1 · 中科院3区</span><span class="center-chip">耶鲁大学</span><span class="evidence">同行评审 · 在线发表 · 基准队列消融评估</span><time class="time" datetime="2026-11-16" title="2026年11月16日">2026年11月16日</time></div>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/arco-group/vMambaX" target="_blank" rel="noopener noreferrer">https://github.com/arco-group/vMambaX</a>（MIT 协议，5 stars，2025年11月11日更新；含 vMambaX 源码与实验说明）</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">IEEE ISBI 2026</span><span class="center-chip">罗马生物医学自由大学 / 深圳大学 / 圣拉斐尔医院 / 于默奥大学</span><span class="evidence">正式会议论文（IEEE ISBI 2026）· 公开基准验证</span><time class="time" datetime="2026-04-08" title="2026年4月8日">2026年4月8日</time></div>
             </div>
           </article>
           <article class="card">
             <span class="card-num">06</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.media.2026.104411" target="_blank" rel="noopener noreferrer">PCCD：医学视觉语言模型抗幻觉临床可容许反事实解码</a></h4>
-              <p class="card-summary">医学视觉语言模型在放射影像生成报告或问答时，弱视觉线索常被语言先验覆盖从而产生临床看似流畅却缺乏图像支撑的幻觉。哈利法大学、莫纳什大学、MBZUAI 与伯尔尼大学在 Medical Image Analysis 提出免训练邻近约束反事实解码（PCCD），先对扰动视图作诊断语义保留审查，无合理解时不强行对比而安全回退，兼顾降幻觉与保留细微病灶诊断线索。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/978-3-031-72114-4_39" target="_blank" rel="noopener noreferrer">LM-UNet：双模态标注驱动的潜空间 Mamba 全身 PET-CT 分割</a></h4>
+              <p class="card-summary">公开全身 PET-CT 数据常采用单模态标注，易混淆生理高摄取与病理高代谢并忽视 CT 结构边界。上海科技大学、北京大学第三医院与中山大学肿瘤防治中心（含联影智能参与）在 MICCAI 2024 率先提出结合双模态独立标注、Latent Mamba U-Net 与解剖增强模块的全身 PET-CT 病灶分割框架。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>常规免训练对比解码采用粗粒度图像遮挡或加噪，容易连带擦除微型病灶、导管尖端或真实密度表征并反向诱发诊断漂移。</li>
-                <li><strong>方法与数据</strong>提出 Proximity-Constrained Counterfactual Decoding（PCCD）：双分支包括保区域上下文扰动分支（抑制存在性与共现先验幻觉）及受控潜在外观分支（缓解属性与采集伪影错误）；在每个解码步执行全图与诊断区表征准入筛查，若无合法反事实视图则自动退回基础模型分布。在放射影像 VQA、胸片报告生成、胃肠内镜与 Med-POPE 存在性探测上评测，无需更新权重即持续提升 GREEN AUC、QAAS 与 RadGraph F1，显著减少无图像依据陈述且抑制诊断漂移。</li>
-                <li><strong>局限与迁移</strong>验证任务集中在二维放射影像 VQA、胸片报告与内镜，尚未涉及三维体影像或多床位全身 PET/CT 报告生成；作为免微调推理端解码插件，可低成本迁移至 3D PET/CT 视觉语言报告基线测试，但需验证 PET 代谢热点区域掩膜筛选阈值是否合理。</li>
+                <li><strong>研究痛点</strong>单模态标签难区分正常高代谢器官与病灶，常规网络亦未能充分利用 CT 软组织结构边界修正病灶轮廓。</li>
+                <li><strong>方法与数据</strong>构建内部双模态标注数据集（分别基于 PET 与 CT 标注），设计混合 CNN-Mamba 的 <code>Latent Mamba U-Net</code> 以线性复杂度捕获全身长程依赖，并引入解剖增强模块整合 CT 结构特征；在公开基准与内部双标注数据集均优于同期基线（被引 13 次）。</li>
+                <li><strong>局限与迁移</strong>注：含上海联影智能作者参与；原文及页面曾标注仓库 <code>Joey-S-Liu/LM-UNet</code> 但当前访问返回 404，内部双标注数据亦未公开；作为最早登陆 MICCAI 主会的全身 PET-CT Mamba 工作，具备重要脉络价值。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">医学影像基础模型 · 可迁移基线/方法</span><span class="source-chip">Med Image Anal · IF 14.0 · 中科院1区</span><span class="center-chip">哈利法大学 / 莫纳什大学 / 伯尔尼大学</span><span class="evidence">同行评审 · 在线发表 · 多基准对比与消融验证</span><time class="time" datetime="2026-12-05" title="2026年12月5日">16 天前</time></div>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到可访问官方代码（原文曾标注 Joey-S-Liu/LM-UNet，当前返回 404）。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">MICCAI 2024</span><span class="center-chip">上海科技大学 / 北京大学第三医院 / 中山大学肿瘤防治中心</span><span class="evidence">顶会正式发表（MICCAI 2024）· 公开与内部双队列验证</span><time class="time" datetime="2024-10-03" title="2024年10月3日">2024年10月3日</time></div>
             </div>
           </article>
           <article class="card">
             <span class="card-num">07</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2612.13337v1" target="_blank" rel="noopener noreferrer">MOSAIC：融合异构医学基础模型自监督蒸馏的通用 CT 表征</a></h4>
-              <p class="card-summary">现有 CT 基础模型常受制于固定输入分辨率且知识割裂（VLM 缺细腻边界、分割模型弱语义推理）。埃默里大学与芝加哥大学提出多教师自监督凝聚蒸馏框架 MOSAIC，仅用约 150 万张多分辨率 2D CT 切片，将 BiomedCLIP、MedSAM 与 Curia 特征联合 I-JEPA 隐特征预测统一蒸馏至单个弹性分辨率 ViT-B 骨干，在跨五大类临床 CT 任务全面追平或超越大语料教师。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/cisp-bmei72961.2026.11818705" target="_blank" rel="noopener noreferrer">2.5D ACMF：解耦再融合自适应跨模态 Mamba PET-CT 肺肿瘤分割</a></h4>
+              <p class="card-summary">全三维 PET-CT 网络显存开销高昂而纯二维切片丢失邻层上下文。同济大学与上海市肺科医院在 IEEE CISP-BMEI 2026 提出 2.5D ACMF，利用相邻切片组成三通道双流以直接复用 ImageNet 预训练权重，再借由冲突感知融合与 Mamba 多尺度跳跃连接在单张消费级 GPU 上实现高精度训练。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>单一医学基础模型难以同时兼顾解剖全局结构、病灶细腻边界与语义对齐，且海量专有体数据从零预训练算力与分辨率门槛高。</li>
-                <li><strong>方法与数据</strong>通过教师特定特征翻译器及运行时位置编码插值，联合多尺度蒸馏 BiomedCLIP（语义）、MedSAM（边界）与 Curia（解剖自监督）表征，并叠加 CT I-JEPA 自监督目标训练单骨干。跨五类基准测试全面领先或追平老师模型：SLAKE-CT VQA 闭/开放准确率 <code>87.9%</code>/<code>84.9%</code>；54 类 Anatomy-CT 分类 <code>98.0%</code>（Curia <code>98.1%</code> 需百倍以上语料）；DeepLesion 病灶部位平衡准确率 <code>93.2%</code>；LUNA16 3D 结节 <code>AUROC 0.963</code>（P&lt;0.001）；AMOS22 多器官分割 <code>DSC 0.920</code>（HD95 <code>2.1 mm</code>）；NSCLC 放疗淋巴结 GTV 分割 <code>DSC 0.664</code>（优于 Curia <code>0.639</code> 与 MedSAM <code>0.633</code>）；Learn2Reg 腹部配准 <code>DSC 0.792</code>。</li>
-                <li><strong>局限与迁移</strong>尚属预印本且未核验到开源仓库；底层采用 2D 轴位切片骨干、仅在 PET/CT 中解剖端的 CT 切片做过验证而尚未纳入 PET 示踪剂图像或三维体卷积。其异构三教师对齐与分辨率插值思路极具迁移潜力，可直接作为构建 PET/CT 双塔中 CT 编码器的低算力蒸馏基线。</li>
+                <li><strong>研究痛点</strong>PET-CT 肺肿瘤分割面临 3D 上下文显存代价高、双模态语义冲突与浸润边缘模糊三重挑战。</li>
+                <li><strong>方法与数据</strong>将相邻 CT/PET 切片分别构建双三通道 2.5D 流，依次引入跨模态知识交互（CKI）、冲突感知跨模态融合（CACF）及 Mamba 引导多尺度跳跃融合（M2SF）恢复边缘细节。在私有队列、<code>PCLT20K</code> 与 <code>STS</code> 上 Dice 分别达 <code>77.61%</code>、<code>75.79%</code> 与 <code>78.89%</code>（IoU 为 <code>63.86%</code>、<code>61.30%</code>、<code>65.69%</code>）。</li>
+                <li><strong>局限与迁移</strong>未核验到官方代码；2.5D 窗口仅覆盖相邻少数切片，面对大范围跨床位全身散在淋巴结时仍受限于轴向感受野；但其消费级单卡可训练范式极具工程借鉴意义。</li>
               </ul>
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">医学影像基础模型 · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">埃默里大学 / 芝加哥大学</span><span class="evidence">预印本 · 多基准多任务定量验证</span><time class="time" datetime="2026-12-08" title="2026年12月8日">13 天前</time></div>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">IEEE CISP-BMEI 2026</span><span class="center-chip">同济大学 / 上海市肺科医院</span><span class="evidence">正式会议论文（CISP-BMEI 2026）· 多数据集定量验证</span><time class="time" datetime="2026-10-01" title="2026年10月1日">2026年10月1日</time></div>
             </div>
           </article>
-        </div>
-      </section>
-      <section id="direction-medical-imaging-agent" class="research-group" aria-labelledby="direction-medical-imaging-agent-title">
-        <header class="group-heading"><span class="group-index">R.04 / RESEARCH PROFILE</span><h3 id="direction-medical-imaging-agent-title" class="group-title">医学影像 Agent</h3><span class="group-count">3 papers</span></header>
-        <div class="card-grid">
           <article class="card">
             <span class="card-num">08</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/TMI.2026.3753143" target="_blank" rel="noopener noreferrer">Clinical-SAM：医生二元反馈驱动的 SAM 测试时肿瘤分割智能体</a></h4>
-              <p class="card-summary">现有医学测试时自适应要么完全剥离医师干预失去临床锚定，要么依赖医生重新画框点标造成沉重负担。不列颠哥伦比亚大学 Qurit Lab 等在 IEEE TMI 提出 Clinical-SAM，分两阶段构建强化学习自提示智能体：部署期仅捕获医师日常审片必然产生的“接受/拒绝”二元信号即在线校准策略，并已在 PET（头颈、肺）与 CT 六大肿瘤基准验证。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1002/ima.70097" target="_blank" rel="noopener noreferrer">CITMambaNet：双 UNETR 跨模态渐进融合 ITMamba PET-CT 分割</a></h4>
+              <p class="card-summary">针对 Transformer 在三维 PET-CT 双分支网络中参数冗重的问题，东北大学团队在 IJIST 提出兼容 2D/3D 的 CITMambaNet，以 InceptionV2-ToMamba（ITMamba）模块取代高复杂度自注意力，并设计渐进式跨模态融合（CMPF）与跨层跳跃连接（SC-next），在头颈与软组织肉瘤双基准验证。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>交互式分割基础模型跨院区部署时性能滑坡，全自动测试时自适应缺少医师约束而交互式微调又重新加重空间标注负担。</li>
-                <li><strong>方法与数据</strong>阶段 I 采用近端策略优化（PPO）在 RepViT-SAM 定制环境下学习无需人手空间输入即可自动产出提示的策略；阶段 II 在部署期间以临床“接受/拒绝（Dice ≥ τ 模拟或医生审阅二元判决）”终端奖励配合经验回放与 KL 正则持续在线进化，且开源实现已随 IEEE TMI 发表上线。在 6 项肿瘤基准——含 CT（结肠、胰腺、肝、肾）与 PET（头颈部、肺）肿瘤分割上均超越对比微调、交互、TTA 与在线学习基线，平均仅需 <code>3.3</code> 次/例二元判断即收敛至达标掩膜。</li>
-                <li><strong>局限与迁移</strong>测试时阶段 II 线上实验以与参考金标准掩膜的一致性作为“医师二元反馈”代理而非前瞻真实阅片记录，跨多中心真实临床读片延时仍需检验；得益于已直接在头颈部及肺部 PET 肿瘤基准验证且 MIT 开源，对鼻咽癌与 PET/CT 半自动人机协同勾画具备极高直接参考价值。</li>
+                <li><strong>研究痛点</strong>双分支 3D UNETR 参数量与显存压力大，简单拼接 PET 与 CT 难以充分对齐功能与解剖信息。</li>
+                <li><strong>方法与数据</strong>采用双 UNETR 架构结合 <code>ITMamba</code>（InceptionV2 多尺度卷积 + ToMamba 状态空间建模）、<code>CMPF</code> 跨模态渐进融合及 <code>SC-next</code> 编解码连接。在 <code>HECKTOR 2021</code>（头颈）与 <code>STS</code>（软组织肉瘤）上 DSC 分别达 <code>74.56%</code>（HD95 <code>8.47 mm</code>）与 <code>75.73%</code>（HD95 <code>2.53 mm</code>）。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库，且尚未在 2022+ 更新版 HECKTOR 或全身 AutoPET/PSMA 上报告泛化表现。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/nourhanb/Clinical-SAM" target="_blank" rel="noopener noreferrer">https://github.com/nourhanb/Clinical-SAM</a>（MIT 协议，2026年11月23日更新；含 Phase I PPO 自提示、Phase II 在线反馈策略及 RepViT-SAM 训练/评测配置）</p>
-              <div class="card-meta"><span class="topic-chip">医学影像 Agent</span><span class="source-chip">IEEE Trans Med Imaging · IF 12.4 · 中科院1区</span><span class="center-chip">不列颠哥伦比亚大学 / 沙迦大学</span><span class="evidence">同行评审 · 在线发表 · 多模态肿瘤基准验证</span><time class="time" datetime="2026-11-12" title="2026年11月12日">2026年11月12日</time></div>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">Int J Imaging Syst Technol · IF 3.0 · 中科院3区</span><span class="center-chip">东北大学</span><span class="evidence">同行评审 · 在线发表 · HECKTOR/STS 双基准验证</span><time class="time" datetime="2025-05-01" title="2025年5月1日">2025年5月1日</time></div>
             </div>
           </article>
           <article class="card">
             <span class="card-num">09</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.jbi.2026.105141" target="_blank" rel="noopener noreferrer">CARE-CT：面向 CT 多任务病灶分析的一致性感知反思智能体</a></h4>
-              <p class="card-summary">工具调用医疗智能体在多专家结果冲突或缺少病灶定位框时往往盲信单一输出。美国 NIH 国家医学图书馆（NLM）Zhiyong Lu 团队在 Journal of Biomedical Informatics 提出 CARE-CT，将专家验证可靠性先验（一致性信任评分 CTS）与显式核查旧证据并补充专家结果的自适应反思模块（ARM）结合，在 1,400 道 CT-Bench 病灶问答上验证净纠错增益。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/ichi69079.2026.00072" target="_blank" rel="noopener noreferrer">迁移学习多模态 Mamba 切片交互网络用于肺癌 PET/CT IGTV 分割</a></h4>
+              <p class="card-summary">肺癌放疗内靶区（IGTV）须涵盖呼吸运动包络，边缘 PET 信号极弱且标注数据极其稀缺。约翰霍普金斯大学联合明尼苏达大学、弗吉尼亚大学与妙佑医疗国际在 IEEE ICHI 2026 提出先在大型 GTV 数据上预训练 Mamba 多模态感知网络、再于 2.5D 框架内嵌切片交互模块微调私有 IGTV 队列。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>医学多任务智能体协同多位专家模型时，缺乏针对任务特异的历史信任度建模，且二次推理常引入意外性能回退。</li>
-                <li><strong>方法与数据</strong>构建基于 CTS（融合验证集任务可靠性及专家间互补性选派专家）与 ARM（对暂定答案核对现有证据、按需追加一个专家结果并独立复审定稿）的多智能体系统 CARE-CT。在涵盖五大任务的 <code>1,400</code> 道 <code>CT-Bench</code> 问答上做匹配四配置消融评估：完整版准确率达 <code>75.64%</code>（1,059/1,400，95% CI <code>72.82%–78.51%</code>）；在开启 CTS 下，ARM 实现 <code>141</code> 次纠错仅伴随 <code>59</code> 次回退（净纠正 <code>82</code> 例，提升 <code>5.86</code> 个百分点，95% CI <code>3.46–8.32</code>）；CTS 单独在未启用 ARM 时亦带来 <code>2.93</code> 百分点提升（无定位框题提升尤显）。</li>
-                <li><strong>局限与迁移</strong>验证局限于静态二维/切片级 CT-Bench 病灶问答基准，尚未验证端到端三维体数据动态调工具延迟及开放代码获取路径；其中对比评估“纠错 vs 回退比例”的匹配消融框架极适于迁移检验 PET/CT 多模态智能体报告核查。</li>
+                <li><strong>研究痛点</strong>IGTV 标注数据稀缺且肿瘤运动边缘层面的 PET 摄取信号明显衰减，常规网络漏分严重。</li>
+                <li><strong>方法与数据</strong>基于含 Mamba 的多模态交互感知网络做 GTV→IGTV 迁移学习，并在 2.5D 框架中加入结合通道/空间注意力与深度可分离卷积的切片交互模块（SIM）强化层间依赖；在 LUCID 肺癌 PET/CT 私有 IGTV 子集上将 Dice 从基线 <code>0.385</code> 显著提升至 <code>0.609</code>。</li>
+                <li><strong>局限与迁移</strong>微调评测基于私有单病种 IGTV 队列且未开源代码，绝对 Dice（0.609）仍提示复杂运动边缘存在较大挑战；但“GTV 大队列预训练→小样本放疗 IGTV 微调”的策略对鼻咽癌等稀缺靶区极具参考意义。</li>
               </ul>
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">医学影像 Agent · 可迁移基线/方法</span><span class="source-chip">J Biomed Inform · IF 5.9 · 中科院2区</span><span class="center-chip">美国 NIH 国家医学图书馆</span><span class="evidence">同行评审 · 在线发表 · 四配置对照消融研究</span><time class="time" datetime="2026-12-15" title="2026年12月15日">6 天前</time></div>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">IEEE ICHI 2026</span><span class="center-chip">约翰霍普金斯大学 / 明尼苏达大学 / 弗吉尼亚大学 / 妙佑医疗国际</span><span class="evidence">正式会议论文（IEEE ICHI 2026）· 迁移学习队列验证</span><time class="time" datetime="2026-06-01" title="2026年6月1日">2026年6月1日</time></div>
             </div>
           </article>
           <article class="card">
             <span class="card-num">10</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2612.27086v1" target="_blank" rel="noopener noreferrer">BrainTRACE v2：多病种纵向脑 MRI 阅片与报告智能体基准</a></h4>
-              <p class="card-summary">现有医学视觉语言评测多停留在孤立二维切片问答，即便直接向大模型开放 3D 体数据与通用 Python 编写能力也常难以完成真实的临床纵向复查研判。UTHealth 休斯顿、匹兹堡大学与 MD 安德森等联合医生构建涵盖 18 个数据集的纵向基准 BrainTRACE v2 与配套多工具协同框架 BrainReader，证实专用工具与读片技能规范可带来大幅能力跃升。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/978-981-95-0036-9_29" target="_blank" rel="noopener noreferrer">面向多模态 3D 肿瘤分割的 Mamba 特征提取与自适应多级融合</a></h4>
+              <p class="card-summary">针对多模态三维肿瘤分割中各模态长程特征难以兼顾特定性与动态互补融合的问题，中南大学联合法国 Henri Becquerel 癌症中心核医学科与圣路易斯华盛顿大学等在 LNCS 2025（预印本 <code>arXiv:2504.21281</code>）提出分模态 Mamba 编码器与双层协同整合块，同步覆盖 PET/CT 与多序列 MRI 肿瘤任务。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>前沿大模型在二维切片上对半数以上纵向报告失效，而仅赋予通用代码执行与 3D 体积读取权仍未显著提升首次完整读片表现。</li>
-                <li><strong>方法与数据</strong>联合临床医师基于 <code>18</code> 个数据集整合成 <code>10,262</code> 道单步临床问题与 <code>35</code> 例多随访全流程纵向脑 MRI 报告任务（含正常对照与多病种，注：含 Amazon 作者参与研究），并开发集成 <code>18</code> 个专病工具（体视窗、跨随访配准、三维分割测量等）与 <code>25</code> 项读片技能的智能体工作台 BrainReader。跨五款前沿模型的同病例受控测评表明：一般 3D+代码基础智能体在其中 4 款上首次读片并无显著收益，而接入 BrainReader 后全部 5 款模型首次读片准确率跃升 <code>21–26</code> 个百分点，并使开源模型决定性超越闭源前沿模型。</li>
-                <li><strong>局限与迁移</strong>尚属预印本，多随访全链路完整阅片评测病例数相对较少（n=35）且公开仓库暂未声明开源协议、目前限定于脑 MRI 模态；其“专病定量工具链 + 结构化读片 SOP”设计范式极适合直接迁移至肺癌/鼻咽癌前后随访 PET/CT 纵向疗效评估智能体。</li>
+                <li><strong>研究痛点</strong>三维多模态 Mamba 架构若早期混叠输入易淹没模态专属病灶特征，静态权重融合难以适应不同肿瘤形态。</li>
+                <li><strong>方法与数据</strong>先由分模态专属 Mamba 编码器各自提取解剖/代谢三维长程表征，再通过模态注意力与通道注意力驱动的双层协同整合块动态合并多级互补特征，并由解码器融合高层语义与细节；在 PET/CT 与多序列 MRI 数据集上验证竞争优势（被引 7 次）。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库，且摘要未披露具体 Dice/HD95 数值与队列规模，引用时需进一步查阅全文实验表。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/lanqz7766/BrainTRACE-v2" target="_blank" rel="noopener noreferrer">https://github.com/lanqz7766/BrainTRACE-v2</a>（未声明开源许可证，2026年12月19日更新；配套项目主页 <a class="resource-link" href="https://lanqz7766.github.io/BrainTRACE-v2/" target="_blank" rel="noopener noreferrer">https://lanqz7766.github.io/BrainTRACE-v2/</a> 含基准与 BrainReader 说明）</p>
-              <div class="card-meta"><span class="topic-chip">医学影像 Agent · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">德克萨斯大学休斯顿健康科学中心 / 匹兹堡大学 / MD 安德森癌症中心</span><span class="evidence">预印本 · 多数据集基准与受控模型对照</span><time class="time" datetime="2026-12-16" title="2026年12月16日">5 天前</time></div>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分割</span><span class="source-chip">LNCS 2025</span><span class="center-chip">中南大学 / 法国亨利·贝克勒尔癌症中心 / 圣路易斯华盛顿大学</span><span class="evidence">正式会议论文（LNCS 2025）· PET/CT 与 MRI 验证</span><time class="time" datetime="2025-07-24" title="2025年7月24日">2025年7月24日</time></div>
             </div>
           </article>
         </div>
       </section>
-      <section id="direction-medical-world-model" class="research-group" aria-labelledby="direction-medical-world-model-title">
-        <header class="group-heading"><span class="group-index">R.05 / RESEARCH PROFILE</span><h3 id="direction-medical-world-model-title" class="group-title">医学世界模型</h3><span class="group-count">2 papers</span></header>
+      <section id="direction-mamba-nm-classification" class="research-group" aria-labelledby="direction-mamba-nm-classification-title">
+        <header class="group-heading"><span class="group-index">R.02 / NUCLEAR MEDICINE MAMBA</span><h3 id="direction-mamba-nm-classification-title" class="group-title">核医学 Mamba 分类、诊断与预后</h3><span class="group-count">5 papers</span></header>
         <div class="card-grid">
           <article class="card">
             <span class="card-num">11</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2612.19482v1" target="_blank" rel="noopener noreferrer">MR-World：面向主动多任务脑 MRI 理解的证据动力学世界模型</a></h4>
-              <p class="card-summary">临床多序列 MRI 能提升诊断把握但采集代价高昂，模型需要在仅获部分扫描序列下保真融合已观测信息并前瞻预估加扫新序列的边际收益。帝国理工学院、中山大学与香港科技大学（广州）提出证据动力学世界模型 MR-World，将观测序列映射为可解释信念状态 Belief，在固定解剖上学习动作条件状态更新并主动决策下一序列采集。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/jbhi.2025.3576436" target="_blank" rel="noopener noreferrer">ADFound：基于 Vision Mamba 与双对比 MAE 的 AD 多模态基础模型</a></h4>
+              <p class="card-summary">神经退行性疾病多模态研究长期面临成对 MRI/PET 数据不全及单任务网络泛化弱的问题。香港理工大学、佐治亚理工学院、新加坡国立大学与剑桥大学在 IEEE JBHI 构建面向阿尔茨海默病诊断与预后的统一基础模型 ADFound，采用 Vision Mamba 骨干结合掩膜自编码与双对比学习充分利用成对与非成对脑影像。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>常规多序列模型仅能被动处理缺失模态，缺乏对“未采模态究竟能补充多少任务证据增益”的显式状态转移建模与序列规划。</li>
-                <li><strong>方法与数据</strong>提出采用“共享子集监督（使到达同一已观测对比组合的不同采样路径一致对齐）”与“链式动作条件隐状态想象预测”构造证据更新世界模型：任务适配器基于信念态同时解码分割、分类与报告；状态价值函数排序各候选后续成像收益并在每次实际采回后对真实图像重锚定，辅以条件遗憾上界分离状态预测与读出误差。MR-World 在三序列平均 Dice 达 <code>0.915</code>，两/四序列报告关键词宏平均 F1 <code>0.112</code>/<code>0.108</code>；预算主动采样策略在内部/外部测试达平均 Dice <code>0.892</code>/<code>0.681</code>；MR-RATE 数据上单步动力学将加权 BCE 遗憾降低 <code>17.6%</code>。</li>
-                <li><strong>局限与迁移</strong>尚属预印本且未核验到官方训练代码（作者公开了 MR-RATE 数据集索引）；当前建立于单次就诊“固定解剖下多对比序列顺序选配”，尚未直接验证纵向肿瘤随访变形解剖或 PET/CT 双期/多示踪剂动态调度场景，向核医学迁移须改造跨模态体状态重锚定模块。</li>
+                <li><strong>研究痛点</strong>传统 AD 诊断模型仅面向单一任务训练且严重依赖完全配对的 MRI/PET 扫描，难以利用大量单模态存量数据。</li>
+                <li><strong>方法与数据</strong>基于 <code>Multi-modal Vim</code>（Vision Mamba）编码器捕获 3D 多模态长程依赖，联合多模态掩膜自编码（MAE，重构掩膜块学习局部跨模态关系）与模态内/模态间双对比学习，在大量成对及非成对无标签脑影像（含 MRI 与 PET）上自监督预训练，下游统一覆盖诊断与病程预后并可扩展至非影像特征（被引 23 次）。</li>
+                <li><strong>局限与迁移</strong>聚焦阿尔茨海默病脑部神经影像，尚未验证向全身肿瘤 PET/CT 分型或生存预测的迁移性能；但“非成对+成对数据 Vision Mamba 自监督预训练”范式极具借鉴价值。</li>
               </ul>
-              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码（作者另公开 MR-RATE 数据集基准，训练源码暂未发布）。</p>
-              <div class="card-meta"><span class="topic-chip">医学世界模型 · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">帝国理工学院 / 中山大学 / 香港科技大学（广州）</span><span class="evidence">预印本 · 内外部主动采像多任务验证</span><time class="time" datetime="2026-12-11" title="2026年12月11日">10 天前</time></div>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/guangqianyang/ADFound" target="_blank" rel="noopener noreferrer">https://github.com/guangqianyang/ADFound</a>（未声明开源许可证，7 stars，2026年5月1日更新；含 ADFound 模型源码）</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分类与预后</span><span class="source-chip">IEEE J Biomed Health Inform · IF 7.7 · 中科院2区</span><span class="center-chip">香港理工大学 / 佐治亚理工学院 / 新加坡国立大学 / 剑桥大学</span><span class="evidence">同行评审 · 在线发表 · 多模态基础模型预训练</span><time class="time" datetime="2025-11-01" title="2025年11月1日">2025年11月1日</time></div>
             </div>
           </article>
           <article class="card">
             <span class="card-num">12</span>
             <div class="card-body">
-              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2612.02861v1" target="_blank" rel="noopener noreferrer">面向脑组织微结构的物理世界模型：前向渲染、反演与反事实干预</a></h4>
-              <p class="card-summary">常规数据驱动医学扩散或生成模型往往停留在图像外观像素级拟合，难以追溯微观生物物理源因或作可控定量反事实模拟。康奈尔大学威尔康奈尔医学院、麦吉尔大学与麻省总医院构建可微分、物理锚定的脑组织微结构世界模型，把十万例微米尺度组织模拟、物理拟合反演与反事实“健康数字孪生”及采样规划统合为一体。</p>
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.neunet.2026.109939" target="_blank" rel="noopener noreferrer">TD-MFGDNet：面向 AD 诊断的 MRI/PET 任务驱动 Mamba 融合分类</a></h4>
+              <p class="card-summary">以往脑 MRI 与 PET 融合网络多优化视觉指标而忽视下游诊断对齐。重庆邮电大学在 Neural Networks 提出 TD-MFGDNet，将双频带 MRI/PET 交互融合、语义粒度序列 Mamba 聚合及分类器偏好驱动的融合损失反馈闭环整合，在 ADNI 上按严格被试级划分验证稳定性。</p>
               <ul class="card-points">
-                <li><strong>研究痛点</strong>纯外观生成模型在面临序列参数改变或域偏移时极易丧失定量物理解耦，无法分辨信号衰减究竟源于铁沉积、脱髓鞘还是自由水变化。</li>
-                <li><strong>方法与数据</strong>依托 <code>100K</code> 例 <code>0.2 μm</code> 分辨率模拟微结构训练神经算子，正演渲染包含纤维取向依赖的多回波梯度回波幅值与磁化率（在三组共 <code>1,379</code> 例活体扫描验证白质衰减率角度依赖）；逆向通过学习初值+物理拟合求解铁、髓鞘及自由水分布图（超越传统及常规学习基线并在离体多发性硬化脑组织病理吻合）；通过在隐组织态执行无标签疾病阶段干预生成“健康孪生”（比对标准图到图及流匹配孪生，与已知区域变化真值先知仅差 <code>0.03–0.07</code>），并借助可微 Cramér–Rao 界规划回波采集序列（与回溯去回波验证排名相关性 Spearman ρ=<code>0.92</code>）。</li>
-                <li><strong>局限与迁移</strong>尚属预印本，当前严格依赖已知梯度回波 MRI 磁物理偏微分方程先验且未见配套开源代码，尚未检验其在 PET 示踪剂药代动力学房室模型（如 Ki/BPND）或肿瘤动态 PET/CT 干预预测上的适用性，核医学迁移须结合示踪剂隔室物理约束重建前向渲染算子。</li>
+                <li><strong>研究痛点</strong>图像融合目标与疾病分类判别目标割裂，导致融合图像视觉保真但关键代谢/萎缩诊断特征被弱化。</li>
+                <li><strong>方法与数据</strong>设计双频带交互网络整合 MRI 结构与 PET 代谢表征，经语义粒度诊断模块映射为粒度序列后由 <code>Mamba</code> 建模跨粒度与跨切片长程依赖完成被试级聚合，再通过任务驱动反馈依据分类器模态偏好动态调节融合损失；在 <code>ADNI</code> 严格被试级协议上证实提升融合与诊断表现。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源代码，摘要未披露具体准确率或 AUC 数字；但其“诊断任务反传调节 MRI/PET 融合权重”机制可迁移至头颈肿瘤 PET/CT 多模态预后与分型任务。</li>
               </ul>
               <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
-              <div class="card-meta"><span class="topic-chip">医学世界模型 · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">康奈尔大学威尔康奈尔医学院 / 麦吉尔大学 / 麻省总医院</span><span class="evidence">预印本 · 跨多队列活体与离体病理验证</span><time class="time" datetime="2026-12-01" title="2026年12月1日">20 天前</time></div>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分类与预后</span><span class="source-chip">Neural Netw · IF 7.2 · 中科院2区</span><span class="center-chip">重庆邮电大学</span><span class="evidence">同行评审 · 在线发表 · ADNI 被试级验证</span><time class="time" datetime="2026-11-18" title="2026年11月18日">2026年11月18日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">13</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.3389/fnins.2025.1576931" target="_blank" rel="noopener noreferrer">FF-LSSM：基于 3D 长程状态空间模型的 MRI/PET 阿尔茨海默病识别</a></h4>
+              <p class="card-summary">为了充分建模三维脑 MRI 与 PET 的跨尺度体依赖并融合多层级语义特征，香港中文大学团队在 Frontiers in Neuroscience 提出特征融合长程状态空间模型 FF-LSSM，在 ADNI 上验证区分正常/AD 与稳定/进展期轻度认知障碍的性能并辅以 Grad-CAM 解剖可解释性分析。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>三维脑 MRI/PET 分类难以低开销捕获全脑多尺度长程空间联系及进行有效的跨模态特征汇合。</li>
+                <li><strong>方法与数据</strong>利用 3D Mamba 编码器逐尺度抽取全脑体数据全局依赖，再以特征融合块聚合各层表征并级联分类头；在 <code>ADNI</code> 数据集上实现 <code>CN vs AD</code> 分类准确率 <code>93.59%</code>、<code>sMCI vs pMCI</code> 转换预测准确率 <code>79.31%</code>（被引 11 次），Grad-CAM 显示聚焦于 AD 与 MCI 相关脑区。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库，仅在单一 ADNI 公共数据集完成评估、缺乏外部临床队列验证，向全身肿瘤多模态分类迁移前需重设计 ROI 与体素采样尺度。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分类与预后</span><span class="source-chip">Front Neurosci · IF 4.0 · 中科院3区</span><span class="center-chip">香港中文大学</span><span class="evidence">同行评审 · 在线发表 · ADNI 基准验证</span><time class="time" datetime="2025-05-19" title="2025年5月19日">2025年5月19日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">14</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1038/s41598-025-00183-3" target="_blank" rel="noopener noreferrer">MedMamba 与线性 Transformer 融合的脑 18F-FDG PET 诊断模型</a></h4>
+              <p class="card-summary">纯卷积网络在脑 18F-FDG PET 图像上全局建模不足，而传统 ViT 计算量平方级增长。南开大学、安徽建筑大学与安徽大学在 Scientific Reports 借鉴 MedMamba 的 SS-Conv-SSM 并行分支，融合卷积、线性复杂度自注意力（MDTA）与状态空间建模，重点提升 AD 与轻度认知障碍（MCI）鉴别效率。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>脑部 18F-FDG PET 细微低代谢模式依赖局部纹理与全脑代谢分布协同辨识，常规模型难以兼顾精度与算力。</li>
+                <li><strong>方法与数据</strong>改进 <code>MedMamba</code> 中的 <code>SS-Conv-SSM</code> 并行结构，引入卷积与改进线性复杂度的 MDTA 注意力模块构成混合状态空间骨干；在脑 <code>18F-FDG PET</code> 实验上展示优于对比基线的分类表现，尤其擅长区分 AD 与 MCI。</li>
+                <li><strong>局限与迁移</strong>摘要未列明数据集具体例数及定量 AUC/ACC 指标，且未检索到官方公开代码，属于轻量混合架构的探索性参考。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分类与预后</span><span class="source-chip">Sci Rep · IF 4.9 · 中科院3区</span><span class="center-chip">南开大学 / 安徽建筑大学 / 安徽大学</span><span class="evidence">同行评审 · 在线发表 · 单模态 FDG-PET 探索</span><time class="time" datetime="2025-07-01" title="2025年7月1日">2025年7月1日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">15</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2407.15719" target="_blank" rel="noopener noreferrer">GFE-Mamba：生成式特征补偿驱动的 MCI→AD 进展预测多模态 Mamba</a></h4>
+              <p class="card-summary">同时采集完整的临床量表、MRI 与 PET 用于预测轻度认知障碍向 AD 转化在临床中极具难度。杭州电子科技大学、北京航空航天大学与深圳大数据研究院联合提出 GFE-Mamba，利用生成式特征提取器弥补 PET 信息缺失并在 Mamba 分类器中融合像素级双向交叉注意力，并开源 MIT 代码。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>跨时间窗 AD 进展预测面临 MRI、PET 与临床评估量表三模态难以齐备采集的数据缺失难题。</li>
+                <li><strong>方法与数据</strong>先以生成式特征提取器（GFE）生成中间表征以补偿 PET 不足，结合像素级双交叉注意力补充 MRI 与 PET 像素特征，再由基于 Mamba 的骨干高效建模长序列特征完成 MCI 向 AD 转化预测（被引 17 次）。</li>
+                <li><strong>局限与迁移</strong>尚属 ArXiv 预印本，聚焦神经退行性疾病纵向进展预测，摘要未给出精确 AUC/准确率数字；其开源仓库提供了缺失 PET 模态补偿框架，值得向多模态肿瘤随访任务借鉴。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/Tinysqua/GFE-Mamba" target="_blank" rel="noopener noreferrer">https://github.com/Tinysqua/GFE-Mamba</a>（MIT 协议，31 stars，2025年8月31日更新；含 GFE-Mamba 源码）</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 分类与预后</span><span class="source-chip">ArXiv</span><span class="center-chip">杭州电子科技大学 / 北京航空航天大学 / 深圳大数据研究院</span><span class="evidence">预印本 · 多模态缺失补偿进展预测</span><time class="time" datetime="2024-07-22" title="2024年7月22日">2024年7月22日</time></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="direction-mamba-nm-reconstruction" class="research-group" aria-labelledby="direction-mamba-nm-reconstruction-title">
+        <header class="group-heading"><span class="group-index">R.03 / NUCLEAR MEDICINE MAMBA</span><h3 id="direction-mamba-nm-reconstruction-title" class="group-title">核医学 Mamba 去噪、重建与双示踪剂分离</h3><span class="group-count">4 papers</span></header>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-num">16</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/TIP.2026.3712348" target="_blank" rel="noopener noreferrer">Mamba-SUM：小波 Mamba 驱动的全身超低剂量 PET/CT 双降剂量重建</a></h4>
+              <p class="card-summary">以往全身 PET/CT 降剂量研究多只降低示踪剂剂量而忽略 CT 扫描本身辐射负担。中国科学院深圳先进技术研究院联合中山大学肿瘤防治中心在 IEEE TIP 提出 Mamba-SUM，将小波频域分解与 Mamba 状态空间建模融合，从超低剂量 PET 与超低剂量 CT 协同恢复高质量 PET 影像，并提供官方仓库。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>长轴全身 PET/CT 双侧（示踪剂与 CT）同步大幅降剂量会导致噪声剧增与解剖边缘退化，单一模态恢复受限。</li>
+                <li><strong>方法与数据</strong>对超低剂量 PET 与超低剂量 CT 执行小波域子带分解，分别通过低频增强模块（LFEM）与高频去噪模块（HFDM）协同利用跨频跨模态信息，最终经 Mamba 解码器渐进重建高质量 PET。实验达 <code>PSNR 28.88±3.26 dB</code>、<code>SSIM 0.92±0.16</code>（注：同团队此前亦于 IEEE NSS/MIC 2025 发表早期会议版）。</li>
+                <li><strong>局限与迁移</strong>仓库未声明开源许可证且近一年未见更新；低剂量重建的 SUV 临床量化一致性及多示踪剂跨设备泛化仍需外部大样本临床验证。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/LEE12365/Mamba-SUM" target="_blank" rel="noopener noreferrer">https://github.com/LEE12365/Mamba-SUM</a>（未声明开源许可证，1 star，2026年1月7日更新；含 Mamba-SUM 源码）</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 去噪与重建</span><span class="source-chip">IEEE Trans Image Process · IF 15.3 · 中科院1区</span><span class="center-chip">中国科学院深圳先进技术研究院 / 中山大学肿瘤防治中心</span><span class="evidence">同行评审 · 在线发表 · 全身超低剂量双模态重建</span><time class="time" datetime="2026-07-17" title="2026年7月17日">2026年7月17日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">17</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/trpms.2026.3752137" target="_blank" rel="noopener noreferrer">PET-Mamba：空间-频谱引导的高效确定性低剂量 PET 去噪框架</a></h4>
+              <p class="card-summary">扩散概率模型虽在低剂量 PET 去噪上画质优异，但反向多步迭代采样带来高昂推理延迟。安徽大学在 IEEE TRPMS 提出 PET-Mamba，通过线性复杂度 Mamba 建模长程空间依赖，并融合邻层切片与频域先验实施确定性单步重建，在画质与临床推理效率间取得平衡。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>基于扩散模型与 3D 注意力的 PET 去噪在多步迭代中算力消耗剧增，难以满足临床高吞吐实时重建需求。</li>
+                <li><strong>方法与数据</strong>构建融合 Mamba、邻近切片上下文及频谱先验的确定性重建网络，避免扩散模型多步反向采样，在多组 PET 数据集评测中取得与主流先进方法相近的去噪质量与明显更低的推理开销。</li>
+                <li><strong>局限与迁移</strong>摘要仅说明“录用后公开代码”而目前暂未核验到已上线仓库，也未在摘要中报告具体 PSNR/SSIM 数值；后续需跟进其代码开源状态与真实临床 SUV 偏差评估。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码（原文声明录用后开源）。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 去噪与重建</span><span class="source-chip">IEEE Trans Radiat Plasma Med Sci · IF 3.8 · 中科院3区</span><span class="center-chip">安徽大学</span><span class="evidence">同行评审 · 早期在线发表 · 确定性低剂量去噪</span><time class="time" datetime="2026-01-01" title="2026年（IEEE 早期在线）">2026年</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">18</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/978-3-032-05141-7_1" target="_blank" rel="noopener noreferrer">物理一致性渐进式 Mamba 网络实现低剂量 PET/CT 协同重建</a></h4>
+              <p class="card-summary">直接对低剂量 PET 做衰减校正极易放大泊松噪声与条纹伪影。上海科技大学（含上海联影智能作者参与）在 MICCAI 2025 提出渐进式 Mamba 协同重建新范式，直接由无衰减校正低剂量 PET（NAC LPET）与低剂量 CT（LCT）联合重构标准剂量衰减校正 PET 与标准剂量 CT。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>传统两步式先衰减校正再去噪会在低计数条件下急剧放大噪声并造成伪影扩散。</li>
+                <li><strong>方法与数据</strong>采用由粗到精协同框架（2×2×2 mm 重采样、128×128×128 块）：先分模态建立重建基础再经域适配器建立跨模态关联，核心为混合 Mamba 专家网络捕获全身长程依赖，并以物理信息互一致性损失约束 PET 与 CT 域重建，在 PSNR 与 SSIM 上优于 3D U-Net、CycleGAN、SwinTransformer 与 VMamba 基线。</li>
+                <li><strong>局限与迁移</strong>注：含上海联影智能商业团队作者参与；尚未核验到公开官方代码仓库，且实验主要基于加泊松噪声模拟的低剂量数据，真实低剂量临床采集与多示踪剂验证有待补全。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 去噪与重建</span><span class="source-chip">MICCAI 2025</span><span class="center-chip">上海科技大学 / 上海临床研究与试验中心</span><span class="evidence">顶会正式发表（MICCAI 2025）· 模拟低剂量协同重建</span><time class="time" datetime="2025-09-20" title="2025年9月20日">2025年9月20日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">19</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/EMBC60369.2026.11836902" target="_blank" rel="noopener noreferrer">ST-VM-UNet：时空解耦视觉 Mamba 双示踪剂 PET 信号分离</a></h4>
+              <p class="card-summary">同时双示踪剂 PET 可在单次扫描内获取多功能代谢信息，但正电子湮灭均产生不可区分的 511 keV 光子对，导致信号解混高度病态。西北大学联合空军军医大学西京医院在 IEEE EMBC 2026 提出时空解耦 ST-VM-UNet，以 VSS 块抓全局空间上下文、以 Mamba 模块抓长程体素动力学演变，在五种模拟采集协议下超越基准。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>双示踪剂同步 PET 面临严重的频谱混叠与病态反演问题，传统卷积受限于局部感受野而 ViT 时空建模复杂度呈二次方爆炸。</li>
+                <li><strong>方法与数据</strong>采用线性复杂度 O(N) 时空解耦架构：Visual State Space（VSS）块选择性扫描提取全局空间特征，独立 Mamba 模块显式建模体素级长程时间动力学特征。在模拟 <code>[18F]FDG</code> 与 <code>[11C]MET</code> 数据集共五种采集协议下开展定量对比，在恢复精度与结构保真度上持续优于代表性分离算法。</li>
+                <li><strong>局限与迁移</strong>目前仅在模拟 <code>[18F]FDG</code> / <code>[11C]MET</code> 协议上完成验证，未核验到开源仓库与真实临床双示踪剂扫描队列测试，属极具特色的核医学新任务探索。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 示踪剂分离</span><span class="source-chip">IEEE EMBC 2026</span><span class="center-chip">西北大学 / 空军军医大学西京医院</span><span class="evidence">正式会议论文（IEEE EMBC 2026）· 五协议模拟验证</span><time class="time" datetime="2026-07-01" title="2026年7月1日">2026年7月1日</time></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="direction-mamba-nm-fusion" class="research-group" aria-labelledby="direction-mamba-nm-fusion-title">
+        <header class="group-heading"><span class="group-index">R.04 / NUCLEAR MEDICINE MAMBA</span><h3 id="direction-mamba-nm-fusion-title" class="group-title">核医学多模态 Mamba 影像融合</h3><span class="group-count">2 papers</span></header>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-num">20</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1364/BOE.555458" target="_blank" rel="noopener noreferrer">SAFFusion：轮廓波频域 Mamba-UNet 核医学多模态影像融合</a></h4>
+              <p class="card-summary">常规多模态融合难以同时保留功能热点的显著强度与结构模态纹理。天津大学与天津医科大学肿瘤医院在 Biomedical Optics Express 提出 SAFFusion，在 Mamba-UNet 内嵌入轮廓波多尺度高频/低频分解，结合潜在低秩表示（LatLRR）显著性自适应损失，在 CT/MRI、SPECT/MRI 与 PET/MRI 三类医学融合上优于先进方法。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>常规池化与单域融合网络易模糊显著功能摄取边缘并丢失低频结构或高频解剖纹理。</li>
+                <li><strong>方法与数据</strong>以轮廓波变换替代常规池化构造多尺度 Mamba-UNet，分频段由双分支频率融合模块整合跨模态信息，并用 <code>LatLRR</code> 衡量显著性实施自适应约束；定量与定性验证直接覆盖 <code>CT/MRI</code>、<code>SPECT/MRI</code> 与 <code>PET/MRI</code> 融合任务（被引 14 次）。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源代码，且评价主要针对二维融合图像视觉与信息论指标，尚未检验融合后图像对下游肿瘤分割或 AD 分类临床指标的实质提升。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 融合</span><span class="source-chip">Biomed Opt Express · IF 3.2 · 中科院3区</span><span class="center-chip">天津大学 / 天津医科大学肿瘤医院</span><span class="evidence">同行评审 · 在线发表 · SPECT/PET/MRI 三任务融合</span><time class="time" datetime="2025-05-27" title="2025年5月27日">2025年5月27日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">21</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/tip.2025.3632221" target="_blank" rel="noopener noreferrer">SFMFusion：空频增强与重建协同的多模态 Mamba 影像融合</a></h4>
+              <p class="card-summary">基础 Mamba 在处理多模态融合时仍缺完备的空频双域感知能力，且辅助重建分支利用效率不足。大连理工大学与大连大学附属中山医院在 IEEE TIP 提出 SFMFusion，构建耦合融合与重建的三分支架构，设计空频增强块与动态融合 Mamba 块，在六组多模态融合基准上全面领先并开源代码。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>传统 Mamba 状态空间扫描偏重空域单向建模，缺乏频域纹理细节感知，且融合与源图重建之间易产生表征冗余。</li>
+                <li><strong>方法与数据</strong>采用三分支协同耦合多模态融合与源图像重建，引入空频增强 Mamba 块（SFMB）及跨分支动态融合 Mamba 块（DFMB），在六个多模态融合数据集上超越多数主流对比方法（被引 31 次）。</li>
+                <li><strong>局限与迁移</strong>仓库未声明开源许可证；虽在多组含医学在内的通用 MMIF 基准验证，迁移至三维 PET/CT 定量临床任务时仍需检验 SUV 数值线性度与下游病灶诊断增益。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/SunHui1216/SFMFusion" target="_blank" rel="noopener noreferrer">https://github.com/SunHui1216/SFMFusion</a>（未声明开源许可证，54 stars，2026年8月17日更新；含 SFMFusion 源码）</p>
+              <div class="card-meta"><span class="topic-chip">核医学 Mamba 融合 · 可迁移基线/方法</span><span class="source-chip">IEEE Trans Image Process · IF 15.3 · 中科院1区</span><span class="center-chip">大连理工大学 / 大连大学附属中山医院</span><span class="evidence">同行评审 · 在线发表 · 六数据集基准验证</span><time class="time" datetime="2025-01-01" title="2025年（IEEE TIP 在线）">2025年</time></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="direction-mamba-foundational-baselines" class="research-group" aria-labelledby="direction-mamba-foundational-baselines-title">
+        <header class="group-heading"><span class="group-index">R.05 / FOUNDATIONAL TRANSFER BASELINES</span><h3 id="direction-mamba-foundational-baselines-title" class="group-title">医学影像 Mamba 代表性通用基线</h3><span class="group-count">12 papers</span></header>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-num">22</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2401.04722" target="_blank" rel="noopener noreferrer">U-Mamba：融合 CNN 与 SSM 的生物医学图像分割开山通用基线</a></h4>
+              <p class="card-summary">为打破 CNN 局部感受野与 Transformer 二次方算力瓶颈，多伦多大学 Bo Wang 团队于 2024 年 1 月率先将选择性状态空间模型引入 nnU-Net 框架提出 U-Mamba，在 2D/3D 多模态医学影像分割上确立了混合 CNN-SSM 基线，成为整个医学 Mamba 领域的奠基之作（被引 2,098 次）。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>高分辨率 3D 医学影像分割需要兼顾精细局部边界与长程器官/病灶上下文，CNN 与 ViT 难以兼得效率与视野。</li>
+                <li><strong>方法与数据</strong>设计混合 CNN-SSM 基础模块（将卷积局部特征抽取与 SSM 长程序列建模相结合）并无缝嵌入通用自配置分割管线，支持 2D 与 3D 多种医学模态任务，提供完整 Apache-2.0 开源实现与预训练教程。</li>
+                <li><strong>局限与迁移</strong>原生架构未针对 PET/CT 跨模态功能-解剖特征对齐与低对比度伪影做特化设计；但作为被引超 2,000 次的标准开源底座，是构建或对比 PET/CT Mamba 分割的必测基线。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/bowang-lab/U-Mamba" target="_blank" rel="noopener noreferrer">https://github.com/bowang-lab/U-Mamba</a>（Apache-2.0 协议，1,035 stars，2024年4月4日更新；含 2D/3D 训练与推理管线）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">多伦多大学 / University Health Network / Vector Institute</span><span class="evidence">预印本 · 奠基性高引通用基准（被引 2,098）</span><time class="time" datetime="2024-01-09" title="2024年1月9日">2024年1月9日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">23</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/978-3-031-72111-3_54" target="_blank" rel="noopener noreferrer">SegMamba：面向 3D 医学体数据的三向空间 Mamba 分割网络</a></h4>
+              <p class="card-summary">针对二维视觉 Mamba 难以充分捕获 3D 体积多方向全局依赖的问题，香港科技大学（广州）与北京智源研究院在 MICCAI 2024 提出 SegMamba，创新设计三向空间 Mamba 模块（TSMamba）在全 3D 体积尺度建模长程上下文并显著节省显存与推理时间（被引 1,186 次）。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>高维 3D 医学扫描若采用 Transformer 注意力极易爆显存，直接展平单一维度则破坏三维空间邻接结构。</li>
+                <li><strong>方法与数据</strong>构建 U 形三维骨干并在各尺度嵌入 <code>TSMamba</code>（Tri-orientated Spatial Mamba）块实现三轴全局序列建模，融合门控空间卷积与特征级不确定性感知，官方开源完整预处理、训练、推理与评测代码（基于 MONAI）。</li>
+                <li><strong>局限与迁移</strong>仓库未声明开源许可证；原论文主要在 3D CT/MRI 肿瘤与器官上验证，向双通道全身 PET/CT 迁移时通常需补充跨模态交互或小病灶加权损失。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/ge-xing/SegMamba" target="_blank" rel="noopener noreferrer">https://github.com/ge-xing/SegMamba</a>（未声明开源许可证，588 stars，2025年6月28日更新；含预处理、训练、推理与指标计算源码）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">MICCAI 2024</span><span class="center-chip">香港科技大学（广州）/ 北京智源人工智能研究院</span><span class="evidence">顶会正式发表（MICCAI 2024）· 3D 高引基线（被引 1,186）</span><time class="time" datetime="2024-10-06" title="2024年10月6日">2024年10月6日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">24</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/tmi.2025.3589797" target="_blank" rel="noopener noreferrer">SegMamba-V2：正交三向空间 Mamba 与 CRC-2000 3D 分割基准</a></h4>
+              <p class="card-summary">在 SegMamba 基础上，香港科技大学与中山大学附属第六医院在 IEEE TMI 推出 SegMamba-V2，将全局依赖建模从单平面拓展至三个正交三维平面并设计层级下采样以减少小结构信息损失，同时发布大型 3D 结直肠癌数据集 CRC-2000 并在四大 3D 基准全面领先。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>常规下采样易丢失三维微小肿瘤特征，单平面序列展开难以全面表达各向异性器官与病灶三维拓扑。</li>
+                <li><strong>方法与数据</strong>提出层级尺度下采样策略扩增感受野且缓解信息损耗，升级正交三平面三向空间 Mamba 模块强化多轴表征，构建细粒度 <code>CRC-2000</code> 3D 基准并联合另三大规模 3D 医学数据集评测（被引 173 次）。</li>
+                <li><strong>局限与迁移</strong>仓库未声明开源许可证；尚未直接在多示踪剂 PET/CT 队列报告测试结果，但其正交三平面建模极其适合全身长轴 PET/CT 扫描迁移。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/ge-xing/SegMamba-V2" target="_blank" rel="noopener noreferrer">https://github.com/ge-xing/SegMamba-V2</a>（未声明开源许可证，41 stars，2025年6月30日更新；含 SegMamba-V2 官方源码）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">IEEE Trans Med Imaging · IF 12.4 · 中科院1区</span><span class="center-chip">香港科技大学 / 中山大学附属第六医院</span><span class="evidence">同行评审 · 在线发表 · 四大 3D 基准验证</span><time class="time" datetime="2025-07-18" title="2025年7月18日">2025年7月18日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">25</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1007/978-3-031-72114-4_59" target="_blank" rel="noopener noreferrer">Swin-UMamba：引入 ImageNet 预训练迁移的 Mamba U-Net</a></h4>
+              <p class="card-summary">从头训练的医学 Mamba 模型在中小样本数据集上常欠拟合。中国科学院深圳先进技术研究院、鹏城实验室、香港大学与上海人工智能实验室在 MICCAI 2024 提出 Swin-UMamba，系统验证在 Mamba U-Net 中引入 ImageNet 预训练对腹部 MRI、内镜与显微分割的显著增益（被引 744 次）。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>医学分割标注体量远小于自然图像，随机初始化的纯 Mamba 编码器在数据受限时泛化不稳。</li>
+                <li><strong>方法与数据</strong>复用 VMamba ImageNet 预训练权重初始化编码器并与 U-Net 多尺度解码结构耦合，沿用与 U-Mamba 对齐的数据处理与评测协议（腹部 MRI、内镜与显微三大任务）。</li>
+                <li><strong>局限与迁移</strong>基于 2D 切片设计且预训练域来自自然 RGB 图像，迁移到 PET/CT（尤其多通道 SUV+HU）前须做通道适配及 PET 域二次微调验证。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/JiarunLiu/Swin-UMamba" target="_blank" rel="noopener noreferrer">https://github.com/JiarunLiu/Swin-UMamba</a>（Apache-2.0 协议，408 stars，2024年3月19日更新；含代码与 U-Mamba 对齐管线）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">MICCAI 2024</span><span class="center-chip">中国科学院深圳先进技术研究院 / 鹏城实验室 / 香港大学 / 上海人工智能实验室</span><span class="evidence">顶会正式发表（MICCAI 2024）· 预训练迁移基线（被引 744）</span><time class="time" datetime="2024-10-03" title="2024年10月3日">2024年10月3日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">26</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2402.02491" target="_blank" rel="noopener noreferrer">VM-UNet：首个纯视觉状态空间块驱动的 U 形医学分割模型</a></h4>
+              <p class="card-summary">区别于 CNN-SSM 混合架构，上海交通大学提出 VM-UNet，以 Visual State Space（VSS）块作为唯一核心构件搭起非对称编解码 U 形结构，验证了纯 SSM 骨干在皮肤镜与腹部多器官（Synapse）上的竞争力，奠定后续大量变体（VM-UNetV2 等）的基础（被引 1,511 次）。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>需要剥离卷积主干混杂因素以验证纯视觉状态空间模型在医学语义分割中的独立表征与效率上限。</li>
+                <li><strong>方法与数据</strong>以 <code>VSS</code> 块构建纯 SSM 编解码 U 形架构并精简卷积层节省计算成本，在 <code>ISIC17</code>、<code>ISIC18</code> 与 <code>Synapse</code> 数据集上完成系统验证，并提供 Apache-2.0 开源代码（近期亦于 2025 年持续维护）。</li>
+                <li><strong>局限与迁移</strong>原生结构为 2D 单模态切片输入，对各向异性 3D 体影像及多模态 PET/CT 仍需搭配 2.5D/3D 展开策略与跨模态融合设计。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/JCruan519/VM-UNet" target="_blank" rel="noopener noreferrer">https://github.com/JCruan519/VM-UNet</a>（Apache-2.0 协议，870 stars，2025年9月3日更新；含 VM-UNet 训练与测试源码）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">上海交通大学</span><span class="evidence">预印本 · 纯 SSM 代表性高引基线（被引 1,511）</span><time class="time" datetime="2024-02-04" title="2024年2月4日">2024年2月4日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">27</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2402.03526" target="_blank" rel="noopener noreferrer">nnMamba：融合 MICCSS 块的多任务 3D 生物医学状态空间网络</a></h4>
+              <p class="card-summary">为同时服务三维分割、分类与关键点定位，香港中文大学（深圳）与深圳市大数据研究院提出 nnMamba，将 Mamba 嵌入卷积网络并设计通道-空间孪生学习（MICCSS）及通道序列化机制，在六组 3D 生物医学数据集验证跨任务泛化能力（被引 174 次）。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>现有多数医学 Mamba 工作仅局限于单一分割任务，缺乏统一兼顾 3D 分类与解剖关键点检测的通用骨干。</li>
+                <li><strong>方法与数据</strong>核心模块 <code>MICCSS</code>（Mamba-In-Convolution with Channel-Spatial Siamese learning）融合卷积局部性、通道缩放与空间长程建模，在 6 个涵盖 3D 分割、分类及标志点检测的基准数据集上评估优于同期基线。</li>
+                <li><strong>局限与迁移</strong>仓库未声明开源许可证；主要验证 CT/MRI 三维单模态，作为多任务 3D Mamba 底座迁移至 PET/CT 需重配双输入头与强度归一化。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/lhaof/nnMamba" target="_blank" rel="noopener noreferrer">https://github.com/lhaof/nnMamba</a>（未声明开源许可证，112 stars，2025年2月18日更新；含多任务 3D 源码）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">香港中文大学（深圳）/ 深圳市大数据研究院</span><span class="evidence">预印本 · 六数据集多任务 3D 基线</span><time class="time" datetime="2024-02-05" title="2024年2月5日">2024年2月5日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">28</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2403.03849" target="_blank" rel="noopener noreferrer">MedMamba：跨 10 模态 41 万影像的通用医学图像分类基线</a></h4>
+              <p class="card-summary">针对医学图像分类缺乏通用轻量 Mamba 骨干的空白，广州医科大学与广东技术师范大学提出首个通用分类视觉 Mamba 模型 MedMamba，结合分组卷积、通道混洗与 SSM 构建 SS-Conv-SSM 混合块，在 16 个数据集共 411,007 张跨 10 模态医学影像上验证并开源全部预训练权重（被引 619 次）。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>传统分类 CNN 全局感受野受限而 ViT 参数沉重，难以低成本跨多类医学成像模态高效部署。</li>
+                <li><strong>方法与数据</strong>构建并行 <code>SS-Conv-SSM</code> 基本块并结合分组卷积与通道混洗降低参数与计算负担，在涵盖 10 种模态、16 个数据集共 <code>411,007</code> 张医学图像上全面评测，并已被多项 FDG-PET 脑病分类研究（如前述 Sci Rep 工作）直接复用。</li>
+                <li><strong>局限与迁移</strong>仓库未声明开源许可证；主干针对 2D 切片分类设计，直接处理 3D PET/CT 体数据需配合切片聚合或 MIL/Mamba 序列头。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/YubiaoYue/MedMamba" target="_blank" rel="noopener noreferrer">https://github.com/YubiaoYue/MedMamba</a>（未声明开源许可证，604 stars，2024年9月10日更新；含源码与多模态预训练权重入口）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">ArXiv</span><span class="center-chip">广州医科大学 / 广东技术师范大学</span><span class="evidence">预印本 · 16 数据集多模态分类高引基线（被引 619）</span><time class="time" datetime="2024-03-06" title="2024年3月6日">2024年3月6日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">29</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.media.2024.103334" target="_blank" rel="noopener noreferrer">MambaMIR：联合医学图像重建与蒙特卡洛掩膜不确定性估计</a></h4>
+              <p class="card-summary">低级医学重建任务中使用传统 MC Dropout 常导致重建画质退化。帝国理工学院与皇家布朗普顿医院等在 Medical Image Analysis 提出小波分解结合任意扫描掩膜（ASM）的 MambaMIR 与对抗变体 MambaMIR-GAN，在高质量加速重建的同时免超参调优输出像素级不确定性图（被引 56 次）。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>传统不确定性估计（MC Dropout）干扰低级图像重建保真度，而 ViT 难以兼顾高分辨率重建全局敏感性与线性开销。</li>
+                <li><strong>方法与数据</strong>引入任意扫描掩膜（ASM）剔除冗余序列并引入随机性以执行蒙特卡洛不确定性量化（MC-ASM），配合小波变换与 GAN 分支兼顾定量保真与感知纹理；在多项代表性医学重建任务中优于对比基准。</li>
+                <li><strong>局限与迁移</strong>未核验到官方仓库；原始验证聚焦 MRI 等通用重建场景，但其“免退化不确定性图 + 小波 Mamba 重建”范式极具参考价值，可直接迁移检验低剂量 PET 重建的伪影置信度预警。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">Med Image Anal · IF 14.0 · 中科院1区</span><span class="center-chip">帝国理工学院 / 皇家布朗普顿医院 / 伯尔尼大学</span><span class="evidence">同行评审 · 在线发表 · 多重建任务不确定性验证</span><time class="time" datetime="2024-09-03" title="2024年9月3日">2024年9月3日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">30</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/tmi.2026.3716353" target="_blank" rel="noopener noreferrer">VSS-SAM++：融合 SAM 先验与 Mamba 跨切片 3D 上下文分割</a></h4>
+              <p class="card-summary">将自然图像基础模型 SAM 直接用于 3D 医学体数据易忽视层间三维连续性。哈尔滨工业大学、中国科学院深圳先进技术研究院与重庆理工大学在 IEEE TMI 提出双分支 VSS-SAM++，用 SAM 提取高层语义先验、并行 Mamba 分支捕获跨切片 3D 依赖并经门控混合注意力动态融合，在 9 个公开 CT/MRI 基准持续领先。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>现有 SAM 参数高效微调多按 2D 切片独立推理，缺乏三维跨切片上下文与多视角特征消歧机制。</li>
+                <li><strong>方法与数据</strong>主分支复用 SAM 编码器高层特征，并行 Vision Mamba 分支捕获跨切片 3D 长程依赖，再由门控混合注意力自适应加权多视角特征；在 <code>9</code> 个公开 CT 与 MRI 数据集上比现有对比方法 Dice 提升 <code>0.2%–11.3%</code>。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库，且暂未纳入 PET/CT 肿瘤队列；其“冻结/适配 SAM + 轻量跨切片 Mamba 侧支”架构可低代价迁移至 3D PET/CT 交互式或自动分割。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">IEEE Trans Med Imaging · IF 12.4 · 中科院1区</span><span class="center-chip">哈尔滨工业大学 / 中国科学院深圳先进技术研究院 / 重庆理工大学</span><span class="evidence">同行评审 · 在线发表 · 九大 CT/MRI 公开基准</span><time class="time" datetime="2026-10-01" title="2026年10月1日">2026年10月1日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">31</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/jbhi.2026.3759356" target="_blank" rel="noopener noreferrer">MobileViM：维度解耦轻量 3D Vision Mamba（90+ 扫描/秒）</a></h4>
+              <p class="card-summary">直接把 3D 特征展平为序列送入 Mamba 会使序列长度随三维尺寸乘积剧增，制约临床实时吞吐。香港城市大学与香港大学在 IEEE JBHI 提出维度解耦、双向遍历与跨尺度桥接的 MobileViM，仅用 6.29M 参数即在 RTX 4090 上对 128³ 全三维扫描实现超 90 帧/秒推理吞吐。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>三维体数据展平序列长度呈 D×H×W 爆炸增长，即便线性复杂度的 Mamba 在大视野下依然显存吃紧。</li>
+                <li><strong>方法与数据</strong>设计维度解耦机制避免三维展平长度乘积耦合，结合双向遍历与跨尺度桥接模块；在 <code>128³</code> 输入下单张 RTX 4090 吞吐超过 <code>90</code> 全 3D 扫描/秒（领先对比基线至少 24 扫描/秒），<code>MobileViM_s</code> 仅 <code>6.29M</code> 参数，在 PENGWIN、BraTS2024、ATLAS 与 ToothFairy2 平均 DSC 分别达 <code>90.36%</code>、<code>72.52%</code>、<code>70.37%</code> 与 <code>76.47%</code>。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库；尚未在 PET/CT 或全身长轴低对比度肿瘤上测试，但其极致吞吐量与轻量参数特征对全身 PET/CT 滑窗推理优化极具吸引力。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">IEEE J Biomed Health Inform · IF 7.7 · 中科院2区</span><span class="center-chip">香港城市大学 / 香港大学</span><span class="evidence">同行评审 · 在线发表 · 四大 3D 基准吞吐验证</span><time class="time" datetime="2026-12-01" title="2026年12月1日">24 天前</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">32</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1016/j.cmpb.2026.109619" target="_blank" rel="noopener noreferrer">TD-Mamba 与 3D-HNSeg：头颈部占位病灶 3D CT Mamba 分割基准</a></h4>
+              <p class="card-summary">现有头颈影像基准多集中于恶性肿瘤而忽视囊肿与脓肿等占位病变。越南国立大学胡志明市团队与都柏林城市大学等在 CMPB 发布 204 例头颈 3D CT 数据集 3D-HNSeg 并提出三向膨胀 Mamba 网络 TD-Mamba，坦诚指出脓肿等难例仍低于专家间一致性，定位为研究基线而非自主临床工具。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>头颈部空间解剖变异大且肿瘤、囊肿、脓肿影像表现高度异质，缺乏多类别体素级 3D 公开基准。</li>
+                <li><strong>方法与数据</strong>构建 204 例头颈 3D CT（<code>3D-HNSeg</code>，体素级标注肿瘤/囊肿/脓肿三类），设计整合三向膨胀 Mamba 块与软信号自适应记忆门控的 <code>TD-Mamba</code>；测试 DSC <code>36.31%</code>、mIoU <code>30.10%</code>、HD95 <code>21.59 mm</code>，优于对比基线。</li>
+                <li><strong>局限与迁移</strong>绝对分割指标仍偏低（尤其脓肿），作者明确强调不可作临床自主应用；虽仅限 CT 单模态，但其头颈多类占位病变三维数据与 MIT 开源代码可直接供头颈/鼻咽癌 CT 端迁移测试。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> <a class="resource-link" href="https://github.com/drthaodao3101/3D-HNSeg" target="_blank" rel="noopener noreferrer">https://github.com/drthaodao3101/3D-HNSeg</a>（MIT 协议，1 star，2026年8月30日更新；含 3D-HNSeg 与 TD-Mamba 源码）</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">Comput Methods Programs Biomed · IF 6.4 · 中科院2区</span><span class="center-chip">越南国立大学胡志明市 / 统合医院 / 都柏林城市大学</span><span class="evidence">同行评审 · 在线发表 · 新建头颈 3D CT 基准</span><time class="time" datetime="2026-08-29" title="2026年8月29日">2026年8月29日</time></div>
+            </div>
+          </article>
+          <article class="card">
+            <span class="card-num">33</span>
+            <div class="card-body">
+              <h4 class="card-title"><a class="card-link" href="https://doi.org/10.1109/tip.2026.3748965" target="_blank" rel="noopener noreferrer">SSFMamba：厄米特对称引导空频物理一致 3D 医学分割</a></h4>
+              <p class="card-summary">既有频域医学 Mamba 方法常忽略傅里叶频谱内在的厄米特对称物理性质。北京邮电大学与中国科学技术大学在 IEEE TIP 提出 SSFMamba，以空间支路保细腻纹理、频域支路借 3D 多向扫描融合厄米特对称先验抓全局语境，在 BraTS2020/2023 与 BTCV（胰腺 81.97% Dice）表现突出。</p>
+              <ul class="card-points">
+                <li><strong>研究痛点</strong>空域局部建模难获全卷语境，而粗暴引入频域变换忽视共轭对称性会引发相位/幅值特征冗余与跨模态漂移。</li>
+                <li><strong>方法与数据</strong>采用对称引导空频双分支与 3D 多向扫描机制（MDSM），结合频谱厄米特对称先验与状态空间因果建模，在跨强度分布的 MRI 与 CT 基准（<code>BraTS2020</code>、<code>BraTS2023</code>、<code>BTCV</code>）领先先进方法，低对比度胰腺达 <code>81.97%</code> Dice。</li>
+                <li><strong>局限与迁移</strong>未核验到官方开源仓库；尚未在 PET/CT 队列测试，但频谱支路对强度分布差异的鲁棒性思路非常适用于跨中心多厂商重建 PET/CT 分割。</li>
+              </ul>
+              <p class="resource-note"><strong>代码 / 基线资源</strong> 未核验到官方代码。</p>
+              <div class="card-meta"><span class="topic-chip">医学影像 Mamba · 可迁移基线/方法</span><span class="source-chip">IEEE Trans Image Process · IF 15.3 · 中科院1区</span><span class="center-chip">北京邮电大学 / 中国科学技术大学</span><span class="evidence">同行评审 · 在线发表 · 三大 MRI/CT 基准验证</span><time class="time" datetime="2026-11-17" title="2026年11月17日">2026年11月17日</time></div>
             </div>
           </article>
         </div>
@@ -611,16 +906,16 @@
     <div class="evidence-note"><strong>Learning note</strong><span>Tips 用于科研学习与实验设计。来自单篇论文的启发必须标明研究边界，不写成已经形成共识的指南。</span></div>
     <div class="card-grid tips-grid">
       <article class="card">
-        <span class="card-num">13</span>
+        <span class="card-num">34</span>
         <div class="card-body">
-          <h3 class="card-title"><a class="card-link" href="https://doi.org/10.1038/s41592-023-02151-z" target="_blank" rel="noopener noreferrer">PET/CT 多发/小病灶验证避坑：依据 Metrics Reloaded 问题指纹选指标</a></h3>
-          <p class="card-summary">本期多项核医学与智能体基准评测共同指向同一验证痛点：单纯报告全局体素 Dice，在多发转移 PET/CT 或大小病灶悬殊队列中会被最大体积原发灶吞没微小转移灶漏检与生理假阳性。依据 Nature Methods 发表的 Metrics Reloaded 国际共识指南，按“问题指纹”将语义重叠、表面边界与实例/病灶级检测指标分层配对，才是可信评估的关键前提。</p>
+          <h3 class="card-title"><a class="card-link" href="https://arxiv.org/abs/2503.01306" target="_blank" rel="noopener noreferrer">Mamba 医学分割公平对比避坑：对照 nnU-Net 评估精度与训练耗时</a></h3>
+          <p class="card-summary">在阅读或复现本期众多 Mamba 医学分割模型时，常可见“显著超越基线”的宣称，但很多比较未统一预处理、数据增强或训练调度。日内瓦大学医院核医学科（Habib Zaidi 团队）与伯尔尼大学构建的开源公平基准 nnUZoo 横跨显微、超声、CT、MRI 与 PET 六大任务实证提示：在统一 nnU-Net 管线下，Mamba 变体往往参数更少但训练耗时显著更长，且与经调优的强 CNN 差距未必具有统计显著性。</p>
           <ul class="card-points">
-            <li><strong>操作要点</strong>在实验设计初期先依据任务属性建立 Problem Fingerprint（明确多发小病灶与长尾边界优先级）：全三维病灶分割不应仅报全局体素 <code>DSC</code>，而应配对边界指标（如固定容差 <code>NSD</code> 或 <code>HD95</code>）与病灶实例级检测指标（如病变检出 <code>F1</code>/敏感度及每扫描假阳性数 <code>FP/scan</code>）；建议采用官方参考实现 <code>Project-MONAI/MetricsReloaded</code> 或在线向导 <code>metrics-reloaded.dkfz.de</code> 对齐计算口径。</li>
-            <li><strong>适用条件</strong>适用于多发转移性 PET/CT（autoPET 类全身肿瘤负荷、头颈与鼻咽癌原发灶 + 孤立小淋巴结、PSMA 寡转移）以及智能体辅助标注对比研究（依据 Nature Methods <code>2024; 21:195–212</code> Metrics Reloaded 共识论文及 PMC11182665 原文核验）。</li>
-            <li><strong>常见误区</strong>直接按全部扫描混合汇总全局体素 Dice（大肿瘤主导权重会导致算法漏掉所有毫米级转移结节仍获 0.8+ 高分）；以及未事先声明全阴性参考掩膜（无瘤扫描假阳性）下空预测/真阴性 <code>DSC</code>（0/0）的赋分或剔除规则，致使不同论文或不同方法间指标对比失去可比性。</li>
+            <li><strong>操作要点</strong>在自己课题中验证新的 PET/CT Mamba 架构时，建议统一固定 <code>nnU-Net</code> 的重采样、强度归一化、滑窗推理与数据增强协议，参考开源对比基准 <code>AI-in-Cardiovascular-Medicine/nnUZoo</code>（Apache-2.0，2026年12月22日仍在维护）同步记录 <code>DSC</code>、参数量、显存峰值与单轮/总训练时长，并做配对显著性检验。</li>
+            <li><strong>适用条件</strong>适用于将 <code>U-Mamba</code>、<code>SegMamba</code>、<code>Swin-UMamba</code>、<code>LightM-UNet</code> 或自研 PET/CT 跨模态 Mamba 作为论文主方法或强基线时（依据日内瓦大学医院/伯尔尼大学/格罗宁根大学团队 <code>arXiv:2503.01306</code> 涵盖 CT/MRI/PET/超声/显微六任务实测结果核验）。</li>
+            <li><strong>常见误区</strong>误将论文中因“不同预处理/不同裁剪块大小/不同增强策略”获得的优势全归功于 Mamba 算子本身，或只报告参数量下降而忽略底层选择性扫描 CUDA 核在小批/高维 3D 体积上的实际训练耗时大幅攀升。</li>
           </ul>
-          <div class="card-meta"><span class="topic-chip">Tips · 评价指标与验证方法学</span><span class="source-chip">Nature Methods · Metrics Reloaded 共识指南</span><span class="evidence official">同行评审方法学共识（2024）</span><time class="time" datetime="2024-02-12" title="2024年2月12日">2024年2月12日</time></div>
+          <div class="card-meta"><span class="topic-chip">Tips · Mamba 基准与实验工程</span><span class="source-chip">ArXiv / nnUZoo（日内瓦大学医院核医学科等）</span><span class="evidence official">原始公平基准研究（含 PET）</span><time class="time" datetime="2025-03-03" title="2025年3月3日">2025年3月3日</time></div>
         </div>
       </article>
     </div>
@@ -630,7 +925,7 @@
 </main>
 
 <footer>
-  <div class="shell footer-inner"><span>共 <strong>13</strong> 条 · 实际数据源：<span class="research-sources"><a href="https://doi.org/10.1109/TMI.2026.3753143" target="_blank" rel="noopener noreferrer">IEEE TMI（1 篇）</a> · <a href="https://doi.org/10.1016/j.media.2026.104411" target="_blank" rel="noopener noreferrer">Medical Image Analysis（1 篇）</a> · <a href="https://doi.org/10.1016/j.jbi.2026.105141" target="_blank" rel="noopener noreferrer">Journal of Biomedical Informatics（1 篇）</a> · <a href="https://doi.org/10.1186/s40658-026-00962-5" target="_blank" rel="noopener noreferrer">EJNMMI Physics（1 篇）</a> · <a href="https://doi.org/10.1088/1361-6560/aebf1c" target="_blank" rel="noopener noreferrer">Physics in Medicine &amp; Biology（2 篇）</a> · <a href="https://doi.org/10.1007/978-3-032-38082-1_44" target="_blank" rel="noopener noreferrer">MICCAI 2026（1 篇）</a> · <a href="https://doi.org/10.64898/2026.12.17.26370649" target="_blank" rel="noopener noreferrer">medRxiv（1 篇）</a> · <a href="https://arxiv.org/abs/2612.13337v1" target="_blank" rel="noopener noreferrer">ArXiv（4 篇）</a> · <a href="https://doi.org/10.1038/s41592-023-02151-z" target="_blank" rel="noopener noreferrer">Nature Methods / Metrics Reloaded（Tips）</a></span></span><span>最后更新：2026年12月21日 10:28 · 北京时间</span></div>
+  <div class="shell footer-inner"><span>共 <strong>34</strong> 条 · 实际数据源：<span class="research-sources"><a href="https://doi.org/10.1109/cvpr52734.2025.01459" target="_blank" rel="noopener noreferrer">CVPR 2025（1 篇）</a> · <a href="https://doi.org/10.1007/978-3-031-72111-3_54" target="_blank" rel="noopener noreferrer">MICCAI 2024–2025（4 篇）</a> · <a href="https://doi.org/10.1109/TIP.2026.3712348" target="_blank" rel="noopener noreferrer">IEEE TIP（3 篇）</a> · <a href="https://doi.org/10.1109/tmi.2025.3589797" target="_blank" rel="noopener noreferrer">IEEE TMI（2 篇）</a> · <a href="https://doi.org/10.1016/j.media.2026.103956" target="_blank" rel="noopener noreferrer">Medical Image Analysis（2 篇）</a> · <a href="https://doi.org/10.1109/JBHI.2025.3629035" target="_blank" rel="noopener noreferrer">IEEE JBHI（3 篇）</a> · <a href="https://doi.org/10.1016/j.eswa.2026.132776" target="_blank" rel="noopener noreferrer">ESWA（1 篇）</a> · <a href="https://doi.org/10.1016/j.neunet.2026.109939" target="_blank" rel="noopener noreferrer">Neural Networks（1 篇）</a> · <a href="https://doi.org/10.1016/j.cmpb.2026.109619" target="_blank" rel="noopener noreferrer">CMPB（1 篇）</a> · <a href="https://doi.org/10.1109/trpms.2026.3752137" target="_blank" rel="noopener noreferrer">IEEE TRPMS（1 篇）</a> · <a href="https://doi.org/10.1038/s41598-025-00183-3" target="_blank" rel="noopener noreferrer">Scientific Reports / Front Neurosci / BOE / IJIST（4 篇）</a> · <a href="https://doi.org/10.1109/isbi61048.2026.11515799" target="_blank" rel="noopener noreferrer">IEEE ISBI / EMBC / ICHI / CISP-BMEI / LNCS（5 篇）</a> · <a href="https://arxiv.org/abs/2401.04722" target="_blank" rel="noopener noreferrer">ArXiv（5 篇 + Tips）</a></span></span><span>最后更新：2026年12月25日 12:52 · 北京时间</span></div>
 </footer>
 
 <script>
